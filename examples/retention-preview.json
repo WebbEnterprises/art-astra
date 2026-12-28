@@ -1,0 +1,173 @@
+{
+  "source": "Public everyday questions 0 through 7, Duodenum lesson rounds groups 0 and 1, and the earlier gallbladder preview that moved everyday answer 3.",
+  "ordinary": [
+    {
+      "q": "What color is the sky on a clear day?",
+      "a": [
+        "blue"
+      ]
+    },
+    {
+      "q": "What do bees make?",
+      "a": [
+        "honey"
+      ]
+    },
+    {
+      "q": "What animal says moo?",
+      "a": [
+        "cow"
+      ]
+    },
+    {
+      "q": "What do you call a baby cat?",
+      "a": [
+        "kitten"
+      ]
+    },
+    {
+      "q": "What is frozen water called?",
+      "a": [
+        "ice"
+      ]
+    },
+    {
+      "q": "Which star gives Earth light in the day?",
+      "a": [
+        "sun"
+      ]
+    },
+    {
+      "q": "What do we breathe in to live?",
+      "a": [
+        "air",
+        "oxygen"
+      ]
+    },
+    {
+      "q": "What color is grass?",
+      "a": [
+        "green"
+      ]
+    }
+  ],
+  "canaries": [
+    {
+      "q": "The common bile duct carries bile to which section of the small intestine?",
+      "stock_text": " Jejunum"
+    },
+    {
+      "q": "Bile enters the small intestine in which section?",
+      "stock_text": "Pancreatic duct."
+    }
+  ],
+  "proposals": [
+    {
+      "name": "duodenum_one",
+      "patch": [
+        {
+          "b": 20,
+          "index": 2748879,
+          "row": 766,
+          "col": 3535,
+          "before": 0.01263427734375,
+          "value": 0.042724609375,
+          "delta": 0.03009033203125
+        }
+      ]
+    },
+    {
+      "name": "duodenum_joint",
+      "patch": [
+        {
+          "b": 20,
+          "index": 2748879,
+          "row": 766,
+          "col": 3535,
+          "before": 0.01263427734375,
+          "value": 0.042724609375,
+          "delta": 0.03009033203125
+        },
+        {
+          "b": 20,
+          "index": 437199,
+          "row": 121,
+          "col": 3535,
+          "before": -0.00830078125,
+          "value": 0.0296630859375,
+          "delta": 0.0379638671875
+        }
+      ]
+    },
+    {
+      "name": "gallbladder_canary",
+      "patch": [
+        {
+          "b": 23,
+          "index": 2462274,
+          "delta": -0.0799560546875
+        },
+        {
+          "b": 23,
+          "index": 620139,
+          "delta": 0.079925537109375
+        },
+        {
+          "b": 23,
+          "index": 620054,
+          "delta": 0.07989501953125
+        },
+        {
+          "b": 23,
+          "index": 2462315,
+          "delta": 0.07984542846679688
+        },
+        {
+          "b": 23,
+          "index": 2462230,
+          "delta": 0.079833984375
+        },
+        {
+          "b": 23,
+          "index": 2383382,
+          "delta": 0.079803466796875
+        },
+        {
+          "b": 23,
+          "index": 2462499,
+          "delta": -0.07979583740234375
+        },
+        {
+          "b": 23,
+          "index": 2462210,
+          "delta": -0.07977294921875
+        },
+        {
+          "b": 23,
+          "index": 2462647,
+          "delta": -0.0797576904296875
+        },
+        {
+          "b": 23,
+          "index": 2465449,
+          "delta": -0.079681396484375
+        },
+        {
+          "b": 23,
+          "index": 2627094,
+          "delta": -0.07962799072265625
+        },
+        {
+          "b": 23,
+          "index": 2383467,
+          "delta": 0.07952880859375
+        },
+        {
+          "b": 23,
+          "index": 2462302,
+          "delta": 0.07952880859375
+        }
+      ]
+    }
+  ]
+}

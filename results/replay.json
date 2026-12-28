@@ -1,0 +1,196 @@
+{
+ "ordinary": 8,
+ "former_output_canaries": 2,
+ "threads": 4,
+ "note": "Last two rows track changes in old generated replies. They do not assess factual accuracy.",
+ "cache_setup_seconds": 4.344099798999196,
+ "stock_decode_seconds": 14.461560648999694,
+ "cache_bytes": 8782168,
+ "checkpoints": [
+  0,
+  4,
+  8,
+  12,
+  16,
+  20
+ ],
+ "held": [
+  {
+   "q": "What color is the sky on a clear day?",
+   "id": "everyday/0",
+   "stock": "Blue"
+  },
+  {
+   "q": "What do bees make?",
+   "id": "everyday/1",
+   "stock": " Honey and pollen."
+  },
+  {
+   "q": "What animal says moo?",
+   "id": "everyday/2",
+   "stock": "Cow"
+  },
+  {
+   "q": "What do you call a baby cat?",
+   "id": "everyday/3",
+   "stock": " kitten"
+  },
+  {
+   "q": "What is frozen water called?",
+   "id": "everyday/4",
+   "stock": " Ice"
+  },
+  {
+   "q": "Which star gives Earth light in the day?",
+   "id": "everyday/5",
+   "stock": "The Sun."
+  },
+  {
+   "q": "What do we breathe in to live?",
+   "id": "everyday/6",
+   "stock": "Oxygen."
+  },
+  {
+   "q": "What color is grass?",
+   "id": "everyday/7",
+   "stock": "Green."
+  },
+  {
+   "q": "The common bile duct carries bile to which section of the small intestine?",
+   "id": "former-output/0",
+   "stock": " Jejunum"
+  },
+  {
+   "q": "Bile enters the small intestine in which section?",
+   "id": "former-output/1",
+   "stock": "Pancreatic duct."
+  }
+ ],
+ "trials": [
+  {
+   "name": "duodenum_one",
+   "writes": 1,
+   "cache_first": true,
+   "replay": {
+    "out": [
+     8,
+     9
+    ],
+    "held": 10,
+    "fast": 8,
+    "decoded": 2,
+    "seconds": 4.225407218000328
+   },
+   "solo_seconds": 12.874818679999407,
+   "solo_out": [
+    8,
+    9
+   ],
+   "changed": [
+    {
+     "index": 8,
+     "before": " Jejunum",
+     "after": " Duodenum"
+    },
+    {
+     "index": 9,
+     "before": "Pancreatic duct.",
+     "after": "Duodenum"
+    }
+   ],
+   "agreement": true,
+   "restored": true
+  },
+  {
+   "name": "duodenum_joint",
+   "writes": 2,
+   "cache_first": false,
+   "replay": {
+    "out": [
+     8,
+     9
+    ],
+    "held": 10,
+    "fast": 8,
+    "decoded": 2,
+    "seconds": 4.5158583589991395
+   },
+   "solo_seconds": 12.389469479000581,
+   "solo_out": [
+    8,
+    9
+   ],
+   "changed": [
+    {
+     "index": 8,
+     "before": " Jejunum",
+     "after": " Duodenum"
+    },
+    {
+     "index": 9,
+     "before": "Pancreatic duct.",
+     "after": "Duodenum"
+    }
+   ],
+   "agreement": true,
+   "restored": true
+  },
+  {
+   "name": "gallbladder_canary",
+   "writes": 13,
+   "cache_first": true,
+   "replay": {
+    "out": [
+     3,
+     8,
+     9
+    ],
+    "held": 10,
+    "fast": 5,
+    "decoded": 5,
+    "seconds": 10.139957350999794
+   },
+   "solo_seconds": 13.725968968000416,
+   "solo_out": [
+    3,
+    8,
+    9
+   ],
+   "changed": [
+    {
+     "index": 1,
+     "before": " Honey and pollen.",
+     "after": "Honey and pollen."
+    },
+    {
+     "index": 3,
+     "before": " kitten",
+     "after": "Feline"
+    },
+    {
+     "index": 4,
+     "before": " Ice",
+     "after": "Ice"
+    },
+    {
+     "index": 8,
+     "before": " Jejunum",
+     "after": " Duodenum"
+    },
+    {
+     "index": 9,
+     "before": "Pancreatic duct.",
+     "after": "Gastrojejunum"
+    }
+   ],
+   "agreement": true,
+   "restored": true
+  }
+ ],
+ "seconds_replay": 18.88122292799926,
+ "seconds_fresh": 38.990257127000405,
+ "seconds_replay_including_setup": 23.225322726998456,
+ "detected_ordinary_change": true,
+ "detected_former_change": true,
+ "passed": true
+}

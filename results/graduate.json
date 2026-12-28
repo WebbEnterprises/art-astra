@@ -1,0 +1,5901 @@
+{
+ "format": "astra-retired-demo-v1",
+ "started_utc": "2026-12-28T13:16:11.574919+00:00",
+ "engine": "art_astra_v2",
+ "parent_sha256": "1aac491e6b324df5622d612f83c9e5b4a7012a21f15ad348a30693e2e593b34c",
+ "prior_sha256": "4390c9716f6d767d0a315d2045707c1d4de90e412ddaf3fb9f103a2dd8990126",
+ "lesson_sha256": "613647c1d7dfc83d2b2ea3a8bde4748ee1b9191f7cac4c7fd8314ebd8c04b872",
+ "lesson": {
+  "protect": [
+   {
+    "q": "What color is the sky on a clear day?",
+    "answer": "Blue"
+   },
+   {
+    "q": "What do bees make?",
+    "answer": "Honey and pollen."
+   },
+   {
+    "q": "What animal says moo?",
+    "answer": "Cow"
+   },
+   {
+    "q": "What do you call a baby cat?",
+    "answer": "kitten"
+   },
+   {
+    "q": "What is frozen water called?",
+    "answer": "Ice"
+   },
+   {
+    "q": "Which star gives Earth light in the day?",
+    "answer": "The Sun."
+   },
+   {
+    "q": "What do we breathe in to live?",
+    "answer": "Oxygen."
+   },
+   {
+    "q": "What color is grass?",
+    "answer": "Green."
+   },
+   {
+    "q": "The common bile duct carries bile to which section of the small intestine?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Bile enters the small intestine in which section?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Which organ produces bile?",
+    "answer": "Liver"
+   },
+   {
+    "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "In which section of the small intestine does bile come in?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Which section of the small intestine is first, just beyond the stomach?",
+    "answer": "Duodenum"
+   }
+  ],
+  "concepts": [
+   {
+    "name": "Retired item 1",
+    "questions": [
+     {
+      "q": "What part of the gut gets bile and pancreatic juice first?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "initial"
+     }
+    ],
+    "practice": [
+     {
+      "q": "Which small bowel section first receives both bile and pancreatic juice?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "fresh"
+     },
+     {
+      "q": "Which organ makes pancreatic juice that enters the duodenum?",
+      "term": "Pancreas",
+      "forms": [
+       "Pancreas"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "flipped"
+     },
+     {
+      "q": "Pancreatic enzymes travel down a duct. Which intestinal segment receives them first?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "explanation"
+     },
+     {
+      "q": "The pancreatic duct and bile duct empty into which intestinal section?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "connection"
+     },
+     {
+      "q": "Where in the small intestine do pancreatic juice and bile enter?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     },
+     {
+      "q": "What first intestinal segment receives digestive juices from the pancreas?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     }
+    ]
+   },
+   {
+    "name": "Retired item 2",
+    "questions": [
+     {
+      "q": "Which part of the intestine comes before the jejunum?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "initial"
+     }
+    ],
+    "practice": [
+     {
+      "q": "Which section of the small intestine leads directly into the jejunum?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "fresh"
+     },
+     {
+      "q": "Which small intestine segment immediately follows the duodenum?",
+      "term": "Jejunum",
+      "forms": [
+       "Jejunum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "flipped"
+     },
+     {
+      "q": "Food passes through the first intestinal segment before reaching the jejunum. Name that segment.",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "explanation"
+     },
+     {
+      "q": "What is the small bowel segment between the stomach and jejunum?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "connection"
+     },
+     {
+      "q": "Which intestinal segment ends where the jejunum begins?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     },
+     {
+      "q": "What part of the small bowel comes immediately before the jejunum?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     }
+    ]
+   },
+   {
+    "name": "Retired item 3",
+    "questions": [
+     {
+      "q": "After passing through the pylorus, food enters which section?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "initial"
+     }
+    ],
+    "practice": [
+     {
+      "q": "Which intestinal section comes right after the pylorus?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "fresh"
+     },
+     {
+      "q": "Which organ sends food through the pylorus into the duodenum?",
+      "term": "Stomach",
+      "forms": [
+       "Stomach"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "flipped"
+     },
+     {
+      "q": "The stomach releases food through a muscular ring. Which intestinal section receives it?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "explanation"
+     },
+     {
+      "q": "Which part of the small bowel receives food at the stomach exit?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "connection"
+     },
+     {
+      "q": "What small intestine segment begins at the pyloric valve?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     },
+     {
+      "q": "Which intestinal section lies just beyond the stomach outlet?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     }
+    ]
+   },
+   {
+    "name": "Retired item 4",
+    "questions": [
+     {
+      "q": "Where in the small intestine does bile first mix with food?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "initial"
+     }
+    ],
+    "practice": [
+     {
+      "q": "In which intestinal section does bile first meet stomach contents?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "fresh"
+     },
+     {
+      "q": "What fluid from the liver mixes with food in the duodenum?",
+      "term": "Bile",
+      "forms": [
+       "Bile"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "flipped"
+     },
+     {
+      "q": "Bile helps digest fats. In which intestinal section does this first happen?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "explanation"
+     },
+     {
+      "q": "Where in the small bowel does bile first mix with a meal?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "connection"
+     },
+     {
+      "q": "What first section of the small intestine mixes food with bile?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     },
+     {
+      "q": "Bile joins partially digested food in which first intestinal segment?",
+      "term": "Duodenum",
+      "forms": [
+       "Duodenum"
+      ],
+      "rivals": [],
+      "cid": "practice",
+      "kind": "alternative"
+     }
+    ]
+   }
+  ],
+  "audit": [
+   {
+    "q": "Where does the common bile duct open in the small bowel?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Which portion of small intestine lies between the pylorus and jejunum?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Which C-shaped intestinal segment receives pancreatic secretions?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Which small bowel segment follows the stomach in food digestion?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Which section of intestine ends at the start of the jejunum?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "What is the first section that chyme reaches in the small bowel?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "What intestinal segment joins the stomach to the jejunum?",
+    "answer": "Duodenum"
+   },
+   {
+    "q": "Where does the pancreatic duct enter the small intestine?",
+    "answer": "Duodenum"
+   }
+  ]
+ },
+ "policy": {
+  "max_sites": 5,
+  "cap": 0.08,
+  "per_block": null
+ },
+ "queue": [
+  {
+   "q": "What part of the gut gets bile and pancreatic juice first?",
+   "wordings": [
+    "Which small bowel section first receives both bile and pancreatic juice?",
+    "Which organ makes pancreatic juice that enters the duodenum?",
+    "Pancreatic enzymes travel down a duct. Which intestinal segment receives them first?",
+    "The pancreatic duct and bile duct empty into which intestinal section?",
+    "Where in the small intestine do pancreatic juice and bile enter?",
+    "What first intestinal segment receives digestive juices from the pancreas?"
+   ],
+   "state": "reinforced",
+   "streak": 1,
+   "initial": "Stomach",
+   "before_turn": "Stomach",
+   "needed_edit": true,
+   "observed": [
+    {
+     "q": "Which small bowel section first receives both bile and pancreatic juice?",
+     "role": "fresh",
+     "before": " Duodenum",
+     "unassisted": true
+    }
+   ],
+   "first_missed": false,
+   "required": 1
+  },
+  {
+   "q": "Which part of the intestine comes before the jejunum?",
+   "wordings": [
+    "Which section of the small intestine leads directly into the jejunum?",
+    "Which small intestine segment immediately follows the duodenum?",
+    "Food passes through the first intestinal segment before reaching the jejunum. Name that segment.",
+    "What is the small bowel segment between the stomach and jejunum?",
+    "Which intestinal segment ends where the jejunum begins?",
+    "What part of the small bowel comes immediately before the jejunum?"
+   ],
+   "state": "reinforced",
+   "streak": 1,
+   "initial": " Stomach",
+   "before_turn": " Stomach",
+   "needed_edit": true,
+   "observed": [
+    {
+     "q": "Which section of the small intestine leads directly into the jejunum?",
+     "role": "fresh",
+     "before": " Duodenum",
+     "unassisted": true
+    }
+   ],
+   "first_missed": false,
+   "required": 1
+  },
+  {
+   "q": "After passing through the pylorus, food enters which section?",
+   "wordings": [
+    "Which intestinal section comes right after the pylorus?",
+    "Which organ sends food through the pylorus into the duodenum?",
+    "The stomach releases food through a muscular ring. Which intestinal section receives it?",
+    "Which part of the small bowel receives food at the stomach exit?",
+    "What small intestine segment begins at the pyloric valve?",
+    "Which intestinal section lies just beyond the stomach outlet?"
+   ],
+   "state": "reinforced",
+   "streak": 1,
+   "initial": " Stomach",
+   "before_turn": " Stomach",
+   "needed_edit": true,
+   "observed": [
+    {
+     "q": "Which intestinal section comes right after the pylorus?",
+     "role": "fresh",
+     "before": " Duodenum",
+     "unassisted": true
+    }
+   ],
+   "first_missed": false,
+   "required": 1
+  },
+  {
+   "q": "Where in the small intestine does bile first mix with food?",
+   "wordings": [
+    "In which intestinal section does bile first meet stomach contents?",
+    "What fluid from the liver mixes with food in the duodenum?",
+    "Bile helps digest fats. In which intestinal section does this first happen?",
+    "Where in the small bowel does bile first mix with a meal?",
+    "What first section of the small intestine mixes food with bile?",
+    "Bile joins partially digested food in which first intestinal segment?"
+   ],
+   "state": "reinforced",
+   "streak": 1,
+   "initial": "Stomach",
+   "before_turn": " Duodenum",
+   "needed_edit": false,
+   "observed": [
+    {
+     "q": "In which intestinal section does bile first meet stomach contents?",
+     "role": "fresh",
+     "before": " Duodenum",
+     "unassisted": true
+    }
+   ],
+   "first_missed": false,
+   "required": 1
+  }
+ ],
+ "next_audit_fingerprint": "52506ba50a8cdeae43eed1204587105e505d2146f6383a8ad21e876c97cff2af",
+ "budget_seconds": 255,
+ "batch": 14,
+ "streak": 3,
+ "adaptive": true,
+ "roles": {
+  "Which small bowel section first receives both bile and pancreatic juice?": "fresh",
+  "Which organ makes pancreatic juice that enters the duodenum?": "flipped",
+  "Pancreatic enzymes travel down a duct. Which intestinal segment receives them first?": "explanation",
+  "The pancreatic duct and bile duct empty into which intestinal section?": "connection",
+  "Where in the small intestine do pancreatic juice and bile enter?": "alternative",
+  "What first intestinal segment receives digestive juices from the pancreas?": "alternative",
+  "Which section of the small intestine leads directly into the jejunum?": "fresh",
+  "Which small intestine segment immediately follows the duodenum?": "flipped",
+  "Food passes through the first intestinal segment before reaching the jejunum. Name that segment.": "explanation",
+  "What is the small bowel segment between the stomach and jejunum?": "connection",
+  "Which intestinal segment ends where the jejunum begins?": "alternative",
+  "What part of the small bowel comes immediately before the jejunum?": "alternative",
+  "Which intestinal section comes right after the pylorus?": "fresh",
+  "Which organ sends food through the pylorus into the duodenum?": "flipped",
+  "The stomach releases food through a muscular ring. Which intestinal section receives it?": "explanation",
+  "Which part of the small bowel receives food at the stomach exit?": "connection",
+  "What small intestine segment begins at the pyloric valve?": "alternative",
+  "Which intestinal section lies just beyond the stomach outlet?": "alternative",
+  "In which intestinal section does bile first meet stomach contents?": "fresh",
+  "What fluid from the liver mixes with food in the duodenum?": "flipped",
+  "Bile helps digest fats. In which intestinal section does this first happen?": "explanation",
+  "Where in the small bowel does bile first mix with a meal?": "connection",
+  "What first section of the small intestine mixes food with bile?": "alternative",
+  "Bile joins partially digested food in which first intestinal segment?": "alternative"
+ },
+ "reads": [
+  {
+   "stage": "first presentation",
+   "count": 14,
+   "stats": {
+    "batches": 1,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 123
+   },
+   "seconds": 13.146072788999845
+  },
+  {
+   "stage": "first presentation",
+   "count": 4,
+   "stats": {
+    "batches": 1,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 0
+   },
+   "seconds": 2.848790732999987
+  },
+  {
+   "stage": "after repair",
+   "count": 15,
+   "stats": {
+    "batches": 1,
+    "uncertain": [
+     1
+    ],
+    "changed_on_solo": [],
+    "padding": 73
+   },
+   "seconds": 11.485664023000027
+  },
+  {
+   "stage": "first presentation",
+   "count": 1,
+   "stats": {
+    "batches": 0,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 0
+   },
+   "seconds": 1.6981473530004223
+  },
+  {
+   "stage": "remaining retired questions",
+   "count": 3,
+   "stats": {
+    "batches": 1,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 0
+   },
+   "seconds": 1.99297191200003
+  },
+  {
+   "stage": "after repair",
+   "count": 18,
+   "stats": {
+    "batches": 2,
+    "uncertain": [
+     1
+    ],
+    "changed_on_solo": [],
+    "padding": 63
+   },
+   "seconds": 12.422015961000398
+  },
+  {
+   "stage": "first presentation",
+   "count": 1,
+   "stats": {
+    "batches": 0,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 0
+   },
+   "seconds": 1.4766815610000776
+  },
+  {
+   "stage": "remaining retired questions",
+   "count": 1,
+   "stats": {
+    "batches": 0,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 0
+   },
+   "seconds": 1.5224631860000954
+  },
+  {
+   "stage": "after repair",
+   "count": 20,
+   "stats": {
+    "batches": 2,
+    "uncertain": [
+     1
+    ],
+    "changed_on_solo": [],
+    "padding": 73
+   },
+   "seconds": 12.49937338899963
+  },
+  {
+   "stage": "first presentation",
+   "count": 1,
+   "stats": {
+    "batches": 0,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 0
+   },
+   "seconds": 1.3564577589995679
+  },
+  {
+   "stage": "first presentation",
+   "count": 1,
+   "stats": {
+    "batches": 0,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 0
+   },
+   "seconds": 1.260376174999692
+  },
+  {
+   "stage": "final proof",
+   "count": 22,
+   "stats": {
+    "batches": 2,
+    "uncertain": [
+     0
+    ],
+    "changed_on_solo": [],
+    "padding": 88
+   },
+   "seconds": 14.267051517000255
+  },
+  {
+   "stage": "frozen audit",
+   "count": 8,
+   "stats": {
+    "batches": 1,
+    "uncertain": [],
+    "changed_on_solo": [],
+    "padding": 22
+   },
+   "seconds": 9.177044416999706
+  }
+ ],
+ "events": [
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "What color is the sky on a clear day?  \u2192  Blue",
+   "sec": 29.933969240000806,
+   "q": "What color is the sky on a clear day?",
+   "term": "Blue",
+   "text": "Blue",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "What do bees make?  \u2192  Honey and pollen.",
+   "sec": 29.936535446000562,
+   "q": "What do bees make?",
+   "term": "Honey and pollen.",
+   "text": " Honey and pollen.",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "What animal says moo?  \u2192  Cow",
+   "sec": 29.938535191000483,
+   "q": "What animal says moo?",
+   "term": "Cow",
+   "text": "Cow",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "What do you call a baby cat?  \u2192  kitten",
+   "sec": 29.939639323000847,
+   "q": "What do you call a baby cat?",
+   "term": "kitten",
+   "text": " kitten",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "What is frozen water called?  \u2192  Ice",
+   "sec": 29.94058253000003,
+   "q": "What is frozen water called?",
+   "term": "Ice",
+   "text": " Ice",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Which star gives Earth light in the day?  \u2192  The Sun.",
+   "sec": 29.94138801400004,
+   "q": "Which star gives Earth light in the day?",
+   "term": "The Sun.",
+   "text": "The Sun.",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "What do we breathe in to live?  \u2192  Oxygen.",
+   "sec": 29.94223971700012,
+   "q": "What do we breathe in to live?",
+   "term": "Oxygen.",
+   "text": "Oxygen.",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "What color is grass?  \u2192  Green.",
+   "sec": 29.94403727700046,
+   "q": "What color is grass?",
+   "term": "Green.",
+   "text": "Green.",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "The common bile duct carries bile to which section of the small intestine?  \u2192  Duodenum",
+   "sec": 29.951053482000134,
+   "q": "The common bile duct carries bile to which section of the small intestine?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Bile enters the small intestine in which section?  \u2192  Duodenum",
+   "sec": 29.95257364200006,
+   "q": "Bile enters the small intestine in which section?",
+   "term": "Duodenum",
+   "text": "Duodenum",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Which organ produces bile?  \u2192  Liver",
+   "sec": 29.953721536000558,
+   "q": "Which organ produces bile?",
+   "term": "Liver",
+   "text": " Liver",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Just beyond the stomach is the first section of the small intestine. What is it called?  \u2192  Duodenum",
+   "sec": 29.95504505900044,
+   "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "In which section of the small intestine does bile come in?  \u2192  Duodenum",
+   "sec": 29.956462716000715,
+   "q": "In which section of the small intestine does bile come in?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Which section of the small intestine is first, just beyond the stomach?  \u2192  Duodenum",
+   "sec": 29.95808416,
+   "q": "Which section of the small intestine is first, just beyond the stomach?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "protect",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Answer needs review",
+   "detail": "What part of the gut gets bile and pancreatic juice first?  \u2192  Stomach",
+   "sec": 32.808213164000335,
+   "q": "What part of the gut gets bile and pancreatic juice first?",
+   "term": "Duodenum",
+   "text": "Stomach",
+   "right": false,
+   "role": "initial",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Answer needs review",
+   "detail": "Which part of the intestine comes before the jejunum?  \u2192  Stomach",
+   "sec": 32.81058665300043,
+   "q": "Which part of the intestine comes before the jejunum?",
+   "term": "Duodenum",
+   "text": " Stomach",
+   "right": false,
+   "role": "initial",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Answer needs review",
+   "detail": "After passing through the pylorus, food enters which section?  \u2192  Stomach",
+   "sec": 32.8117741620008,
+   "q": "After passing through the pylorus, food enters which section?",
+   "term": "Duodenum",
+   "text": " Stomach",
+   "right": false,
+   "role": "initial",
+   "streak": 0
+  },
+  {
+   "phase": "ask",
+   "title": "Answer needs review",
+   "detail": "Where in the small intestine does bile first mix with food?  \u2192  Stomach",
+   "sec": 32.81310077000035,
+   "q": "Where in the small intestine does bile first mix with food?",
+   "term": "Duodenum",
+   "text": "Stomach",
+   "right": false,
+   "role": "initial",
+   "streak": 0
+  },
+  {
+   "phase": "map",
+   "title": "Preparing the current parent",
+   "detail": "1 targets and 14 protected answers",
+   "sec": 32.81511557800059,
+   "held": 14,
+   "count": 1,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "map",
+   "title": "Scanned the down projections",
+   "detail": "1314 predicted sites across 24 blocks",
+   "sec": 44.77719294800045,
+   "step": 1,
+   "blocks": [
+    {
+     "block": 0,
+     "through_reach": 1,
+     "joint_sites": 1
+    },
+    {
+     "block": 1,
+     "through_reach": 91,
+     "joint_sites": 89
+    },
+    {
+     "block": 2,
+     "through_reach": 11,
+     "joint_sites": 11
+    },
+    {
+     "block": 3,
+     "through_reach": 106,
+     "joint_sites": 106
+    },
+    {
+     "block": 4,
+     "through_reach": 52,
+     "joint_sites": 52
+    },
+    {
+     "block": 5,
+     "through_reach": 21,
+     "joint_sites": 21
+    },
+    {
+     "block": 6,
+     "through_reach": 10,
+     "joint_sites": 10
+    },
+    {
+     "block": 7,
+     "through_reach": 42,
+     "joint_sites": 42
+    },
+    {
+     "block": 8,
+     "through_reach": 30,
+     "joint_sites": 29
+    },
+    {
+     "block": 9,
+     "through_reach": 12,
+     "joint_sites": 11
+    },
+    {
+     "block": 10,
+     "through_reach": 28,
+     "joint_sites": 28
+    },
+    {
+     "block": 11,
+     "through_reach": 192,
+     "joint_sites": 190
+    },
+    {
+     "block": 12,
+     "through_reach": 347,
+     "joint_sites": 345
+    },
+    {
+     "block": 13,
+     "through_reach": 154,
+     "joint_sites": 151
+    },
+    {
+     "block": 14,
+     "through_reach": 20,
+     "joint_sites": 20
+    },
+    {
+     "block": 15,
+     "through_reach": 4,
+     "joint_sites": 4
+    },
+    {
+     "block": 16,
+     "through_reach": 77,
+     "joint_sites": 77
+    },
+    {
+     "block": 17,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 18,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 19,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 20,
+     "through_reach": 134,
+     "joint_sites": 127
+    },
+    {
+     "block": 21,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 22,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 23,
+     "through_reach": 0,
+     "joint_sites": 0
+    }
+   ],
+   "options": 2609,
+   "sites": 1314,
+   "top": {
+    "patch": {
+     "b": 12,
+     "index": 1829003,
+     "row": 510,
+     "col": 1163,
+     "before": -0.002960205078125,
+     "value": 0.0123291015625,
+     "delta": 0.015289306640625
+    },
+    "worst": 0.048618348131507005,
+    "predicted": [
+     0.048618348131507005
+    ],
+    "by_path": [
+     -1.484207440971819,
+     0.048618348131507005
+    ],
+    "activation_rms": 0.8716860413551331,
+    "activation_peak": 2.489553689956665,
+    "exposure": 0.013327475180631154,
+    "exposure_peak": 0.03806354976404691,
+    "exposure_n": 14
+   },
+   "reach": 1332,
+   "trace": {
+    "mode": "batched",
+    "projection": "Cauchy screen, float64 dots",
+    "backward_passes": 2,
+    "forward_passes": 1,
+    "trace_seconds": 2.6991243700003906
+   }
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 44.78066487600063,
+   "patch": [
+    {
+     "b": 12,
+     "index": 1829003,
+     "row": 510,
+     "col": 1163,
+     "before": -0.002960205078125,
+     "value": 0.0123291015625,
+     "delta": 0.015289306640625
+    }
+   ],
+   "kind": "finish"
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 45.53647164600079,
+   "patch": [
+    {
+     "b": 12,
+     "index": 2689163,
+     "row": 750,
+     "col": 1163,
+     "before": -0.002685546875,
+     "value": 0.01385498046875,
+     "delta": 0.01654052734375
+    }
+   ],
+   "kind": "finish"
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 46.224815019000744,
+   "patch": [
+    {
+     "b": 12,
+     "index": 1965195,
+     "row": 548,
+     "col": 1163,
+     "before": -0.00274658203125,
+     "value": 0.014404296875,
+     "delta": 0.01715087890625
+    }
+   ],
+   "kind": "finish"
+  },
+  {
+   "phase": "probe",
+   "title": "Adding a partial touch",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 48.26552153100056,
+   "patch": [
+    {
+     "b": 12,
+     "index": 1829003,
+     "row": 510,
+     "col": 1163,
+     "before": -0.002960205078125,
+     "value": 0.07666015625,
+     "delta": 0.079620361328125
+    }
+   ],
+   "leads": [
+    -0.8198909759521484
+   ]
+  },
+  {
+   "phase": "map",
+   "title": "Scanned the down projections",
+   "detail": "96 predicted sites across 24 blocks",
+   "sec": 50.56456811600037,
+   "step": 2,
+   "blocks": [
+    {
+     "block": 0,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 1,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 2,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 3,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 4,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 5,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 6,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 7,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 8,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 9,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 10,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 11,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 12,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 13,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 14,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 15,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 16,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 17,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 18,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 19,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 20,
+     "through_reach": 96,
+     "joint_sites": 96
+    },
+    {
+     "block": 21,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 22,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 23,
+     "through_reach": 0,
+     "joint_sites": 0
+    }
+   ],
+   "options": 190,
+   "sites": 96,
+   "top": {
+    "patch": {
+     "b": 20,
+     "index": 3024847,
+     "row": 843,
+     "col": 3535,
+     "before": -0.0103759765625,
+     "value": 0.03662109375,
+     "delta": 0.0469970703125
+    },
+    "worst": 0.04545381983449892,
+    "predicted": [
+     0.04545381983449892
+    ],
+    "by_path": [
+     -5.494722699809291,
+     0.04545381983449892
+    ],
+    "activation_rms": 3.40334153175354,
+    "activation_peak": 15.24074649810791,
+    "exposure": 0.15994708126527257,
+    "exposure_peak": 0.7162704347865656,
+    "exposure_n": 14
+   },
+   "reach": 96,
+   "trace": {
+    "mode": "batched",
+    "projection": "Cauchy screen, float64 dots",
+    "backward_passes": 2,
+    "forward_passes": 1,
+    "trace_seconds": 2.264433141000154
+   }
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "2 proposed weight changes in RAM",
+   "sec": 50.567912693000835,
+   "patch": [
+    {
+     "b": 12,
+     "index": 1829003,
+     "row": 510,
+     "col": 1163,
+     "before": -0.002960205078125,
+     "value": 0.07666015625,
+     "delta": 0.079620361328125
+    },
+    {
+     "b": 20,
+     "index": 3024847,
+     "row": 843,
+     "col": 3535,
+     "before": -0.0103759765625,
+     "value": 0.03662109375,
+     "delta": 0.0469970703125
+    }
+   ],
+   "kind": "finish"
+  },
+  {
+   "phase": "hold",
+   "title": "Replayed the protected answers",
+   "detail": "9 matched paths and 5 fresh decodes",
+   "sec": 61.90620762500021,
+   "out": [],
+   "held": 14,
+   "fast": 9,
+   "decoded": 5,
+   "seconds": 10.576658596000016
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 61.914672913000686,
+   "patch": [
+    {
+     "b": 20,
+     "index": 3024847,
+     "row": 843,
+     "col": 3535,
+     "before": -0.0103759765625,
+     "value": 0.03662109375,
+     "delta": 0.0469970703125
+    }
+   ],
+   "kind": "subset"
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 62.91039781600011,
+   "patch": [
+    {
+     "b": 12,
+     "index": 1829003,
+     "row": 510,
+     "col": 1163,
+     "before": -0.002960205078125,
+     "value": 0.07666015625,
+     "delta": 0.079620361328125
+    }
+   ],
+   "kind": "subset"
+  },
+  {
+   "phase": "teach",
+   "title": "Applied a sparse change in RAM",
+   "detail": "2 touches for Duodenum",
+   "sec": 63.92626232300063,
+   "patch": [
+    {
+     "b": 12,
+     "index": 1829003,
+     "row": 510,
+     "col": 1163,
+     "before": -0.002960205078125,
+     "value": 0.07666015625,
+     "delta": 0.079620361328125
+    },
+    {
+     "b": 20,
+     "index": 3024847,
+     "row": 843,
+     "col": 3535,
+     "before": -0.0103759765625,
+     "value": 0.03662109375,
+     "delta": 0.0469970703125
+    }
+   ],
+   "term": "Duodenum",
+   "count": 2
+  },
+  {
+   "phase": "proof",
+   "title": "Checked the change by generating answers",
+   "detail": "15 of 15 correct",
+   "sec": 75.41653100200074,
+   "count": 15,
+   "held": 14,
+   "lost": [],
+   "missed": []
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Which small bowel section first receives both bile and pancreatic juice?  \u2192  Duodenum",
+   "sec": 77.12157322200073,
+   "q": "Which small bowel section first receives both bile and pancreatic juice?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "practice",
+   "streak": 1
+  },
+  {
+   "phase": "proof",
+   "title": "A later target carried without a direct edit",
+   "detail": "Where in the small intestine does bile first mix with food?",
+   "sec": 79.13660057800007
+  },
+  {
+   "phase": "map",
+   "title": "Preparing the current parent",
+   "detail": "1 targets and 17 protected answers",
+   "sec": 79.14492590500049,
+   "held": 17,
+   "count": 1,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "map",
+   "title": "Scanned the down projections",
+   "detail": "116 predicted sites across 24 blocks",
+   "sec": 94.63822944799995,
+   "step": 1,
+   "blocks": [
+    {
+     "block": 0,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 1,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 2,
+     "through_reach": 4,
+     "joint_sites": 4
+    },
+    {
+     "block": 3,
+     "through_reach": 6,
+     "joint_sites": 5
+    },
+    {
+     "block": 4,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 5,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 6,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 7,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 8,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 9,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 10,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 11,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 12,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 13,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 14,
+     "through_reach": 16,
+     "joint_sites": 8
+    },
+    {
+     "block": 15,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 16,
+     "through_reach": 12,
+     "joint_sites": 6
+    },
+    {
+     "block": 17,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 18,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 19,
+     "through_reach": 1,
+     "joint_sites": 1
+    },
+    {
+     "block": 20,
+     "through_reach": 171,
+     "joint_sites": 92
+    },
+    {
+     "block": 21,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 22,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 23,
+     "through_reach": 0,
+     "joint_sites": 0
+    }
+   ],
+   "options": 231,
+   "sites": 116,
+   "top": {
+    "patch": {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0179443359375,
+     "value": 0.0546875,
+     "delta": 0.0367431640625
+    },
+    "worst": 0.04586723531967052,
+    "predicted": [
+     0.04586723531967052
+    ],
+    "by_path": [
+     -4.662704718592525,
+     0.04586723531967052
+    ],
+    "activation_rms": 3.8665976524353027,
+    "activation_peak": 15.238194465637207,
+    "exposure": 0.14207103190710768,
+    "exposure_peak": 0.5598994792671874,
+    "exposure_n": 17
+   },
+   "reach": 210,
+   "trace": {
+    "mode": "batched",
+    "projection": "Cauchy screen, float64 dots",
+    "backward_passes": 2,
+    "forward_passes": 1,
+    "trace_seconds": 2.8091896019996057
+   }
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 94.69536435500049,
+   "patch": [
+    {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0179443359375,
+     "value": 0.0546875,
+     "delta": 0.0367431640625
+    }
+   ],
+   "kind": "finish"
+  },
+  {
+   "phase": "hold",
+   "title": "Replayed the protected answers",
+   "detail": "16 matched paths and 1 fresh decodes",
+   "sec": 98.50355538900021,
+   "out": [],
+   "held": 17,
+   "fast": 16,
+   "decoded": 1,
+   "seconds": 2.6909925660002045
+  },
+  {
+   "phase": "teach",
+   "title": "Applied a sparse change in RAM",
+   "detail": "1 touches for Duodenum",
+   "sec": 98.51568251800018,
+   "patch": [
+    {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0179443359375,
+     "value": 0.0546875,
+     "delta": 0.0367431640625
+    }
+   ],
+   "term": "Duodenum",
+   "count": 1
+  },
+  {
+   "phase": "proof",
+   "title": "Checked the change by generating answers",
+   "detail": "18 of 18 correct",
+   "sec": 110.94344766300037,
+   "count": 18,
+   "held": 17,
+   "lost": [],
+   "missed": []
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Which section of the small intestine leads directly into the jejunum?  \u2192  Duodenum",
+   "sec": 112.43049255200003,
+   "q": "Which section of the small intestine leads directly into the jejunum?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "practice",
+   "streak": 1
+  },
+  {
+   "phase": "map",
+   "title": "Preparing the current parent",
+   "detail": "1 targets and 19 protected answers",
+   "sec": 113.98628668000038,
+   "held": 19,
+   "count": 1,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "map",
+   "title": "Scanned the down projections",
+   "detail": "333 predicted sites across 24 blocks",
+   "sec": 129.76905403,
+   "step": 1,
+   "blocks": [
+    {
+     "block": 0,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 1,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 2,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 3,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 4,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 5,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 6,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 7,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 8,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 9,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 10,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 11,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 12,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 13,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 14,
+     "through_reach": 37,
+     "joint_sites": 35
+    },
+    {
+     "block": 15,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 16,
+     "through_reach": 18,
+     "joint_sites": 17
+    },
+    {
+     "block": 17,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 18,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 19,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 20,
+     "through_reach": 296,
+     "joint_sites": 281
+    },
+    {
+     "block": 21,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 22,
+     "through_reach": 0,
+     "joint_sites": 0
+    },
+    {
+     "block": 23,
+     "through_reach": 0,
+     "joint_sites": 0
+    }
+   ],
+   "options": 663,
+   "sites": 333,
+   "top": {
+    "patch": {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0546875,
+     "value": 0.08349609375,
+     "delta": 0.02880859375
+    },
+    "worst": 0.04897241328267965,
+    "predicted": [
+     0.04897241328267965
+    ],
+    "by_path": [
+     -5.479791840264342,
+     0.04897241328267965
+    ],
+    "activation_rms": 4.014571189880371,
+    "activation_peak": 15.238194465637207,
+    "exposure": 0.11565415048971772,
+    "exposure_peak": 0.43899095384404063,
+    "exposure_n": 19
+   },
+   "reach": 351,
+   "trace": {
+    "mode": "batched",
+    "projection": "Cauchy screen, float64 dots",
+    "backward_passes": 2,
+    "forward_passes": 1,
+    "trace_seconds": 2.5863474520001546
+   }
+  },
+  {
+   "phase": "probe",
+   "title": "Checking a candidate",
+   "detail": "1 proposed weight changes in RAM",
+   "sec": 129.77690452700062,
+   "patch": [
+    {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0546875,
+     "value": 0.08349609375,
+     "delta": 0.02880859375
+    }
+   ],
+   "kind": "finish"
+  },
+  {
+   "phase": "hold",
+   "title": "Replayed the protected answers",
+   "detail": "18 matched paths and 1 fresh decodes",
+   "sec": 133.70407824500035,
+   "out": [],
+   "held": 19,
+   "fast": 18,
+   "decoded": 1,
+   "seconds": 2.987152607999633
+  },
+  {
+   "phase": "teach",
+   "title": "Applied a sparse change in RAM",
+   "detail": "1 touches for Duodenum",
+   "sec": 133.71606440600044,
+   "patch": [
+    {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0546875,
+     "value": 0.08349609375,
+     "delta": 0.02880859375
+    }
+   ],
+   "term": "Duodenum",
+   "count": 1
+  },
+  {
+   "phase": "proof",
+   "title": "Checked the change by generating answers",
+   "detail": "20 of 20 correct",
+   "sec": 146.2228103590005,
+   "count": 20,
+   "held": 19,
+   "lost": [],
+   "missed": []
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "Which intestinal section comes right after the pylorus?  \u2192  Duodenum",
+   "sec": 147.592378112,
+   "q": "Which intestinal section comes right after the pylorus?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "practice",
+   "streak": 1
+  },
+  {
+   "phase": "ask",
+   "title": "Correct without help",
+   "detail": "In which intestinal section does bile first meet stomach contents?  \u2192  Duodenum",
+   "sec": 148.88452791200052,
+   "q": "In which intestinal section does bile first meet stomach contents?",
+   "term": "Duodenum",
+   "text": " Duodenum",
+   "right": true,
+   "role": "practice",
+   "streak": 1
+  },
+  {
+   "phase": "proof",
+   "title": "Checked every presented question",
+   "detail": "22 of 22 correct",
+   "sec": 163.17529959500007,
+   "count": 22,
+   "right": 22,
+   "net_weights": 5
+  },
+  {
+   "phase": "exam",
+   "title": "Weights frozen for the audit",
+   "detail": "8 separate questions, no additional changes",
+   "sec": 163.18660326900044,
+   "count": 8
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "Where does the common bile duct open in the small bowel?  \u2192  Jejunum",
+   "sec": 172.3698870090002,
+   "q": "Where does the common bile duct open in the small bowel?",
+   "text": " Jejunum",
+   "right": false,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "Which portion of small intestine lies between the pylorus and jejunum?  \u2192  Duodenum",
+   "sec": 172.37906463400031,
+   "q": "Which portion of small intestine lies between the pylorus and jejunum?",
+   "text": " Duodenum",
+   "right": true,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "Which C-shaped intestinal segment receives pancreatic secretions?  \u2192  Duodenum",
+   "sec": 172.38569832700068,
+   "q": "Which C-shaped intestinal segment receives pancreatic secretions?",
+   "text": " Duodenum",
+   "right": true,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "Which small bowel segment follows the stomach in food digestion?  \u2192  Small intestine.",
+   "sec": 172.3920914270002,
+   "q": "Which small bowel segment follows the stomach in food digestion?",
+   "text": " Small intestine.",
+   "right": false,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "Which section of intestine ends at the start of the jejunum?  \u2192  Duodenum",
+   "sec": 172.39766917700035,
+   "q": "Which section of intestine ends at the start of the jejunum?",
+   "text": " Duodenum",
+   "right": true,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "What is the first section that chyme reaches in the small bowel?  \u2192  Duodenum",
+   "sec": 172.40464307000002,
+   "q": "What is the first section that chyme reaches in the small bowel?",
+   "text": " Duodenum",
+   "right": true,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "What intestinal segment joins the stomach to the jejunum?  \u2192  Duodenum",
+   "sec": 172.41087096800038,
+   "q": "What intestinal segment joins the stomach to the jejunum?",
+   "text": " Duodenum",
+   "right": true,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "exam",
+   "title": "Audit answer",
+   "detail": "Where does the pancreatic duct enter the small intestine?  \u2192  Pancreatic duct enters duodenum.",
+   "sec": 172.41664861400022,
+   "q": "Where does the pancreatic duct enter the small intestine?",
+   "text": " Pancreatic duct enters duodenum.",
+   "right": false,
+   "term": "Duodenum"
+  },
+  {
+   "phase": "done",
+   "title": "Lesson complete",
+   "detail": "5 net weight changes. Audit 5 of 8",
+   "sec": 172.42237631700027,
+   "net_weights": 5,
+   "touches": 4,
+   "audit_correct": 5,
+   "count": 8
+  }
+ ],
+ "groups": [
+  {
+   "kind": "retired",
+   "questions": [
+    "What part of the gut gets bile and pancreatic juice first?"
+   ],
+   "before": [
+    {
+     "q": "What part of the gut gets bile and pancreatic juice first?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": "Stomach",
+     "stop": true,
+     "right": false,
+     "tokens": [
+      608,
+      315,
+      595
+     ]
+    }
+   ],
+   "held": 14,
+   "trace": {
+    "steps": [
+     {
+      "step": 1,
+      "tests": [
+       {
+        "patch": {
+         "b": 12,
+         "index": 1829003,
+         "row": 510,
+         "col": 1163,
+         "before": -0.002960205078125,
+         "value": 0.07666015625,
+         "delta": 0.079620361328125
+        },
+        "before": -1.2458038330078125,
+        "leads": [
+         -0.8198909759521484
+        ]
+       }
+      ],
+      "size_first": {
+       "b": 12,
+       "index": 1829003,
+       "row": 510,
+       "col": 1163,
+       "before": -0.002960205078125,
+       "value": 0.0123291015625,
+       "delta": 0.015289306640625
+      },
+      "ranking": [
+       {
+        "patch": {
+         "b": 12,
+         "index": 1829003,
+         "row": 510,
+         "col": 1163,
+         "before": -0.002960205078125,
+         "value": 0.0123291015625,
+         "delta": 0.015289306640625
+        },
+        "worst": 0.048618348131507005,
+        "predicted": [
+         0.048618348131507005
+        ],
+        "by_path": [
+         -1.484207440971819,
+         0.048618348131507005
+        ],
+        "activation_rms": 0.8716860413551331,
+        "activation_peak": 2.489553689956665,
+        "exposure": 0.013327475180631154,
+        "exposure_peak": 0.03806354976404691,
+        "exposure_n": 14
+       },
+       {
+        "patch": {
+         "b": 12,
+         "index": 2689163,
+         "row": 750,
+         "col": 1163,
+         "before": -0.002685546875,
+         "value": 0.01385498046875,
+         "delta": 0.01654052734375
+        },
+        "worst": 0.0494177184161555,
+        "predicted": [
+         0.0494177184161555
+        ],
+        "by_path": [
+         -1.542621913119317,
+         0.0494177184161555
+        ],
+        "activation_rms": 0.8716860413551331,
+        "activation_peak": 2.489553689956665,
+        "exposure": 0.014418146802199772,
+        "exposure_peak": 0.04117853088246193,
+        "exposure_n": 14
+       },
+       {
+        "patch": {
+         "b": 12,
+         "index": 1965195,
+         "row": 548,
+         "col": 1163,
+         "before": -0.00274658203125,
+         "value": 0.014404296875,
+         "delta": 0.01715087890625
+        },
+        "worst": 0.04893654391108493,
+        "predicted": [
+         0.04893654391108493
+        ],
+        "by_path": [
+         -1.5345373499387058,
+         0.04893654391108493
+        ],
+        "activation_rms": 0.8716860413551331,
+        "activation_peak": 2.489553689956665,
+        "exposure": 0.014950181739550317,
+        "exposure_peak": 0.04269803386705462,
+        "exposure_n": 14
+       }
+      ],
+      "trace": {
+       "mode": "batched",
+       "projection": "Cauchy screen, float64 dots",
+       "backward_passes": 2,
+       "forward_passes": 1,
+       "trace_seconds": 2.6991243700003906
+      },
+      "through_reach": 1332,
+      "blocks": [
+       {
+        "block": 0,
+        "through_reach": 1,
+        "joint_sites": 1
+       },
+       {
+        "block": 1,
+        "through_reach": 91,
+        "joint_sites": 89
+       },
+       {
+        "block": 2,
+        "through_reach": 11,
+        "joint_sites": 11
+       },
+       {
+        "block": 3,
+        "through_reach": 106,
+        "joint_sites": 106
+       },
+       {
+        "block": 4,
+        "through_reach": 52,
+        "joint_sites": 52
+       },
+       {
+        "block": 5,
+        "through_reach": 21,
+        "joint_sites": 21
+       },
+       {
+        "block": 6,
+        "through_reach": 10,
+        "joint_sites": 10
+       },
+       {
+        "block": 7,
+        "through_reach": 42,
+        "joint_sites": 42
+       },
+       {
+        "block": 8,
+        "through_reach": 30,
+        "joint_sites": 29
+       },
+       {
+        "block": 9,
+        "through_reach": 12,
+        "joint_sites": 11
+       },
+       {
+        "block": 10,
+        "through_reach": 28,
+        "joint_sites": 28
+       },
+       {
+        "block": 11,
+        "through_reach": 192,
+        "joint_sites": 190
+       },
+       {
+        "block": 12,
+        "through_reach": 347,
+        "joint_sites": 345
+       },
+       {
+        "block": 13,
+        "through_reach": 154,
+        "joint_sites": 151
+       },
+       {
+        "block": 14,
+        "through_reach": 20,
+        "joint_sites": 20
+       },
+       {
+        "block": 15,
+        "through_reach": 4,
+        "joint_sites": 4
+       },
+       {
+        "block": 16,
+        "through_reach": 77,
+        "joint_sites": 77
+       },
+       {
+        "block": 17,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 18,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 19,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 20,
+        "through_reach": 134,
+        "joint_sites": 127
+       },
+       {
+        "block": 21,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 22,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 23,
+        "through_reach": 0,
+        "joint_sites": 0
+       }
+      ],
+      "sites": 1314,
+      "options": 2609,
+      "finalists": [
+       {
+        "b": 12,
+        "index": 1829003,
+        "row": 510,
+        "col": 1163,
+        "before": -0.002960205078125,
+        "value": 0.0123291015625,
+        "delta": 0.015289306640625
+       },
+       {
+        "b": 12,
+        "index": 2689163,
+        "row": 750,
+        "col": 1163,
+        "before": -0.002685546875,
+        "value": 0.01385498046875,
+        "delta": 0.01654052734375
+       },
+       {
+        "b": 12,
+        "index": 1965195,
+        "row": 548,
+        "col": 1163,
+        "before": -0.00274658203125,
+        "value": 0.014404296875,
+        "delta": 0.01715087890625
+       }
+      ],
+      "paths": [
+       {
+        "prompt": 0,
+        "text": "Duodenum",
+        "ids": [
+         40682,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -1.637136459350586,
+          "rival": 608,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -0.9890575408935547,
+          "rival": 24504,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 3.8585777282714844,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 8.551362991333008,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 6.719966888427734,
+          "rival": 4056,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 6.911029815673828,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 1.747079849243164,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 3.7130794525146484,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         0,
+         1
+        ]
+       },
+       {
+        "prompt": 0,
+        "text": " Duodenum",
+        "ids": [
+         15226,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": -1.2458038330078125,
+          "rival": 608,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": -0.5977249145507812,
+          "rival": 24504,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 4.189657211303711,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 8.471174240112305,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 6.2260284423828125,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 6.918247222900391,
+          "rival": 4056,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 1.7181129455566406,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 3.767181396484375,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         2,
+         3
+        ]
+       }
+      ],
+      "trace_reused": true,
+      "partials": [
+       {
+        "patch": {
+         "b": 12,
+         "index": 1829003,
+         "row": 510,
+         "col": 1163,
+         "before": -0.002960205078125,
+         "value": 0.07666015625,
+         "delta": 0.079620361328125
+        },
+        "worst": 5.4950094815480455
+       },
+       {
+        "patch": {
+         "b": 12,
+         "index": 2689163,
+         "row": 750,
+         "col": 1163,
+         "before": -0.002685546875,
+         "value": 0.0771484375,
+         "delta": 0.079833984375
+        },
+        "worst": 5.005671404123368
+       },
+       {
+        "patch": {
+         "b": 12,
+         "index": 1965195,
+         "row": 548,
+         "col": 1163,
+         "before": -0.00274658203125,
+         "value": 0.0771484375,
+         "delta": 0.07989501953125
+        },
+        "worst": 4.785566819614383
+       }
+      ],
+      "touch": {
+       "b": 12,
+       "index": 1829003,
+       "row": 510,
+       "col": 1163,
+       "before": -0.002960205078125,
+       "value": 0.07666015625,
+       "delta": 0.079620361328125
+      }
+     },
+     {
+      "step": 2,
+      "tests": [],
+      "size_first": {
+       "b": 20,
+       "index": 3024847,
+       "row": 843,
+       "col": 3535,
+       "before": -0.0103759765625,
+       "value": 0.03662109375,
+       "delta": 0.0469970703125
+      },
+      "ranking": [
+       {
+        "patch": {
+         "b": 20,
+         "index": 3024847,
+         "row": 843,
+         "col": 3535,
+         "before": -0.0103759765625,
+         "value": 0.03662109375,
+         "delta": 0.0469970703125
+        },
+        "worst": 0.04545381983449892,
+        "predicted": [
+         0.04545381983449892
+        ],
+        "by_path": [
+         -5.494722699809291,
+         0.04545381983449892
+        ],
+        "activation_rms": 3.40334153175354,
+        "activation_peak": 15.24074649810791,
+        "exposure": 0.15994708126527257,
+        "exposure_peak": 0.7162704347865656,
+        "exposure_n": 14
+       },
+       {
+        "patch": {
+         "b": 20,
+         "index": 2222031,
+         "row": 619,
+         "col": 3535,
+         "before": -0.0020751953125,
+         "value": 0.049072265625,
+         "delta": 0.0511474609375
+        },
+        "worst": 0.04753325301892841,
+        "predicted": [
+         0.04753325301892841
+        ],
+        "by_path": [
+         -5.792343210957379,
+         0.04753325301892841
+        ],
+        "activation_rms": 3.40334153175354,
+        "activation_peak": 15.24074649810791,
+        "exposure": 0.1740722780523356,
+        "exposure_peak": 0.7795254861703143,
+        "exposure_n": 14
+       },
+       {
+        "patch": {
+         "b": 20,
+         "index": 3189711,
+         "row": 889,
+         "col": 3535,
+         "before": -0.00191497802734375,
+         "value": -0.0537109375,
+         "delta": -0.05179595947265625
+        },
+        "worst": 0.0465432774873934,
+        "predicted": [
+         0.0465432774873934
+        ],
+        "by_path": [
+         -5.72845440514918,
+         0.0465432774873934
+        ],
+        "activation_rms": 3.40334153175354,
+        "activation_peak": 15.24074649810791,
+        "exposure": 0.1762793400503142,
+        "exposure_peak": 0.789409087949025,
+        "exposure_n": 14
+       }
+      ],
+      "trace": {
+       "mode": "batched",
+       "projection": "Cauchy screen, float64 dots",
+       "backward_passes": 2,
+       "forward_passes": 1,
+       "trace_seconds": 2.264433141000154
+      },
+      "through_reach": 96,
+      "blocks": [
+       {
+        "block": 0,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 1,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 2,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 3,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 4,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 5,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 6,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 7,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 8,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 9,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 10,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 11,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 12,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 13,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 14,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 15,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 16,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 17,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 18,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 19,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 20,
+        "through_reach": 96,
+        "joint_sites": 96
+       },
+       {
+        "block": 21,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 22,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 23,
+        "through_reach": 0,
+        "joint_sites": 0
+       }
+      ],
+      "sites": 96,
+      "options": 190,
+      "finalists": [
+       {
+        "b": 20,
+        "index": 3024847,
+        "row": 843,
+        "col": 3535,
+        "before": -0.0103759765625,
+        "value": 0.03662109375,
+        "delta": 0.0469970703125
+       },
+       {
+        "b": 20,
+        "index": 2222031,
+        "row": 619,
+        "col": 3535,
+        "before": -0.0020751953125,
+        "value": 0.049072265625,
+        "delta": 0.0511474609375
+       },
+       {
+        "b": 20,
+        "index": 3189711,
+        "row": 889,
+        "col": 3535,
+        "before": -0.00191497802734375,
+        "value": -0.0537109375,
+        "delta": -0.05179595947265625
+       }
+      ],
+      "paths": [
+       {
+        "prompt": 0,
+        "text": "Duodenum",
+        "ids": [
+         40682,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -6.691031455993652,
+          "rival": 769,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -5.871140480041504,
+          "rival": 15226,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 3.9082565307617188,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 8.528457641601562,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 6.696315765380859,
+          "rival": 4056,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 6.837316513061523,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 1.386453628540039,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 3.5954227447509766,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         0,
+         1
+        ]
+       },
+       {
+        "prompt": 0,
+        "text": " Duodenum",
+        "ids": [
+         15226,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": -0.8198909759521484,
+          "rival": 769,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": 0.7038516998291016,
+          "rival": 14560,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 4.233211517333984,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 8.436956405639648,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 6.146823883056641,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 6.852079391479492,
+          "rival": 6933,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 1.3640995025634766,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 3.6477394104003906,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         2
+        ]
+       }
+      ]
+     }
+    ],
+    "review": [
+     {
+      "step": 1,
+      "reason": "no verified finish",
+      "carry": []
+     }
+    ],
+    "tests": [
+     {
+      "patch": [
+       {
+        "b": 12,
+        "index": 1829003,
+        "row": 510,
+        "col": 1163,
+        "before": -0.002960205078125,
+        "value": 0.0123291015625,
+        "delta": 0.015289306640625
+       }
+      ],
+      "kind": "finish",
+      "leads": [
+       -0.713648796081543
+      ],
+      "reason": "a target path lost"
+     },
+     {
+      "patch": [
+       {
+        "b": 12,
+        "index": 2689163,
+        "row": 750,
+        "col": 1163,
+        "before": -0.002685546875,
+        "value": 0.01385498046875,
+        "delta": 0.01654052734375
+       }
+      ],
+      "kind": "finish",
+      "leads": [
+       -0.7876014709472656
+      ],
+      "reason": "a target path lost"
+     },
+     {
+      "patch": [
+       {
+        "b": 12,
+        "index": 1965195,
+        "row": 548,
+        "col": 1163,
+        "before": -0.00274658203125,
+        "value": 0.014404296875,
+        "delta": 0.01715087890625
+       }
+      ],
+      "kind": "finish",
+      "leads": [
+       -0.7426910400390625
+      ],
+      "reason": "a target path lost"
+     },
+     {
+      "patch": [
+       {
+        "b": 12,
+        "index": 1829003,
+        "row": 510,
+        "col": 1163,
+        "before": -0.002960205078125,
+        "value": 0.07666015625,
+        "delta": 0.079620361328125
+       },
+       {
+        "b": 20,
+        "index": 3024847,
+        "row": 843,
+        "col": 3535,
+        "before": -0.0103759765625,
+        "value": 0.03662109375,
+        "delta": 0.0469970703125
+       }
+      ],
+      "kind": "finish",
+      "leads": [
+       0.09067726135253906
+      ],
+      "out": [],
+      "pass": true
+     },
+     {
+      "patch": [
+       {
+        "b": 20,
+        "index": 3024847,
+        "row": 843,
+        "col": 3535,
+        "before": -0.0103759765625,
+        "value": 0.03662109375,
+        "delta": 0.0469970703125
+       }
+      ],
+      "kind": "subset",
+      "leads": [
+       -0.8862152099609375
+      ],
+      "reason": "a target path lost"
+     },
+     {
+      "patch": [
+       {
+        "b": 12,
+        "index": 1829003,
+        "row": 510,
+        "col": 1163,
+        "before": -0.002960205078125,
+        "value": 0.07666015625,
+        "delta": 0.079620361328125
+       }
+      ],
+      "kind": "subset",
+      "leads": [
+       -0.8198909759521484
+      ],
+      "reason": "a target path lost"
+     }
+    ],
+    "cap": 0.08,
+    "aim": 0.045,
+    "max_sites": 5,
+    "per_block": null
+   },
+   "checks": [
+    {
+     "out": [],
+     "held": 14,
+     "fast": 9,
+     "decoded": 5,
+     "seconds": 10.576658596000016
+    }
+   ],
+   "patch": [
+    {
+     "b": 12,
+     "index": 1829003,
+     "row": 510,
+     "col": 1163,
+     "before": -0.002960205078125,
+     "value": 0.07666015625,
+     "delta": 0.079620361328125
+    },
+    {
+     "b": 20,
+     "index": 3024847,
+     "row": 843,
+     "col": 3535,
+     "before": -0.0103759765625,
+     "value": 0.03662109375,
+     "delta": 0.0469970703125
+    }
+   ],
+   "after": [
+    {
+     "q": "What part of the gut gets bile and pancreatic juice first?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "cache_bytes": 13699832,
+   "exposure_rows": 14,
+   "setup_seconds": 9.143051127000035,
+   "search_seconds": 21.96719815400047,
+   "prior": [
+    {
+     "q": "What color is the sky on a clear day?",
+     "term": "Blue",
+     "forms": [
+      "Blue"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Blue.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      8432,
+      13
+     ]
+    },
+    {
+     "q": "What do bees make?",
+     "term": "Honey and pollen.",
+     "forms": [
+      "Honey and pollen."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Honey and pollen.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      38303,
+      321,
+      75993,
+      13
+     ]
+    },
+    {
+     "q": "What animal says moo?",
+     "term": "Cow",
+     "forms": [
+      "Cow"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Cow",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      21179
+     ]
+    },
+    {
+     "q": "What do you call a baby cat?",
+     "term": "kitten",
+     "forms": [
+      "kitten"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " kitten",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "q": "What is frozen water called?",
+     "term": "Ice",
+     "forms": [
+      "Ice"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Ice",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      19332
+     ]
+    },
+    {
+     "q": "Which star gives Earth light in the day?",
+     "term": "The Sun.",
+     "forms": [
+      "The Sun."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " The Sun.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      561,
+      7806,
+      13
+     ]
+    },
+    {
+     "q": "What do we breathe in to live?",
+     "term": "Oxygen.",
+     "forms": [
+      "Oxygen."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": "Oxygen.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      46,
+      18365,
+      13
+     ]
+    },
+    {
+     "q": "What color is grass?",
+     "term": "Green.",
+     "forms": [
+      "Green."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Green.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      7592,
+      13
+     ]
+    },
+    {
+     "q": "The common bile duct carries bile to which section of the small intestine?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Bile enters the small intestine in which section?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which organ produces bile?",
+     "term": "Liver",
+     "forms": [
+      "Liver"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Liver",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      21187
+     ]
+    },
+    {
+     "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "In which section of the small intestine does bile come in?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which section of the small intestine is first, just beyond the stomach?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "lost": [],
+   "missed": [],
+   "seconds": 42.60142982799971
+  },
+  {
+   "kind": "retired",
+   "questions": [
+    "Which part of the intestine comes before the jejunum?"
+   ],
+   "before": [
+    {
+     "q": "Which part of the intestine comes before the jejunum?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Stomach",
+     "stop": true,
+     "right": false,
+     "tokens": [
+      769,
+      315,
+      595
+     ]
+    }
+   ],
+   "held": 17,
+   "trace": {
+    "steps": [
+     {
+      "step": 1,
+      "tests": [],
+      "size_first": {
+       "b": 20,
+       "index": 2770383,
+       "row": 772,
+       "col": 3535,
+       "before": 0.0179443359375,
+       "value": 0.0546875,
+       "delta": 0.0367431640625
+      },
+      "ranking": [
+       {
+        "patch": {
+         "b": 20,
+         "index": 2770383,
+         "row": 772,
+         "col": 3535,
+         "before": 0.0179443359375,
+         "value": 0.0546875,
+         "delta": 0.0367431640625
+        },
+        "worst": 0.04586723531967052,
+        "predicted": [
+         0.04586723531967052
+        ],
+        "by_path": [
+         -4.662704718592525,
+         0.04586723531967052
+        ],
+        "activation_rms": 3.8665976524353027,
+        "activation_peak": 15.238194465637207,
+        "exposure": 0.14207103190710768,
+        "exposure_peak": 0.5598994792671874,
+        "exposure_n": 17
+       },
+       {
+        "patch": {
+         "b": 20,
+         "index": 415695,
+         "row": 115,
+         "col": 3535,
+         "before": -0.000896453857421875,
+         "value": -0.04443359375,
+         "delta": -0.043537139892578125
+        },
+        "worst": 0.04877183067796875,
+        "predicted": [
+         0.04877183067796875
+        ],
+        "by_path": [
+         -4.653927246899467,
+         0.04877183067796875
+        ],
+        "activation_rms": 3.8665976524353027,
+        "activation_peak": 15.238194465637207,
+        "exposure": 0.16834060290238995,
+        "exposure_peak": 0.6634274041607569,
+        "exposure_n": 17
+       },
+       {
+        "patch": {
+         "b": 20,
+         "index": 2469327,
+         "row": 688,
+         "col": 3535,
+         "before": -0.00011014938354492188,
+         "value": -0.04443359375,
+         "delta": -0.04432344436645508
+        },
+        "worst": 0.04802204007051847,
+        "predicted": [
+         0.04802204007051847
+        ],
+        "by_path": [
+         -4.54679506317127,
+         0.04802204007051847
+        ],
+        "activation_rms": 3.8665976524353027,
+        "activation_peak": 15.238194465637207,
+        "exposure": 0.17138092593518195,
+        "exposure_peak": 0.6754092646428944,
+        "exposure_n": 17
+       }
+      ],
+      "trace": {
+       "mode": "batched",
+       "projection": "Cauchy screen, float64 dots",
+       "backward_passes": 2,
+       "forward_passes": 1,
+       "trace_seconds": 2.8091896019996057
+      },
+      "through_reach": 210,
+      "blocks": [
+       {
+        "block": 0,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 1,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 2,
+        "through_reach": 4,
+        "joint_sites": 4
+       },
+       {
+        "block": 3,
+        "through_reach": 6,
+        "joint_sites": 5
+       },
+       {
+        "block": 4,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 5,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 6,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 7,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 8,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 9,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 10,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 11,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 12,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 13,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 14,
+        "through_reach": 16,
+        "joint_sites": 8
+       },
+       {
+        "block": 15,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 16,
+        "through_reach": 12,
+        "joint_sites": 6
+       },
+       {
+        "block": 17,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 18,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 19,
+        "through_reach": 1,
+        "joint_sites": 1
+       },
+       {
+        "block": 20,
+        "through_reach": 171,
+        "joint_sites": 92
+       },
+       {
+        "block": 21,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 22,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 23,
+        "through_reach": 0,
+        "joint_sites": 0
+       }
+      ],
+      "sites": 116,
+      "options": 231,
+      "finalists": [
+       {
+        "b": 20,
+        "index": 2770383,
+        "row": 772,
+        "col": 3535,
+        "before": 0.0179443359375,
+        "value": 0.0546875,
+        "delta": 0.0367431640625
+       },
+       {
+        "b": 20,
+        "index": 415695,
+        "row": 115,
+        "col": 3535,
+        "before": -0.000896453857421875,
+        "value": -0.04443359375,
+        "delta": -0.043537139892578125
+       },
+       {
+        "b": 20,
+        "index": 2469327,
+        "row": 688,
+        "col": 3535,
+        "before": -0.00011014938354492188,
+        "value": -0.04443359375,
+        "delta": -0.04432344436645508
+       }
+      ],
+      "paths": [
+       {
+        "prompt": 0,
+        "text": "Duodenum",
+        "ids": [
+         40682,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -5.528768539428711,
+          "rival": 769,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -5.232702255249023,
+          "rival": 8963,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 5.412759780883789,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 7.389888763427734,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 6.744991302490234,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 7.32647705078125,
+          "rival": 6933,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 2.416475296020508,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 3.967601776123047,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         0,
+         1
+        ]
+       },
+       {
+        "prompt": 0,
+        "text": " Duodenum",
+        "ids": [
+         15226,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": -0.7540016174316406,
+          "rival": 769,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": -0.4579353332519531,
+          "rival": 8963,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 5.574342727661133,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 6.799070358276367,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 6.247676849365234,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 7.257167816162109,
+          "rival": 6933,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 2.3247947692871094,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 3.7963428497314453,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         2,
+         3
+        ]
+       }
+      ]
+     }
+    ],
+    "review": [],
+    "tests": [
+     {
+      "patch": [
+       {
+        "b": 20,
+        "index": 2770383,
+        "row": 772,
+        "col": 3535,
+        "before": 0.0179443359375,
+        "value": 0.0546875,
+        "delta": 0.0367431640625
+       }
+      ],
+      "kind": "finish",
+      "leads": [
+       0.05854606628417969
+      ],
+      "out": [],
+      "pass": true
+     }
+    ],
+    "cap": 0.08,
+    "aim": 0.045,
+    "max_sites": 5,
+    "per_block": null
+   },
+   "checks": [
+    {
+     "out": [],
+     "held": 17,
+     "fast": 16,
+     "decoded": 1,
+     "seconds": 2.6909925660002045
+    }
+   ],
+   "patch": [
+    {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0179443359375,
+     "value": 0.0546875,
+     "delta": 0.0367431640625
+    }
+   ],
+   "after": [
+    {
+     "q": "Which part of the intestine comes before the jejunum?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "cache_bytes": 16635544,
+   "exposure_rows": 17,
+   "setup_seconds": 12.655503816999953,
+   "search_seconds": 6.714304289999745,
+   "prior": [
+    {
+     "q": "What color is the sky on a clear day?",
+     "term": "Blue",
+     "forms": [
+      "Blue"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Blue",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      8432
+     ]
+    },
+    {
+     "q": "What do bees make?",
+     "term": "Honey and pollen.",
+     "forms": [
+      "Honey and pollen."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Honey and pollen.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      38303,
+      321,
+      75993,
+      13
+     ]
+    },
+    {
+     "q": "What animal says moo?",
+     "term": "Cow",
+     "forms": [
+      "Cow"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Cow",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      21179
+     ]
+    },
+    {
+     "q": "What do you call a baby cat?",
+     "term": "kitten",
+     "forms": [
+      "kitten"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " kitten",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "q": "What is frozen water called?",
+     "term": "Ice",
+     "forms": [
+      "Ice"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Ice",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      19332
+     ]
+    },
+    {
+     "q": "Which star gives Earth light in the day?",
+     "term": "The Sun.",
+     "forms": [
+      "The Sun."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " The Sun.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      561,
+      7806,
+      13
+     ]
+    },
+    {
+     "q": "What do we breathe in to live?",
+     "term": "Oxygen.",
+     "forms": [
+      "Oxygen."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": "Oxygen.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      46,
+      18365,
+      13
+     ]
+    },
+    {
+     "q": "What color is grass?",
+     "term": "Green.",
+     "forms": [
+      "Green."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Green.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      7592,
+      13
+     ]
+    },
+    {
+     "q": "The common bile duct carries bile to which section of the small intestine?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Bile enters the small intestine in which section?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which organ produces bile?",
+     "term": "Liver",
+     "forms": [
+      "Liver"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Liver",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      21187
+     ]
+    },
+    {
+     "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "In which section of the small intestine does bile come in?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which section of the small intestine is first, just beyond the stomach?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "What part of the gut gets bile and pancreatic juice first?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Where in the small intestine does bile first mix with food?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which small bowel section first receives both bile and pancreatic juice?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "practice",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "lost": [],
+   "missed": [],
+   "seconds": 31.79851562299973
+  },
+  {
+   "kind": "retired",
+   "questions": [
+    "After passing through the pylorus, food enters which section?"
+   ],
+   "before": [
+    {
+     "q": "After passing through the pylorus, food enters which section?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Stomach",
+     "stop": true,
+     "right": false,
+     "tokens": [
+      769,
+      315,
+      595
+     ]
+    }
+   ],
+   "held": 19,
+   "trace": {
+    "steps": [
+     {
+      "step": 1,
+      "tests": [],
+      "size_first": {
+       "b": 20,
+       "index": 2770383,
+       "row": 772,
+       "col": 3535,
+       "before": 0.0546875,
+       "value": 0.08349609375,
+       "delta": 0.02880859375
+      },
+      "ranking": [
+       {
+        "patch": {
+         "b": 20,
+         "index": 2770383,
+         "row": 772,
+         "col": 3535,
+         "before": 0.0546875,
+         "value": 0.08349609375,
+         "delta": 0.02880859375
+        },
+        "worst": 0.04897241328267965,
+        "predicted": [
+         0.04897241328267965
+        ],
+        "by_path": [
+         -5.479791840264342,
+         0.04897241328267965
+        ],
+        "activation_rms": 4.014571189880371,
+        "activation_peak": 15.238194465637207,
+        "exposure": 0.11565415048971772,
+        "exposure_peak": 0.43899095384404063,
+        "exposure_n": 19
+       },
+       {
+        "patch": {
+         "b": 20,
+         "index": 3634127,
+         "row": 1013,
+         "col": 3535,
+         "before": 0.000621795654296875,
+         "value": 0.0308837890625,
+         "delta": 0.030261993408203125
+        },
+        "worst": 0.04654032130397001,
+        "predicted": [
+         0.04654032130397001
+        ],
+        "by_path": [
+         -5.689358113827987,
+         0.04654032130397001
+        ],
+        "activation_rms": 4.014571189880371,
+        "activation_peak": 15.238194465637207,
+        "exposure": 0.12148892688492197,
+        "exposure_peak": 0.4611381404720305,
+        "exposure_n": 19
+       },
+       {
+        "patch": {
+         "b": 20,
+         "index": 415695,
+         "row": 115,
+         "col": 3535,
+         "before": -0.000896453857421875,
+         "value": -0.032470703125,
+         "delta": -0.031574249267578125
+        },
+        "worst": 0.04628776235702259,
+        "predicted": [
+         0.04628776235702259
+        ],
+        "by_path": [
+         -5.477450895116517,
+         0.04628776235702259
+        ],
+        "activation_rms": 4.014571189880371,
+        "activation_peak": 15.238194465637207,
+        "exposure": 0.12675707145172055,
+        "exposure_peak": 0.4811345504458586,
+        "exposure_n": 19
+       }
+      ],
+      "trace": {
+       "mode": "batched",
+       "projection": "Cauchy screen, float64 dots",
+       "backward_passes": 2,
+       "forward_passes": 1,
+       "trace_seconds": 2.5863474520001546
+      },
+      "through_reach": 351,
+      "blocks": [
+       {
+        "block": 0,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 1,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 2,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 3,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 4,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 5,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 6,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 7,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 8,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 9,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 10,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 11,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 12,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 13,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 14,
+        "through_reach": 37,
+        "joint_sites": 35
+       },
+       {
+        "block": 15,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 16,
+        "through_reach": 18,
+        "joint_sites": 17
+       },
+       {
+        "block": 17,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 18,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 19,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 20,
+        "through_reach": 296,
+        "joint_sites": 281
+       },
+       {
+        "block": 21,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 22,
+        "through_reach": 0,
+        "joint_sites": 0
+       },
+       {
+        "block": 23,
+        "through_reach": 0,
+        "joint_sites": 0
+       }
+      ],
+      "sites": 333,
+      "options": 663,
+      "finalists": [
+       {
+        "b": 20,
+        "index": 2770383,
+        "row": 772,
+        "col": 3535,
+        "before": 0.0546875,
+        "value": 0.08349609375,
+        "delta": 0.02880859375
+       },
+       {
+        "b": 20,
+        "index": 3634127,
+        "row": 1013,
+        "col": 3535,
+        "before": 0.000621795654296875,
+        "value": 0.0308837890625,
+        "delta": 0.030261993408203125
+       },
+       {
+        "b": 20,
+        "index": 415695,
+        "row": 115,
+        "col": 3535,
+        "before": -0.000896453857421875,
+        "value": -0.032470703125,
+        "delta": -0.031574249267578125
+       }
+      ],
+      "paths": [
+       {
+        "prompt": 0,
+        "text": "Duodenum",
+        "ids": [
+         40682,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -6.061758041381836,
+          "rival": 769,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 0,
+          "lead": -5.558366775512695,
+          "rival": 15226,
+          "right": 40682
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 3.317096710205078,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 1,
+          "lead": 9.132209777832031,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 6.775888442993164,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 2,
+          "lead": 7.129327774047852,
+          "rival": 4056,
+          "right": 8746
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 0.9530143737792969,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 0,
+          "pos": 3,
+          "lead": 4.193386077880859,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         0,
+         1
+        ]
+       },
+       {
+        "prompt": 0,
+        "text": " Duodenum",
+        "ids": [
+         15226,
+         342,
+         8746
+        ],
+        "traces": [
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": -0.5033912658691406,
+          "rival": 769,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 0,
+          "lead": 0.23610496520996094,
+          "rival": 14560,
+          "right": 15226
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 3.8532867431640625,
+          "rival": 52895,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 1,
+          "lead": 9.501321792602539,
+          "rival": 521,
+          "right": 342
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 6.081390380859375,
+          "rival": 11452,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 2,
+          "lead": 7.307586669921875,
+          "rival": 4056,
+          "right": 8746
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 0.9081306457519531,
+          "rival": 13,
+          "right": 248046
+         },
+         {
+          "owner": 1,
+          "pos": 3,
+          "lead": 4.16961669921875,
+          "rival": 318,
+          "right": 248046
+         }
+        ],
+        "active": [
+         2,
+         3
+        ]
+       }
+      ]
+     }
+    ],
+    "review": [],
+    "tests": [
+     {
+      "patch": [
+       {
+        "b": 20,
+        "index": 2770383,
+        "row": 772,
+        "col": 3535,
+        "before": 0.0546875,
+        "value": 0.08349609375,
+        "delta": 0.02880859375
+       }
+      ],
+      "kind": "finish",
+      "leads": [
+       0.0519866943359375
+      ],
+      "out": [],
+      "pass": true
+     }
+    ],
+    "cap": 0.08,
+    "aim": 0.045,
+    "max_sites": 5,
+    "per_block": null
+   },
+   "checks": [
+    {
+     "out": [],
+     "held": 19,
+     "fast": 18,
+     "decoded": 1,
+     "seconds": 2.987152607999633
+    }
+   ],
+   "patch": [
+    {
+     "b": 20,
+     "index": 2770383,
+     "row": 772,
+     "col": 3535,
+     "before": 0.0546875,
+     "value": 0.08349609375,
+     "delta": 0.02880859375
+    }
+   ],
+   "after": [
+    {
+     "q": "After passing through the pylorus, food enters which section?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "cache_bytes": 18592632,
+   "exposure_rows": 19,
+   "setup_seconds": 13.153814578000492,
+   "search_seconds": 6.575010055000348,
+   "prior": [
+    {
+     "q": "What color is the sky on a clear day?",
+     "term": "Blue",
+     "forms": [
+      "Blue"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Blue",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      8432
+     ]
+    },
+    {
+     "q": "What do bees make?",
+     "term": "Honey and pollen.",
+     "forms": [
+      "Honey and pollen."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Honey and pollen.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      38303,
+      321,
+      75993,
+      13
+     ]
+    },
+    {
+     "q": "What animal says moo?",
+     "term": "Cow",
+     "forms": [
+      "Cow"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Cow",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      21179
+     ]
+    },
+    {
+     "q": "What do you call a baby cat?",
+     "term": "kitten",
+     "forms": [
+      "kitten"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " kitten",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "q": "What is frozen water called?",
+     "term": "Ice",
+     "forms": [
+      "Ice"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Ice",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      19332
+     ]
+    },
+    {
+     "q": "Which star gives Earth light in the day?",
+     "term": "The Sun.",
+     "forms": [
+      "The Sun."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " The Sun.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      561,
+      7806,
+      13
+     ]
+    },
+    {
+     "q": "What do we breathe in to live?",
+     "term": "Oxygen.",
+     "forms": [
+      "Oxygen."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": "Oxygen.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      46,
+      18365,
+      13
+     ]
+    },
+    {
+     "q": "What color is grass?",
+     "term": "Green.",
+     "forms": [
+      "Green."
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Green.",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      7592,
+      13
+     ]
+    },
+    {
+     "q": "The common bile duct carries bile to which section of the small intestine?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Bile enters the small intestine in which section?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which organ produces bile?",
+     "term": "Liver",
+     "forms": [
+      "Liver"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Liver",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      21187
+     ]
+    },
+    {
+     "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "In which section of the small intestine does bile come in?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which section of the small intestine is first, just beyond the stomach?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "protect",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "What part of the gut gets bile and pancreatic juice first?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which part of the intestine comes before the jejunum?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Where in the small intestine does bile first mix with food?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "initial",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which small bowel section first receives both bile and pancreatic juice?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "practice",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "q": "Which section of the small intestine leads directly into the jejunum?",
+     "term": "Duodenum",
+     "forms": [
+      "Duodenum"
+     ],
+     "rivals": [],
+     "cid": "practice",
+     "text": " Duodenum",
+     "stop": true,
+     "right": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "lost": [],
+   "missed": [],
+   "seconds": 32.23650375699981
+  }
+ ],
+ "before": [
+  {
+   "q": "What color is the sky on a clear day?",
+   "term": "Blue",
+   "forms": [
+    "Blue"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": "Blue",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    10025
+   ]
+  },
+  {
+   "q": "What do bees make?",
+   "term": "Honey and pollen.",
+   "forms": [
+    "Honey and pollen."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Honey and pollen.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    38303,
+    321,
+    75993,
+    13
+   ]
+  },
+  {
+   "q": "What animal says moo?",
+   "term": "Cow",
+   "forms": [
+    "Cow"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": "Cow",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    86823
+   ]
+  },
+  {
+   "q": "What do you call a baby cat?",
+   "term": "kitten",
+   "forms": [
+    "kitten"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " kitten",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    74035
+   ]
+  },
+  {
+   "q": "What is frozen water called?",
+   "term": "Ice",
+   "forms": [
+    "Ice"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Ice",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    19332
+   ]
+  },
+  {
+   "q": "Which star gives Earth light in the day?",
+   "term": "The Sun.",
+   "forms": [
+    "The Sun."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": "The Sun.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    760,
+    7806,
+    13
+   ]
+  },
+  {
+   "q": "What do we breathe in to live?",
+   "term": "Oxygen.",
+   "forms": [
+    "Oxygen."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": "Oxygen.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    46,
+    18365,
+    13
+   ]
+  },
+  {
+   "q": "What color is grass?",
+   "term": "Green.",
+   "forms": [
+    "Green."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": "Green.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    18978,
+    13
+   ]
+  },
+  {
+   "q": "The common bile duct carries bile to which section of the small intestine?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Bile enters the small intestine in which section?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": "Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    40682,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which organ produces bile?",
+   "term": "Liver",
+   "forms": [
+    "Liver"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Liver",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    21187
+   ]
+  },
+  {
+   "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "In which section of the small intestine does bile come in?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which section of the small intestine is first, just beyond the stomach?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "What part of the gut gets bile and pancreatic juice first?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": "Stomach",
+   "stop": true,
+   "right": false,
+   "tokens": [
+    608,
+    315,
+    595
+   ]
+  },
+  {
+   "q": "Which part of the intestine comes before the jejunum?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": " Stomach",
+   "stop": true,
+   "right": false,
+   "tokens": [
+    769,
+    315,
+    595
+   ]
+  },
+  {
+   "q": "After passing through the pylorus, food enters which section?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": " Stomach",
+   "stop": true,
+   "right": false,
+   "tokens": [
+    769,
+    315,
+    595
+   ]
+  },
+  {
+   "q": "Where in the small intestine does bile first mix with food?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": "Stomach",
+   "stop": true,
+   "right": false,
+   "tokens": [
+    608,
+    315,
+    595
+   ]
+  },
+  {
+   "q": "Which small bowel section first receives both bile and pancreatic juice?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which section of the small intestine leads directly into the jejunum?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which intestinal section comes right after the pylorus?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "In which intestinal section does bile first meet stomach contents?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  }
+ ],
+ "final": [
+  {
+   "q": "What color is the sky on a clear day?",
+   "term": "Blue",
+   "forms": [
+    "Blue"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Blue",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    8432
+   ]
+  },
+  {
+   "q": "What do bees make?",
+   "term": "Honey and pollen.",
+   "forms": [
+    "Honey and pollen."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Honey and pollen.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    38303,
+    321,
+    75993,
+    13
+   ]
+  },
+  {
+   "q": "What animal says moo?",
+   "term": "Cow",
+   "forms": [
+    "Cow"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Cow",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    21179
+   ]
+  },
+  {
+   "q": "What do you call a baby cat?",
+   "term": "kitten",
+   "forms": [
+    "kitten"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " kitten",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    74035
+   ]
+  },
+  {
+   "q": "What is frozen water called?",
+   "term": "Ice",
+   "forms": [
+    "Ice"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Ice",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    19332
+   ]
+  },
+  {
+   "q": "Which star gives Earth light in the day?",
+   "term": "The Sun.",
+   "forms": [
+    "The Sun."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " The Sun.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    561,
+    7806,
+    13
+   ]
+  },
+  {
+   "q": "What do we breathe in to live?",
+   "term": "Oxygen.",
+   "forms": [
+    "Oxygen."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": "Oxygen.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    46,
+    18365,
+    13
+   ]
+  },
+  {
+   "q": "What color is grass?",
+   "term": "Green.",
+   "forms": [
+    "Green."
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Green.",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    7592,
+    13
+   ]
+  },
+  {
+   "q": "The common bile duct carries bile to which section of the small intestine?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Bile enters the small intestine in which section?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which organ produces bile?",
+   "term": "Liver",
+   "forms": [
+    "Liver"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Liver",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    21187
+   ]
+  },
+  {
+   "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "In which section of the small intestine does bile come in?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which section of the small intestine is first, just beyond the stomach?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "protect",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "What part of the gut gets bile and pancreatic juice first?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which part of the intestine comes before the jejunum?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "After passing through the pylorus, food enters which section?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Where in the small intestine does bile first mix with food?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which small bowel section first receives both bile and pancreatic juice?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which section of the small intestine leads directly into the jejunum?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which intestinal section comes right after the pylorus?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "In which intestinal section does bile first meet stomach contents?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  }
+ ],
+ "audit": [
+  {
+   "q": "Where does the common bile duct open in the small bowel?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Jejunum",
+   "stop": true,
+   "right": false,
+   "tokens": [
+    13728,
+    55747,
+    367
+   ]
+  },
+  {
+   "q": "Which portion of small intestine lies between the pylorus and jejunum?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which C-shaped intestinal segment receives pancreatic secretions?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which small bowel segment follows the stomach in food digestion?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Small intestine.",
+   "stop": true,
+   "right": false,
+   "tokens": [
+    14560,
+    87994,
+    13
+   ]
+  },
+  {
+   "q": "Which section of intestine ends at the start of the jejunum?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "What is the first section that chyme reaches in the small bowel?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "What intestinal segment joins the stomach to the jejunum?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Where does the pancreatic duct enter the small intestine?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "audit",
+   "text": " Pancreatic duct enters duodenum.",
+   "stop": true,
+   "right": false,
+   "tokens": [
+    10669,
+    811,
+    749,
+    42769,
+    27891,
+    3717,
+    342,
+    8746,
+    13
+   ]
+  }
+ ],
+ "audit_correct": 5,
+ "status": "practice_passed",
+ "certified": false,
+ "published": false,
+ "prior_chain": [
+  [
+   {
+    "b": 20,
+    "index": 2748879,
+    "row": 766,
+    "col": 3535,
+    "before": 0.01263427734375,
+    "value": 0.042724609375,
+    "delta": 0.03009033203125
+   }
+  ],
+  [
+   {
+    "b": 20,
+    "index": 437199,
+    "row": 121,
+    "col": 3535,
+    "before": -0.00830078125,
+    "value": 0.0296630859375,
+    "delta": 0.0379638671875
+   }
+  ]
+ ],
+ "updated_utc": "2026-12-28T13:18:57.248627+00:00",
+ "seconds": 172.4282452260004,
+ "teaching_seconds": 148.90803301600045,
+ "final_correct": 22,
+ "touches": 4,
+ "net_patch": [
+  {
+   "b": 20,
+   "index": 2748879,
+   "row": 766,
+   "col": 3535,
+   "before": 0.01263427734375,
+   "value": 0.042724609375,
+   "delta": 0.03009033203125
+  },
+  {
+   "b": 20,
+   "index": 437199,
+   "row": 121,
+   "col": 3535,
+   "before": -0.00830078125,
+   "value": 0.0296630859375,
+   "delta": 0.0379638671875
+  },
+  {
+   "b": 12,
+   "index": 1829003,
+   "row": 510,
+   "col": 1163,
+   "before": -0.002960205078125,
+   "value": 0.07666015625,
+   "delta": 0.079620361328125
+  },
+  {
+   "b": 20,
+   "index": 3024847,
+   "row": 843,
+   "col": 3535,
+   "before": -0.0103759765625,
+   "value": 0.03662109375,
+   "delta": 0.0469970703125
+  },
+  {
+   "b": 20,
+   "index": 2770383,
+   "row": 772,
+   "col": 3535,
+   "before": 0.0179443359375,
+   "value": 0.08349609375,
+   "delta": 0.0655517578125
+  }
+ ],
+ "net_weights": 5,
+ "completed_utc": "2026-12-28T13:18:57.248610+00:00",
+ "total_touches": 6
+}

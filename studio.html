@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ART Astra · Lesson studio</title>
+<style>
+:root{--ink:#26161c;--muted:#685c67;--bg:#f6f4f6;--line:#e7e1e6;--peach:#ff9170;--verm:#b13818;--lilac:#c6baf4;--green:#176449;--leaf:#ddf4e8;--pale:#ffebe2;--dark:#351a14;--tab:#ebe7ef}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1180px,94%);margin:auto}
+header,footer,.line,.inline,nav,.tool,.meta{display:flex;align-items:center;gap:12px}
+header,footer,.line{justify-content:space-between}
+header{padding:18px 0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.047em;line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:19px;letter-spacing:-.03em;line-height:1.25}
+button,a,input,select{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dcd5dd;border-radius:11px;background:white;padding:9px 14px;font-weight:650;font-size:14px;line-height:1.1;min-height:40px;text-decoration:none;white-space:nowrap}
+button:hover:not(:disabled),a.btn:hover,select:hover{border-color:var(--ink);box-shadow:0 1px 0 #26161c33}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled,input:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #6543bb;outline-offset:2px}
+.primary{color:#fff;background:var(--ink);border-color:var(--ink);min-width:126px}
+.primary:hover:not(:disabled){background:#422931}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:22px;gap:9px}
+.brand span{font-size:12px;font-weight:750;background:#e7e1ef;padding:2px 7px;border-radius:6px;letter-spacing:0}
+small,.muted,footer{font-size:13px;color:var(--muted)}
+.eyebrow,.flag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:780}
+.mode:before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#8570c2}
+.mode.live:before{background:#19704c}
+main{display:grid;gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px 24px;min-width:0}
+.hero{background:var(--peach);color:#2b100b;border:0;position:relative;overflow:hidden;padding:26px 32px}
+.hero>div{position:relative;z-index:1;max-width:76%}
+.hero .eyebrow{margin-bottom:10px}
+#orbit{position:absolute;right:0;top:0;width:26%;height:100%}
+#stats{display:flex;flex-wrap:wrap;gap:12px 0;margin-top:23px}
+.stat{padding:0 clamp(13px,2.6vw,34px);border-left:1px solid #471b1244}
+.stat:first-child{padding-left:0;border:0}
+.stat b{display:block;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.04em;line-height:1.05}
+.stat span{font-size:13px;font-weight:570}
+#live{display:flex;flex-wrap:wrap;align-items:end;gap:14px}
+#live label{display:grid;font-size:13px;font-weight:650;gap:5px;flex:1;min-width:90px}
+#live input,select{border:1px solid #dbd4dd;background:white;border-radius:10px;padding:8px 10px;min-height:40px;width:100%}
+#live .tool{gap:6px}
+#live .policy{flex:1.35;min-width:168px}
+#policyNote{width:100%;font-size:13px;color:var(--muted)}
+#warning{padding:13px 18px;color:#7f2618;background:var(--pale);overflow-wrap:anywhere;border-radius:12px}
+#replay{display:flex;gap:21px;align-items:center;padding:16px 22px}
+.tool{gap:5px}
+.tool .icon{padding:8px;width:39px}
+.tool .icon svg{width:16px;fill:none;stroke:currentColor;stroke-width:2}
+#speed{font-size:13px;width:auto;min-height:38px;padding-inline:5px}
+#track{flex:1;min-width:0;position:relative}
+.markers{display:flex;align-items:center;height:25px;gap:3px}
+.markers i{background:#e8e3ea;flex:1;height:13px;border-radius:3px}
+.markers .applied{height:23px;background:var(--peach)}
+.markers .passed{background:#917ed0}
+.markers .current{background:var(--ink);height:25px}
+.markers .passed.applied{background:#f47752}
+#seek{display:block;position:absolute;left:0;top:-5px;width:100%;height:35px;cursor:pointer;opacity:0;margin:0}
+#track:focus-within{outline:2px solid #6543bb;border-radius:5px}
+#clock{text-align:right;min-width:90px;line-height:1.2}
+#clock b{display:block;font-size:18px}
+#clock small{font-size:12px}
+.deck{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);gap:16px}
+#scene{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:#ece7fc;border-color:#e4ddf8}
+#scene h2{font-size:clamp(20px,2vw,25px);text-wrap:balance;overflow-wrap:anywhere}
+#sceneText{margin-top:8px;font-size:15px;color:#473c59;overflow-wrap:anywhere}
+#scene .line{flex-wrap:wrap}
+#phase{background:#fff;padding:5px 10px;border-radius:7px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:750}
+#focus{padding:13px 15px;border-radius:12px;background:#ffffffbb;line-height:1.45;font-size:14px;overflow-wrap:anywhere}
+#focus b{display:block;font-weight:740;margin-bottom:4px}
+#jump{width:100%;font-size:13px;min-width:0;background:#fff8;border-color:#d6cdee;text-overflow:ellipsis}
+#map .line{flex-wrap:wrap}
+#scans{display:flex;gap:4px;align-items:center}
+#scans button{min-height:31px;font-size:12px;padding:7px 12px;border-radius:9px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--lilac)}
+.key i.warm{background:var(--peach)}
+#blocks{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:7px 0 11px}
+.bar{display:grid;grid-template-rows:107px 20px;padding:2px 0 0;gap:6px;align-items:stretch;justify-content:stretch;border-radius:7px;font-size:11px;border:1px solid transparent;color:var(--muted);font-weight:550}
+.bar .well{position:relative;background:#f7f5f9;border-radius:4px;overflow:hidden}
+.bar i{position:absolute;bottom:0;left:0;width:100%;border-radius:3px;background:var(--lilac)}
+.bar i.hit{background:var(--peach)}
+.bar[aria-pressed=true]{border-color:var(--ink)}
+.bar[aria-pressed=true] .well{background:#f4f0f6}
+#blockInfo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:11px}
+#blockInfo b{display:block;font-size:19px;letter-spacing:-.03em}
+#blockInfo small{font-size:12px}
+#blockNote{font-size:13px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+#report{padding-top:14px}
+nav{gap:4px;border-bottom:1px solid var(--line);padding-bottom:12px;overflow:auto}
+nav button{border:0;min-height:37px}
+nav button[aria-pressed=true]{color:var(--ink);background:var(--tab)}
+#sub{padding:16px 0 4px}
+#sub p{font-size:14px;color:var(--muted);margin-top:5px}
+.table{display:grid;margin-top:15px}
+.row{display:grid;grid-template-columns:minmax(200px,1.7fr) minmax(110px,.67fr) minmax(110px,.67fr) 90px;gap:16px;border-top:1px solid var(--line);padding:12px 0;align-items:center;overflow-wrap:anywhere;font-size:14px}
+.row:first-child{font-weight:650;color:var(--muted);font-size:12px;border:0;padding:0 0 7px}
+.row span:nth-child(3){font-weight:650}
+.badge{display:inline-block;width:max-content;justify-self:end;font-size:12px;padding:4px 9px;border-radius:7px;background:var(--leaf);color:var(--green);font-weight:650}
+.badge.wait{background:var(--pale);color:#902f15}
+.times{margin-top:14px;display:grid;gap:14px}
+.time{display:grid;grid-template-columns:155px 1fr 70px;gap:14px;align-items:center;font-size:14px}
+.time span{text-align:right;font-weight:680}
+.time div{height:14px;background:var(--bg);border-radius:5px;overflow:hidden}
+.time i{display:block;height:100%;background:var(--lilac);border-radius:5px}
+footer{padding:18px 0 34px;align-items:start;flex-wrap:wrap}
+footer a{color:var(--verm)}
+@media(max-width:900px){
+.deck{grid-template-columns:1fr}
+#scene{grid-row:1}
+#scene h2{font-size:21px}
+#scene{display:grid;grid-template-columns:1.2fr 1fr;align-items:start}
+#scene .line{grid-column:1/3}
+#jump{grid-column:1/3}
+.hero>div{max-width:83%}
+#orbit{right:-5%}
+#replay{gap:12px}
+}
+@media(max-width:650px){
+body{font-size:14px}
+main,header,footer{width:94%}
+header{padding:12px 0}
+header .mode{display:none}
+main,.deck{gap:10px}
+.card{padding:17px;border-radius:16px}
+.hero{padding:20px}
+.hero>div{max-width:100%}
+.hero h1{max-width:83%}
+#orbit{width:28%;height:50%;right:-1%}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{padding:0;border:0}
+#replay{display:grid;grid-template-columns:1fr auto;padding:14px 15px;gap:13px 5px}
+#speed{grid-row:2;grid-column:2}
+#track{grid-row:2;grid-column:1}
+#clock{grid-row:1;grid-column:2;min-width:68px}
+#clock b{font-size:16px}
+#clock small{font-size:10px}
+.markers{gap:2px}
+.tool .icon{width:34px}
+.primary{min-width:108px}
+#scene{display:flex;align-items:stretch}
+#blocks{grid-template-columns:repeat(12,minmax(0,1fr))}
+.bar{grid-template-rows:55px 17px;gap:3px}
+#blockInfo{gap:5px}
+#blockInfo small{font-size:11px}
+nav{gap:0}
+nav button{font-size:13px;padding:7px 10px}
+.row{grid-template-columns:1fr 1fr auto;gap:7px;font-size:13px}
+.row span:first-child{grid-column:1/-1;font-size:14px;font-weight:600}
+.row:first-child span:first-child{display:none}
+.row:first-child{position:sticky;top:0;background:#fff}
+.time{grid-template-columns:100px 1fr 54px;gap:9px;font-size:12px}
+#live{gap:9px}
+#live .tool{width:100%;flex-wrap:wrap}
+}
+#rounds{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#rounds .inline{gap:4px;background:#e7e1ed;border-radius:14px;padding:4px}
+#rounds button{border:0;background:transparent}
+#rounds button[aria-pressed=true]{background:var(--ink)}
+#rounds small{flex:1;min-width:210px}
+#scans{flex-wrap:wrap}
+#scans button{padding-inline:10px}
+#study{padding:14px 19px;border-left:4px solid var(--peach);border-radius:0 12px 12px 0;background:#fff1e7}
+#study p{margin-top:5px;font-size:14px}
+#study strong{font-weight:740}
+#study button{margin-top:10px;min-height:32px;font-size:13px}
+.queue{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.queue article{padding:16px;background:#f6f4f8;border-radius:14px}
+.queue .carry{background:var(--leaf)}
+.queue h3{font-size:15px;line-height:1.3;margin:8px 0}
+.queue p{margin-top:5px;font-size:14px}
+.queue .nextQ{border-top:1px solid #26161c26;padding-top:11px;margin-top:12px}
+.queue button{font-size:12px;padding:6px 9px;min-height:32px}
+.manual{color:#594682;background:#ece7fc}
+.manual-note{background:#f2eefe;padding:14px 16px;border-radius:12px;margin-top:14px}
+@media(max-width:650px){
+  #rounds{gap:7px}
+  #rounds .inline{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  #rounds button{font-size:13px;padding:7px 5px;min-height:35px}
+  #rounds small{padding-inline:6px}
+  #scans button{font-size:11px;padding:7px 8px}
+  .queue{grid-template-columns:1fr}
+}
+</style></head>
+<body>
+<header>
+<div class="inline brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#29181d"/><path d="M20 4 C22 16 24 18 36 20 C24 22 22 24 20 36 C18 24 16 22 4 20 C16 18 18 16 20 4" fill="#ff9170"/><circle cx="30" cy="10" r="3" fill="#e8ddff"/></svg>ART Astra <span>v2</span></div>
+<div class="inline"><span class="mode muted" id="mode"></span><a href="/demo" id="demo" hidden class="btn" target="_blank" rel="noopener">View demo</a><button id="save" hidden>Save record ↓</button></div>
+</header>
+<main>
+<section class="hero card">
+<svg id="orbit" viewBox="0 0 300 206" aria-hidden="true"><g id="rings"></g><g fill="#fff4de"><circle cx="230" cy="63" r="9"/><circle cx="117" cy="170" r="5"/></g><path d="M101 12Q105 39 132 43Q105 47 101 74Q97 47 70 43Q97 39 101 12" fill="#28141a"/><path d="M204 116Q208 149 241 153Q208 157 204 190Q200 157 167 153Q200 149 204 116" fill="#eae0ff" stroke="#2b100b" stroke-width="1.4"/></svg>
+<div><div class="eyebrow" id="eyebrow"></div><h1 id="title"></h1><div id="stats"></div></div>
+</section>
+<div id="rounds" hidden>
+<div class="inline" role="group" aria-label="Research example"><button id="pilot" aria-pressed="true">Pilot · 4/8</button><button id="follow" aria-pressed="false">Next round · 5/8</button></div>
+<small id="roundInfo"></small>
+</div>
+<section id="study" hidden>
+<strong>22 of 22 correct on review</strong>
+<p>All 14 earlier answers held. Four missed audit questions became practice, and four fresh wordings passed on the first try. The fourth miss was already correct when rechecked, so it needed no direct edit.</p>
+<p>Across both rounds, six touches changed five weights in blocks 12 and 20. A new eight-question audit scored <b>5/8 strict</b> and <b>6/8 by manual reading</b>. The original pilot score stays at 4/8.</p><p>On the same second audit, manual scoring stayed at <b>6/8 before and after reinforcement</b>. Item 6 improved, but item 1 changed from a correct sentence to “Jejunum.”</p>
+<button id="seeCarry">Show the fourth recheck</button> <button id="seeAudit">Inspect the new audit</button>
+</section>
+<form id="live" hidden class="card">
+<label>CPU threads<input name="threads" type="number" required min="1" max="64" value="4"></label>
+<label>Batch size<input name="batch" type="number" required min="1" max="32" value="14"></label>
+<label>Weight limit per repair<input name="max_sites" type="number" required min="1" max="8" value="5"></label>
+<label class="policy">Practice rule<select name="adaptive" id="policy"><option value="1">Adaptive · 1 or 3</option><option value="0">Fixed · 2</option></select></label>
+<div class="tool"><button id="start" class="primary" disabled>Start lesson</button><button type="button" id="pause" disabled>Pause</button><button type="button" id="stop" disabled>Stop</button></div>
+<p id="policyNote"></p></form>
+<p role="alert" id="warning" hidden></p>
+<section class="card" id="replay" aria-label="Replay timeline">
+<div class="tool"><button id="play" class="primary">▷ Play replay</button>
+<button id="prev" class="icon" aria-label="Previous event"><svg viewBox="0 0 18 18"><path d="m13 3-6 6 6 6M4 3v12"/></svg></button>
+<button id="next" class="icon" aria-label="Next event"><svg viewBox="0 0 18 18"><path d="m5 3 6 6-6 6M14 3v12"/></svg></button></div>
+<div id="track"><div class="markers" aria-hidden="true" id="ticks"></div><input type="range" min="0" value="0" id="seek" aria-label="Lesson event"></div>
+<select id="speed" aria-label="Playback pace"><option value="1450">Slow</option><option value="800" selected>Normal</option><option value="330">Fast</option></select>
+<div id="clock"></div>
+</section>
+<div class="deck">
+<section id="map" class="card"><div class="line"><h2>Block map</h2><div id="scans"></div></div>
+<div class="key"><span><i></i>Within reach</span><span><i class="warm"></i>Predicted to work</span></div>
+<div id="blocks"></div><div id="blockInfo"></div><p id="blockNote"></p></section>
+<section id="scene" class="card" aria-label="Current event"><div class="line"><span id="phase"></span><small id="position"></small></div>
+<div><h2 id="sceneTitle"></h2><p id="sceneText"></p></div>
+<div id="focus"></div><select id="jump" aria-label="Jump to an event"></select></section>
+</div>
+<section id="report" class="card">
+<nav aria-label="Lesson evidence"><button data-tab="Lesson" aria-pressed="true">Lesson</button><button data-tab="Checks">Checks</button><button data-tab="Audit">Audit</button><button data-tab="Timing">Timing</button></nav>
+<div id="sub"></div><div id="results"></div>
+</section>
+</main>
+<footer><span id="foot"></span><span>ART Astra · CPU research preview</span></footer>
+<script>
+'use strict';
+const cfg=__ASTRA_DATA__;
+const $=id=>document.getElementById(id), live=cfg.mode==='live';
+const text=(id,t)=>$(id).textContent=t;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=v=>Number(v).toLocaleString('en-US'), sec=n=>Number(n||0).toFixed(2)+' s';
+const buttons=()=>[...document.querySelectorAll('[data-tab]')];
+let follow=false,events=[],report=null,at=-1,timer=null,tab='Lesson',scans=[],activeScan=-1,block=null;
+let job='idle',elapsed=0,sending=false,polling=false,request=0;
+const titles={ask:'Ask',probe:'Trial',map:'Scan',hold:'Retention',teach:'Edit',proof:'Check',exam:'Audit',review:'Review',done:'Complete'};
+$('rings').innerHTML=Array.from({length:14},(_,i)=>'<ellipse cx="153" cy="103" rx="117" ry="'+(15+i*4)+'" transform="rotate('+(-38+i*3)+' 153 103)" stroke="#30160e" stroke-width="1.25" fill="none"/>').join('');
+text('title',cfg.title);document.title=cfg.title+' · ART Astra';
+text('mode',live?'Local session':'Recorded session');$('mode').classList.toggle('live',live);
+const adaptiveRule='A correct first fresh answer advances immediately. After a miss, repair it and require three consecutive correct answers on new wordings. A later miss resets the count.';
+const fixedRule='The fixed-2 pilot required two consecutive correct answers on new wordings, even when the first was right.';
+function showRule(){text('policyNote',$('policy').value==='1'?adaptiveRule:fixedRule)}
+$('policy').onchange=showRule;showRule();
+text('eyebrow',live?'Local lesson · CPU':cfg.model+'   ·   Recorded fixed-2 pilot');
+text('foot',live?'Weights stay in memory. Completed records are saved locally.':'Offline recording. Playback advances by event. Times show the measured run.');
+$('live').hidden=!live;$('demo').hidden=!live;$('live').elements.threads.value=cfg.threads;
+function stats(){
+ const touched=events.filter(e=>e.phase==='teach').reduce((s,e)=>s+e.patch.length,0);
+ const scores=report?[[report.net_weights,follow?'Net across both':'Net weights changed'],[report.final_correct+'/'+report.final.length,'Presented questions'],[report.audit.length?report.audit_correct+'/'+report.audit.length:'—',follow?'New audit · strict':'Frozen audit'],[sec(report.seconds),follow?'This round':'Total time']]:
+ [[job[0].toUpperCase()+job.slice(1),'Local trainer'],[touched,'Touches'],[events.length,'Events'],[sec(elapsed),'Elapsed']];
+ $('stats').innerHTML=scores.map(([v,l])=>'<div class="stat"><b>'+esc(v)+'</b><span>'+l+'</span></div>').join('');
+ $('save').hidden=!report;if(live)$('demo').hidden=!!report;
+}
+function selectBlock(id){
+ block=id;
+ const e=events[activeScan], v=e?.blocks.find(b=>b.block===id);
+ for(const btn of $('blocks').children)btn.setAttribute('aria-pressed',String(+btn.dataset.b===block));
+ const info=v?[[v.block,'Block index'],[num(v.through_reach),'Within reach'],[num(v.joint_sites),'Predicted sites']]:
+ [['—','Block index'],['—','Within reach'],['—','Predicted sites']];
+ $('blockInfo').innerHTML=info.map(([n,l])=>'<div><b>'+n+'</b><small>'+l+'</small></div>').join('');
+ const later=scans.find(i=>i>activeScan)??events.length;
+ const patches=events.slice(activeScan+1,Math.min(later,at+1)).filter(x=>x.phase==='teach').flatMap(x=>x.patch).filter(p=>p.b===id);
+ let note='The map appears after a scan. Select a block to inspect its candidate counts.';
+ if(v){
+   note='Counts are predictions for this scan. Blocks and coordinates start at zero.';
+   if(patches.length)note=patches.map(p=>'Changed row '+p.row+', column '+p.col+' from '+p.before.toFixed(6)+' to '+p.value.toFixed(6)+'.').join(' ');
+   else if(e.top?.patch.b===id)note='Leading candidate at row '+e.top.patch.row+', column '+e.top.patch.col+'. A prediction still needs an answer check.';
+   else if(!v.joint_sites)note='No single position met the predicted joint margin here. Multiple changes may still work.';
+ }
+ text('blockNote',note);
+}
+function chart(){
+ const selected=scans.filter(i=>i<=at).pop()??-1;
+ const e=events[selected];
+ const data=e?.blocks??Array.from({length:24},(_,block)=>({block,through_reach:0,joint_sites:0}));
+ const high=Math.max(1,...data.map(b=>b.through_reach));
+ if(selected!==activeScan){activeScan=selected;block=e?.top?.patch.b??null}
+ $('scans').innerHTML=scans.map((n,i)=>'<button data-scan="'+n+'" aria-pressed="'+(n===selected)+'">Scan '+(i+1)+'</button>').join('');
+ $('blocks').innerHTML=data.map(b=>{
+  const label='Block '+b.block+' • '+b.through_reach+' within reach • '+b.joint_sites+' predicted sites';
+  const height=n=>n?Math.max(3,100*n/high):0;
+  return '<button class="bar" data-b="'+b.block+'" title="'+label+'" aria-label="'+label+'" '+(e?'':'disabled')+'><span class="well"><i style="height:'+height(b.through_reach)+'%"></i><i class="hit" style="height:'+height(b.joint_sites)+'%"></i></span><span>'+b.block+'</span></button>'
+ }).join('');
+ selectBlock(block);
+}
+$('blocks').onclick=e=>{const b=e.target.closest('[data-b]');if(b)selectBlock(+b.dataset.b)};
+$('scans').onclick=e=>{const b=e.target.closest('[data-scan]');if(b)go(+b.dataset.scan)};
+function draw(){
+ const e=events[at], end=events.length-1;
+ $('replay').hidden=!events.length;
+ $('play').disabled=live&&!report;$('prev').disabled=at<=0;$('next').disabled=at===end;
+ text('play',timer?'Ⅱ Pause':at===end?'▷ Play replay':'▷ Play');
+ $('seek').max=Math.max(0,end);$('seek').value=at;
+ $('seek').setAttribute('aria-valuetext',e?(at+1)+' of '+events.length+', '+e.title:'Waiting');
+ $('ticks').innerHTML=events.map((x,n)=>'<i class="'+(n===at?'current':n<at?'passed':'')+(x.phase==='teach'?' applied':'')+'"></i>').join('');
+ $('clock').innerHTML='<b>'+sec(e?.sec)+'</b><small>Event '+(at+1)+' / '+events.length+'</small>';
+ text('phase',titles[e?.phase]||'Ready');text('position',e?sec(e.sec):'Local session');
+ text('sceneTitle',e?.q||e?.title||'Start a lesson');
+ let detail=e?.detail||'Choose the search budget above, then start the trainer on the local model.';
+ if(e?.q)detail=e.right?'Answered correctly':'Answer needs review';
+ if(e?.role==='practice')detail+=' · Fresh streak '+e.streak;
+ if(e?.patch?.length===1)detail=detail.replace('1 touches','1 touch').replace('1 proposed weight changes','1 proposed weight change');
+ text('sceneText',detail);
+ let a='How it works',b='Search for a small change, check earlier answers, then test new questions with the weights frozen.';
+ if(e?.q){a='Model answer';b=e.text.trim()||'Empty reply';if(!e.right)b+='   ·   Expected '+e.term}
+ else if(e?.patch?.length){const p=e.patch[0];a='Block '+p.b+' · Row '+p.row+' · Column '+p.col;b=p.before.toFixed(6)+'  →  '+p.value.toFixed(6)+(e.patch.length>1?' and '+(e.patch.length-1)+' more':'')}
+ else if(e?.blocks){a=num(e.reach)+' sites within reach';b=num(e.sites)+' met the joint margin in the linear estimate.'}
+ else if(e?.fast!==undefined){a=e.out.length+' protected answers flagged';b='Replay took '+sec(e.seconds)+'. Full generation checks follow the edit.'}
+ else if(follow&&e?.phase==='done'){a='Four new wordings passed';b='Six touches across two rounds left five weights changed. The separate audit credited five exact short answers.'}
+ else if(follow&&e?.detail===report.queue[3].q){a='No direct edit';b='Initially the reply was “Stomach”. An earlier repair changed it to “Duodenum” before this question came up.'}
+ else if(e?.phase==='done'){a='Review the audit';b=(e.count-e.audit_correct)+' of '+e.count+' audit answers missed the target. The audit did not guide training.'}
+ else if(e?.phase==='proof'){a='Generated replies';b='The trainer checked these answers without supplying the correct words.'}
+ $('focus').innerHTML='<b>'+esc(a)+'</b>'+esc(b);
+ $('jump').hidden=!events.length;
+ $('jump').innerHTML=events.map((x,n)=>'<option value="'+n+'">'+(n+1)+' · '+esc(x.q||x.title)+'</option>').join('');
+ $('jump').value=at;
+ chart();
+}
+function halt(){clearInterval(timer);timer=null}
+function go(i){halt();at=Math.max(0,Math.min(i,events.length-1));draw()}
+function play(){
+ if(timer){halt();draw();return}
+ if(at>=events.length-1)at=0;
+ timer=setInterval(()=>{at++;if(at>=events.length-1)halt();draw()},+$('speed').value);
+ draw();
+}
+$('play').onclick=play;
+$('speed').onchange=()=>{if(timer){halt();play()}};
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+$('seek').oninput=e=>go(+e.target.value);$('jump').onchange=e=>go(+e.target.value);
+function evidence(){
+ const r=report, main=$('results');
+ main.innerHTML='';
+ const intro=(h,p)=>$('sub').innerHTML='<h2>'+esc(h)+'</h2><p>'+esc(p)+'</p>';
+ if(!r){intro('Waiting for results','The final record will appear after the local lesson finishes.');return}
+ const summary=items=>items.filter(x=>x.right).length+' of '+items.length;
+ if(follow&&tab==='Lesson'){
+   intro('Four misses moved into practice','The original 4/8 score stands. Each of these four questions got one new follow-up. All passed unaided, so the three-in-a-row fallback was never needed.');
+   const final=new Map(r.final.map(row=>[row.q,row]));
+   main.innerHTML='<div class="queue">'+r.queue.map((item,i)=>{
+      const group=r.groups.find(g=>g.questions.includes(item.q));
+      const n=group?.patch.length||0;
+      const how=group?group.patch.map(p=>'Block '+p.b+' · Row '+p.row+' · Column '+p.col).join('<br>'):'No direct edit. The answer had already changed when rechecked.';
+      const where=events.findIndex(e=>item.needed_edit?e.q===item.q:e.phase==='proof'&&e.detail===item.q);
+      const probe=item.observed[0];
+      return '<article class="'+(n?'':'carry')+'"><div class="line"><b>Item '+(i+1)+' · '+(n===0?'No direct edit':n===1?'1 touch':n+' touches')+'</b><button data-event="'+where+'">See event ↗</button></div><h3>'+esc(item.q)+'</h3>'+
+        '<p>At first · '+esc(item.initial.trim())+'<br>Before its turn · '+esc(item.before_turn.trim())+'<br>Final answer · <b>'+esc(final.get(item.q).text.trim())+'</b></p><p class="muted">'+how+'</p>'+
+        '<p class="nextQ"><b>Fresh wording</b><br>'+esc(probe.q)+'</p><p>'+esc(probe.before.trim())+' · Correct without help</p></article>';
+   }).join('')+'</div><p class="muted">Items 2 and 3 adjusted the same coordinate in block 20. That accounts for the difference between six touches and five net changes.</p>';
+   return;
+ }
+ if(tab==='Timing'){
+   const tail=key=>r.reads.filter(x=>x.stage===key).reduce((s,x)=>s+x.seconds,0);
+   const series=[['Parent setup',r.setup_seconds],['Teaching',r.teaching_seconds],['Final check',tail('final proof')],['Frozen audit',tail('frozen audit')]];
+   if(follow){
+     series.shift();series[0][0]='Setup + teaching';
+     intro(sec(r.seconds)+' in the next round','Batch limit '+r.batch+' · Includes loading the parent, applying both pilot changes, teaching, checks and the new audit.');
+   }else intro(sec(r.seconds)+' total',r.threads+' CPU threads · Batch limit '+r.batch+' · Teaching includes answer generation, repair and retention checks.');
+   main.innerHTML='<div class="times">'+series.map(([name,value])=>'<div class="time">'+name+'<div><i style="width:'+100*value/r.seconds+'%;background:'+(name==='Teaching'?'#ff9170':'#bcafef')+'"></i></div><span>'+sec(value)+'</span></div>').join('')+'</div><p class="muted" style="margin-top:20px">Search time within teaching · '+esc(r.groups.map((g,n)=>'Repair '+(n+1)+'  '+sec(g.search_seconds)).join('   /   ')||'No repairs')+'</p>';
+   return
+ }
+ const audit=tab==='Audit',checks=tab==='Checks';
+ const rows=audit?r.audit:r.final.filter(x=>['protect','contrast'].includes(x.cid)===checks);
+ const initial=new Map(r.before.map(x=>[x.q,x]));
+ if(audit&&follow)intro('5 of 8 strict · 6 of 8 by manual reading','On these same eight questions, strict scoring rose from 4/8 to 5/8. Manual scoring held at 6/8. Item 6 improved and item 1 regressed.');
+ else if(checks&&follow)intro(summary(rows)+' prior answers retained','These are the original 14 questions, checked before the next round and again after the new edits.');
+ else if(audit)intro(rows.length?summary(rows)+' audit answers correct':'Audit not run','These wordings were held until the final check. Wrong answers identify work for a later lesson.');
+ else if(checks)intro(summary(rows)+' protections and contrasts correct','Checks include the original safeguards and questions that distinguish related concepts.');
+ else intro(summary(rows)+' lesson answers correct at the end',(r.adaptive?adaptiveRule:fixedRule)+' First replies reflect the model when each question appeared.');
+ const cells=(label,a,b,v)=>'<div class="row"><span>'+esc(label)+'</span><span>'+esc(a)+'</span><span>'+esc(b)+'</span>'+v+'</div>';
+ main.innerHTML='<div class="table">'+cells('Question',audit?'Reply':'First reply',audit?'Expected':'Final reply','<span style="text-align:right">Result</span>')+
+   rows.map((x,i)=>cells((audit&&follow?(i+1)+'. ':'')+x.q,audit?x.text:initial.get(x.q)?.text,audit?x.term:x.text,
+    audit&&follow&&i===7?'<span class="badge manual">Manual only</span>':
+    '<span class="badge '+(x.right?'':'wait')+'">'+(x.right?'Correct':'Review')+'</span>')).join('')+'</div>';
+ if(audit&&follow){
+   main.insertAdjacentHTML('afterbegin','<p class="manual-note"><b>Why item 8 differs</b> · “'+esc(rows[7].text.trim())+'” names the expected segment in a full sentence. The strict grader requires the short name alone. Counting this one reply by meaning gives 6/8. The saved score remains 5/8.</p>');
+ }
+}
+buttons().forEach(b=>b.onclick=()=>{tab=b.dataset.tab;buttons().forEach(t=>t.setAttribute('aria-pressed',String(t===b)));evidence()});
+$('save').onclick=()=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));link.download=follow?'astra-next-round.json':'astra-lesson.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+function error(message){$('warning').hidden=!message;text('warning',message||'')}
+function controls(){
+ const busy=['running','pausing','paused','stopping'].includes(job);
+ $('start').disabled=sending||busy;
+ $('pause').disabled=sending||!busy||job==='stopping';$('stop').disabled=$('pause').disabled;
+ text('pause',job==='paused'||job==='pausing'?'Resume':'Pause');
+ for(const input of $('live').querySelectorAll('input,select'))input.disabled=sending||busy;
+}
+function update(state){
+ const changed=events.length!==state.events.length||!!report!==!!state.report||job!==state.status;
+ job=state.status;elapsed=state.elapsed;events=state.events;report=state.report;
+ error(state.error||report?.reason||'');
+ if(changed){
+   halt();at=events.length-1;
+   scans=events.flatMap((e,i)=>e.blocks?[i]:[]);
+   draw();evidence();
+ }
+ stats();controls()
+}
+async function api(action,body={}){
+ if(!action&&(sending||polling))return;
+ if(action){sending=true;controls()}else polling=true;
+ const ticket=++request;
+ try{
+   const options=action?{method:'POST',referrerPolicy:'same-origin',headers:{'Content-Type':'application/json','X-Astra-Token':cfg.token},body:JSON.stringify(body)}:{};
+   const response=await fetch('/api/'+(action||'state'),options);
+   const data=await response.json();
+   if(ticket!==request)return;
+   if(!response.ok)throw Error(data.error||'Request failed');
+   update(data)
+ }catch(err){if(ticket===request)error('Studio connection · '+err.message)}
+ finally{if(action)sending=false;else polling=false;controls()}
+}
+$('live').onsubmit=e=>{
+ e.preventDefault();
+ const opts=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,+v]));
+ api('start',{...opts,adaptive:Boolean(opts.adaptive),streak:2});
+};
+$('pause').onclick=()=>api(job==='paused'||job==='pausing'?'resume':'pause');
+$('stop').onclick=()=>api('stop');
+if(live){draw();evidence();stats();api();setInterval(()=>api(),850)}
+else {
+ const selectRound = next => {
+   follow=next;
+   const r=follow?cfg.follow:cfg.report;
+   activeScan=-1;block=null;tab='Lesson';at=-1;
+   $('rounds').hidden=!cfg.follow;$('study').hidden=!follow;
+   $('pilot').setAttribute('aria-pressed',String(!follow));
+   $('follow').setAttribute('aria-pressed',String(follow));
+   buttons().forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.tab===tab)));
+   text('eyebrow',cfg.model+(follow?' · Research example · Adaptive follow-up':' · Recorded fixed-2 pilot'));
+   text('roundInfo',follow?'The follow-up used a different audit. The two scores describe separate question sets.':'Research example · See how the next round turned four missed questions into practice.');
+   report=null;
+   update({status:'done',events:r.events,report:r,elapsed:r.seconds,error:''});
+ };
+ $('pilot').onclick=()=>selectRound(false);
+ $('follow').onclick=()=>selectRound(true);
+ $('seeAudit').onclick=()=>{document.querySelector('[data-tab="Audit"]').click();$('report').scrollIntoView()};
+ function seekScene(i){go(i);$('replay').scrollIntoView()}
+ $('seeCarry').onclick=()=>seekScene(events.findIndex(e=>e.phase==='proof'&&e.detail===report.queue[3].q));
+ $('results').onclick=e=>{const b=e.target.closest('[data-event]');if(b)seekScene(+b.dataset.event)};
+ selectRound(false);
+}
+</script></body></html>

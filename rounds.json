@@ -1,0 +1,37 @@
+{
+  "protect": [
+    {
+      "q": "What color is the sky on a clear day?",
+      "answer": "Blue"
+    }
+  ],
+  "groups": [
+    {
+      "answer": "Duodenum",
+      "questions": [
+        "The common bile duct carries bile to which section of the small intestine?",
+        "Bile enters the small intestine in which section?"
+      ]
+    },
+    {
+      "questions": [
+        "Just beyond the stomach is the first section of the small intestine. What is it called?"
+      ],
+      "answer": "Duodenum"
+    }
+  ],
+  "audit": [
+    {
+      "q": "Which part of the small intestine connects directly to the stomach?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "What part of the small intestine takes bile from the common bile duct?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "Bile and stomach contents first meet in which part of the small intestine?",
+      "answer": "Duodenum"
+    }
+  ]
+}

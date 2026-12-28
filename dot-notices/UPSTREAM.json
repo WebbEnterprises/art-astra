@@ -1,0 +1,585 @@
+{
+  "public_upstream": "https://github.com/WebbEnterprises/art-duet",
+  "commit": "93f37ade4825079d634f9a84c2d4dd4976e0050f",
+  "tree": "dbdc2ed5a44cdc874ed12143578d8b95a2bef0f0",
+  "license": "Apache-2.0",
+  "r8_input_sha256": "610f41922260a596354742ee61f31241531ffea57c825c46222bf57c351ef100",
+  "files": [
+    {
+      "path": "art_server/dot_art_trainer_v1/__init__.py",
+      "r8_sha256": "d07af95f43a296ee8c5cfd6a8e9f9045ca8d512df1b4537a2cc5fa2ffe741342",
+      "preview_sha256": "cbbb7a456ddec7b922aee1ed26dbc5a86a4d523585bb0bffb4a738621c834e40",
+      "public_duet_base_blob": "c5de5b81b96aebad088501ad63e5ae8867a7e253",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/agents.py",
+      "r8_sha256": "dc4e6654cd9a6f5abfe31eb694541538c02b09dc24796bc022d153c6428b5580",
+      "preview_sha256": "dc4e6654cd9a6f5abfe31eb694541538c02b09dc24796bc022d153c6428b5580",
+      "public_duet_base_blob": "99b5e18044f6cebd985f8bb27a14408e6c095c29",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/allblocks.py",
+      "r8_sha256": "0d2e702f0efabdaa307738c7f4c24e5972a1001c0bf1635a8bd09c13d9ff47d0",
+      "preview_sha256": "96e4aeb7903b61e0c6dffd925c7184c175a40d95e428454f7b6f6ce0e72ed0a1",
+      "public_duet_base_blob": "39728a3a17a39b25aaf79ff726a47052b6bd2cf5",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/board.py",
+      "r8_sha256": "45441c6f549ef788d8fce6a73ef6f7236a6a4583dd0b9a174ddded86f86db780",
+      "preview_sha256": "45441c6f549ef788d8fce6a73ef6f7236a6a4583dd0b9a174ddded86f86db780",
+      "public_duet_base_blob": "71bcfb3d5f544afada10024bdef0ca32b1b8c411",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/chapter.py",
+      "r8_sha256": "96ddb08d2592e2a6d33b16c3ce4862b7e964811324efb006a8a476d96af8de90",
+      "preview_sha256": "7f95e760378c8e97c81bb9f7e8c1701874ac179110a925dcf226a6231fd726b3",
+      "public_duet_base_blob": "7b03adc13d6899f32936abc28bd7a047853973a6",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/cpu.py",
+      "r8_sha256": "74334b3cfff32808a913986990ddf30e4167d9a343492de20dd681ea4a4b38c8",
+      "preview_sha256": "74334b3cfff32808a913986990ddf30e4167d9a343492de20dd681ea4a4b38c8",
+      "public_duet_base_blob": "6fa96a2472b38160bec2429fab9c86c31c4b01cb",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/fair.py",
+      "r8_sha256": "954654c6b24a0b4accc7152f49af0f870f519eb9b8fe501e78dcd041965c42a4",
+      "preview_sha256": "954654c6b24a0b4accc7152f49af0f870f519eb9b8fe501e78dcd041965c42a4",
+      "public_duet_base_blob": "a7b7c3e4ebdb14fd58ca666395a7d8c9f13d8c05",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/forks.py",
+      "r8_sha256": "da67669d1264e821bd976dcdc1c4a0323c8a93da3ad6aed827252547b073b855",
+      "preview_sha256": "8d7daa73240e8cd6a355937657c3c3e11723976c2d21d6015ac75481f475f551",
+      "public_duet_base_blob": "31ebdbef2148ff050239d5cfe4a1416dd4270600",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/hot.py",
+      "r8_sha256": "94422fa5839ae29a770af105aec668891bd8f62f97a93e3b9f0893e4aac5a1a9",
+      "preview_sha256": "496eb6fb2012956c497352327251b3028b1208e35ea51abda15ceb7cdf66d653",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/integrity.py",
+      "r8_sha256": "97ec3cccc8bcadcf192aea74022a8fedd6f1dc988ebaa934814e5498c16a4bf8",
+      "preview_sha256": "ca232a7b39ed2b401a687653a8c96cca1fbfea0a3ddb202414dee624795cf515",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/library.py",
+      "r8_sha256": "ae68d7b84379175c0c33bea0b6af8e444966ef8a7545b8f394e5686ef81592c0",
+      "preview_sha256": "71ffd42185b9f57960bf89989dfbc667c85ee71b73386cf5cd85271ae9cfa2f5",
+      "public_duet_base_blob": "3c9d02f7221addfe8fc6777e9298eef0d905a155",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/longer.py",
+      "r8_sha256": "1216635fe3230a88f3654fc943c06c28783a4cee512e21071771decf5dec2149",
+      "preview_sha256": "1216635fe3230a88f3654fc943c06c28783a4cee512e21071771decf5dec2149",
+      "public_duet_base_blob": "cf38dab8eb650a0ad0aef84b3e0d2df8feb7b95d",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/method.py",
+      "r8_sha256": "799c479c4a10898c3600db6a1b0d8fb4e1c589c7b247c8bac8ab91634abfc54a",
+      "preview_sha256": "8c65b5259547d920157352d0fcbb400cd9447f91586adb26616c111f09d17439",
+      "public_duet_base_blob": "818d9dbfa2dba3d069c0315a86c7e3f5076aa375",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/native.py",
+      "r8_sha256": "6c1d75c5cc9de0f59f1a45f506918ca1df081e48a8c41144790e8a3c2a35575a",
+      "preview_sha256": "c2a6fa5073d94f7ddedaa10cc2543163727990872b99b0cbd1e38d1e91c0e08b",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/one.py",
+      "r8_sha256": "3c38697b455df7137dccd55dc69dae46a190be71b8dcbf36746939b1186ae980",
+      "preview_sha256": "3c38697b455df7137dccd55dc69dae46a190be71b8dcbf36746939b1186ae980",
+      "public_duet_base_blob": "3db7c01a24d7e6500f3a882440e1e294beb840fd",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/phase.py",
+      "r8_sha256": "1f3d8b2e1ced2ad4ea3c16465b61647e8a6c4551ab0cc6e213eacbfe2d30391c",
+      "preview_sha256": "f098a1fb1be145029bd68dd3e774ca2bccd67e9f5da173982da91aae9a7aaafa",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/publication.py",
+      "r8_sha256": "3d65c9a5df8a297179c42f41478633381e19e27f21d5f1142934a3999f1922a8",
+      "preview_sha256": "d4a5a7995bf23d6bcd9de273527c0e8a4736ee1a4737c0c76e9f09e3aa0fb25b",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/reading.py",
+      "r8_sha256": "be9244a4eeff22e0869c52151bc15e635b71eb7aa95b199f4f41409417dce258",
+      "preview_sha256": "0e398f1bec499850f5950e2b19836a35943287b210b0f517f38a91fcd94f9528",
+      "public_duet_base_blob": "e1510c99f1fb355719f598138478dcc22f71d4f4",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/routes.py",
+      "r8_sha256": "15bc1b416d05b8f14ee46781e089ee5cd82479daf0bfd88ffeb0bf981e96fbdc",
+      "preview_sha256": "9acc368f01f08a9602247a1c930436affe6f9abe70a61e4100988bee0af68240",
+      "public_duet_base_blob": "82c519085a521c16828649194edcf44da1eef077",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/settings.py",
+      "r8_sha256": "2a9997a990bb82505d380a5200fc9704729321c54ddd2f9989edb83fc6086e96",
+      "preview_sha256": "2a9997a990bb82505d380a5200fc9704729321c54ddd2f9989edb83fc6086e96",
+      "public_duet_base_blob": "25caae9512697a4e673c72b06a3bab5260977a32",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/sharing.py",
+      "r8_sha256": "c7b5763213cd5710571d861de57b38661b4444b6034ee150406d39a84839bdce",
+      "preview_sha256": "fbc03c715d852bfcb4057af77986af16f0a34da45118298297b9e899b192e84a",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/timing.py",
+      "r8_sha256": "ea872a8f785c082259fa1ceb9776fbbf462ba29ead1967c067ab5cb416e8b538",
+      "preview_sha256": "ea872a8f785c082259fa1ceb9776fbbf462ba29ead1967c067ab5cb416e8b538",
+      "public_duet_base_blob": "3c9591d07832508215b54496dfef8988bd681bfe",
+      "exact_public_blob": true,
+      "classification": "unchanged Apache-2.0 V9 file"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/ui/app.js",
+      "r8_sha256": "49277d1f5e1a2022763526765674f989cb7e7694ccde830550997ead019cfc21",
+      "preview_sha256": "0934e9346e727314a38d106d60b985d3ae03f241bba5a991dd42a65a3a5a0ce6",
+      "public_duet_base_blob": "565e4f36c1ed9e4dbf1690176c63481797294414",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/ui/index.html",
+      "r8_sha256": "71fed05ccb9d03d281b43a100859d77f2655743b8660aa6bb97dc7ee90bb388d",
+      "preview_sha256": "6a37ec2f6dac61687a6c434d7ccbd3ec2c75896a72b7a3d5ad467c81767e7b18",
+      "public_duet_base_blob": "fa7d3ef7b82157198f32963b2b9aaad2158dade1",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/ui/style.css",
+      "r8_sha256": "823d18479b686ccd3578531a9afe4f06082cfe6e4b8b983b397d820676ef9527",
+      "preview_sha256": "b895768dfb21b403ad28e42550e86720c5ba7ef2269d7bff216d1da9ed0c8358",
+      "public_duet_base_blob": "b81e0c73b96dac835d891a55dcd27a60a799ec37",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/ui/watch.css",
+      "r8_sha256": "46d444f6563e8c938e2f7387b2043d4df9b3a79fa33921c3ec34787a0563cd18",
+      "preview_sha256": "c0607cbc1e6e6d722ba0355ce926b526f29d032502f7c79b3cb390136ab25bfd",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/ui/watch.html",
+      "r8_sha256": "8e3d102f4bf2ac734759d46c5a3b92bf844c896d59ec9d1a4ee414df6c71cf6a",
+      "preview_sha256": "f59bc8638e82204d9e7327d32450d834ebc30fd797cca1d3d8d8d7314dee89ec",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/ui/watch.js",
+      "r8_sha256": "b968ba20017322a251ccd5b2b6d392571c9343de3cebddda7b94c07a8bc892a7",
+      "preview_sha256": "9b73b021c6dd3437d2a1ae3be7f1cb569c7d9951c7b226ba4e8010741ff94355",
+      "public_duet_base_blob": null,
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/voice.py",
+      "r8_sha256": "0ed82b0a658a98c5c42983b4ba53ca7398410d73acbec0af20aaa9207681d2cb",
+      "preview_sha256": "78503fba60458943cfc46d7550dedd2d43844ad8e1fa2136a2386b682cae2edd",
+      "public_duet_base_blob": "88498d49c50840c8ff3377aeefcde6c4ab76fc7d",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    },
+    {
+      "path": "art_server/dot_art_trainer_v1/worker.py",
+      "r8_sha256": "5e4aca24167eca808c22e70812fabfa258198105a2c266cec26ab3336f36fab0",
+      "preview_sha256": "d9cfc98431ca0bc9ece834067fa1fc75e8b1330949ca05cfdb0c633c4b45906a",
+      "public_duet_base_blob": "383a32dbcc9ceec276456d9b72942ea99f17b916",
+      "exact_public_blob": false,
+      "classification": "modified or new source; redistribution rights confirmed"
+    }
+  ],
+  "host_baseline": {
+    "art_server/jobs.py": "9bb8d45b8d437b79656e7a9fa6ae216c79af73d6",
+    "art_server/runs.py": "bfecf19cceb649b40fa90637adf71c7ec27be395",
+    "art_server/web.py": "5eed95895867000ad894b092f6578cccef9b902e"
+  },
+  "host_patch_compatible_public_duet": false,
+  "source_release_revision": "Native telemetry R8 + computation reduction (combined bounded native parity, 2026-12-25)",
+  "v2_r32": {
+    "license": "Apache-2.0",
+    "source": "Reviewed R3.2 compatible-host input; not redistributed",
+    "input_sha256": "38ad59eac7331c877f8aedfaed220ce156fec4fa96f13132bcb566acdc5936ee",
+    "files": [
+      {
+        "path": "art_server/dot_art_trainer_v2/__init__.py",
+        "r32_input_sha256": "22eb23cf2f6e8f00d4fef43c6d79ed3f057afc8669f9a4b8d7100aa73e9bf9ae",
+        "preview_sha256": "f60204dae349ba3d2a618f12c19cd4fe02b37d766f2996a5990b7052da5705a5",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice plus specific sanitization"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/agents.py",
+        "r32_input_sha256": "7973345bf912d3a04dadaa55b04266b540099a3db451d1ff8520d40dcad36d41",
+        "preview_sha256": "a4f924593f77c54dc2db0156525791b61350fbd8c6d7acf44452bc7cb240037c",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/allblocks.py",
+        "r32_input_sha256": "d6a691e93af8db3d9fc0bba5ee4c9d35979ac8cb1eff7aeedbd96fc3d818d3b8",
+        "preview_sha256": "4ac0043a82ccec15c01c055bd54c5adef28b99992a096868355e8aaf14e15e86",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/board.py",
+        "r32_input_sha256": "45441c6f549ef788d8fce6a73ef6f7236a6a4583dd0b9a174ddded86f86db780",
+        "preview_sha256": "35cc2eafee4864fc533a86871f59df85185221bf4bcbef5d133e3b8a1193d498",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/chapter.py",
+        "r32_input_sha256": "f2773a7ad482e8a4bb5960bcecd667bf80af373d1160aab1a68ca249bbf0721e",
+        "preview_sha256": "0ff6fbbb31b2b50901c821c26f0ef83a9e139e529afff5b3bde87b796d9d32ff",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice plus specific sanitization",
+        "r32_preview_sha256": "1cf39c36dbb469af06d2ed8a99c6c387e16c8afc8fd33005c79ef992c4181fdf"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/checkpoint.py",
+        "r32_input_sha256": "92c4f3361d0282520938a023b8b7e1d8237921c39e97322f1b56f3ef84b843d1",
+        "preview_sha256": "e887b77302380d4cc30cab1f83015beebc2416cfcf709cebd819f76a113fec5f",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/cold.py",
+        "r32_input_sha256": "48f4e71c8c56b121e28b1e05b16927f81d74dd4a3856b67be105b4f35cb2b951",
+        "preview_sha256": "4d9eed96f651e339185657a915883f00c9318ed3a059524b67ad6047b6c88839",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/cpu.py",
+        "r32_input_sha256": "74334b3cfff32808a913986990ddf30e4167d9a343492de20dd681ea4a4b38c8",
+        "preview_sha256": "1d576b115a9ca174d058a9a5d51416842101c07dcb2489b9fb75b19ae70702fa",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/durability.py",
+        "r32_input_sha256": "31b1cc2bb4c6b7bf9ecb5ab67dbb487813eb7a914c983cc5d50f211bf84aa4a4",
+        "preview_sha256": "cecb1f1725e726ef1f8ea39b0d3ac856115bdc4e9530375629b73661bd8d42af",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/fair.py",
+        "r32_input_sha256": "954654c6b24a0b4accc7152f49af0f870f519eb9b8fe501e78dcd041965c42a4",
+        "preview_sha256": "7455874e2ba3dfdc5a7174ea216d25beea7d6bc5f09245823851d7a8f273ff4a",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/forks.py",
+        "r32_input_sha256": "efbf9ce538dd945c9f2aa12d5782d39eb46f41642bc2e4817b1b53cf33f3d760",
+        "preview_sha256": "953b54c913d468194d4f5b1cdab64966d61584f1d037cc2ebe888c21ddd97ed4",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/geometry_feedback.py",
+        "r32_input_sha256": "b624ff9cd37e562bf377b9e18c227070c8612c25243b9c355b3a45908abdbb12",
+        "preview_sha256": "6ff0eb173c5918c5bcda4ab5f6ff1065304aff7c49793c24ca233790b822a221",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/historical.py",
+        "r32_input_sha256": "8b5d1865a6edfc200e199a94adc2b296fe205e5e5cafc2574c5d226776e44c07",
+        "preview_sha256": "1248a28d8d36b3606af0bfd665a0529227c9cb6d59b9b59fd50870c4f22545ad",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/hot.py",
+        "r32_input_sha256": "d44d72c1e0f16e060272abbe2462a6e48ea231c5236d69cb3a82ba61f2ddf26c",
+        "preview_sha256": "0501fd529e5e3b02920b301e092b2403093fad5e71779ec84c50cc14703c4c9f",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice plus specific sanitization",
+        "r32_preview_sha256": "f6efec921c45de6be9bc03a7519bdea6c3594994f888a05fb3c8bcf45520951e"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/integrity.py",
+        "r32_input_sha256": "97ec3cccc8bcadcf192aea74022a8fedd6f1dc988ebaa934814e5498c16a4bf8",
+        "preview_sha256": "27cf7b9438f29095d912b61c5743a85a4d246105a9e6d01ad0bb85b17783b530",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/library.py",
+        "r32_input_sha256": "ae68d7b84379175c0c33bea0b6af8e444966ef8a7545b8f394e5686ef81592c0",
+        "preview_sha256": "1c48afb4867c8b242117255cf3fa7b3795386cd4ce13461f3dbbd3f42a03e3e1",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/longer.py",
+        "r32_input_sha256": "1216635fe3230a88f3654fc943c06c28783a4cee512e21071771decf5dec2149",
+        "preview_sha256": "53fa08369e5efda08c61ccbcfee108768f289a279a9dbc2ddda409adeb2f14db",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/method.py",
+        "r32_input_sha256": "dc94f3faeeb63204b556bca71fb6ba091f42f9f18c3b2fefb23929a1750d81da",
+        "preview_sha256": "96c77a772f56a700003ce6e7ec5c9be4e4db9b20a97a03b6b0f60fc2f3d657f6",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/native.py",
+        "r32_input_sha256": "fb5bb66a061b373622ffbf92358049591f13b15d8110a4316d25cb51a47e1cc1",
+        "preview_sha256": "96220f5d16f853eb076b2c3f26b7e0baeed49ba5cace73548c169f80950f7fb4",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/native_adapter.py",
+        "r32_input_sha256": "cc4698104aa445f3a2bcf4ff3904b776303de7c6246d545154a7dcf01481f7e5",
+        "preview_sha256": "d7c1afede060c505c8e3f6f32cd2761300ee1165aa8c7541c88f2365464f3b43",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/one.py",
+        "r32_input_sha256": "9606ec350fb14a3ac610216d7fee619c32cc4c0c655bf19fa850da54cec4591c",
+        "preview_sha256": "51f09d45270782a8b92032bd11f86224dead0a74aa76c041c72b13427b755e8f",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/phase.py",
+        "r32_input_sha256": "c9d481f095d175e38bde11fccabdd04e1fad515add5a665fe58d2f30ae1a279d",
+        "preview_sha256": "1e15061bcdc248f37d1e64464624fd47fe5c24ad14775cf54fadff83231b0d82",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice plus specific sanitization"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/publication.py",
+        "r32_input_sha256": "9846f8102034090709fbd8018dda6f19940018e84f2f718a93535577d3f22918",
+        "preview_sha256": "d76325c7ae940e2428ef7c270265b2ddea808af758ec8f4940bc9803f23d1d6e",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only",
+        "r32_preview_sha256": "41c99d134f7e90618460624fe1bfe1639a7933fc58b84133986705937b9cf767"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/reading.py",
+        "r32_input_sha256": "f0b34af3cf689c6ff21bc5f2ef064e0b991da1aa7b52ca6986b808d38f0254e1",
+        "preview_sha256": "e98905ffd0301e724855cff88f7d8668f3f22ee634ad71460554981894661ed1",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/routes.py",
+        "r32_input_sha256": "92ade592c69f8e5200de3f7c8cc0a6c9adfb6928611d4957a3bbb8a6c9a1ffbc",
+        "preview_sha256": "c332b59621189d9598c949ea53fc74ee4d00154401ccdf12071f80f6c7acc9e7",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice plus specific sanitization",
+        "r32_preview_sha256": "84bc770fecc0bbbccce7d57ba9bf4f53e9f09d0afa3579a1fa9f89a30d024ab4"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/settings.py",
+        "r32_input_sha256": "1ff2caac8d72ff641c781549c4eb161eec8231950b74bd8c13d2ee534547368a",
+        "preview_sha256": "a58d20472d5d1743c9b9fc73b17b5922f0f3f96a9f7336011dcf945c405f413e",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/sharing.py",
+        "r32_input_sha256": "43ef1b3a259fdd54c826d5791ca699f38d065285a35f36b8ca41a7909c9c7f4f",
+        "preview_sha256": "d3cd61e63e84d1c825fc00e86154b4f9cdbd77702ae75a13566a490c7a6b9730",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice plus specific sanitization"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/timing.py",
+        "r32_input_sha256": "ea872a8f785c082259fa1ceb9776fbbf462ba29ead1967c067ab5cb416e8b538",
+        "preview_sha256": "f2654c520342c48075638737e682a221f705b0908c0b11aa38a568ea7854ee75",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/transaction.py",
+        "r32_input_sha256": "97039d9d3b3c6dc981052bb243026c72d1f5d8cd82a4c4325c8b766866b467d5",
+        "preview_sha256": "40bd5430a625417dc40f1d4ce4c068badc2f13df20d0e5f2986264b17cfb1642",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/ui/app.js",
+        "r32_input_sha256": "1951488ab7c94844b6bd59822bb1480742e209f61175f429c80267ed16888c82",
+        "preview_sha256": "7577d94512a67144ca5cdb7136b7064879e3201b8279e7bd597f1228fb26c39d",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only",
+        "r32_preview_sha256": "1d3374559d0aa64c113c9eb417fb1e0b9e3eab7c4c0ac5e60406a8917967e48a"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/ui/index.html",
+        "r32_input_sha256": "27fefc12652f5be905d4c11c0584b89fa7e31aefccbf536b5f199a5df0995343",
+        "preview_sha256": "2b116c31909f7c61194f1e5242c9ae756714f64a15d28f5ad9ce463336be12b5",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/ui/style.css",
+        "r32_input_sha256": "4bd17f083afed99cb3c697af3f3e613b1f38a8c812a7f17f51211f8be2869dd2",
+        "preview_sha256": "50c9e99dc9f8374c986ccb9a2f251392211fbc5529c888c57f30e65ead06f1c0",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/ui/watch.css",
+        "r32_input_sha256": "91174deba995c5f2477ec831e348dba33f19220517011cfbe9a630d1638a2d3c",
+        "preview_sha256": "127a36f3d5bb8914077f87d8b791f16ebd2313a05901e9dd728f176d26a12527",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/ui/watch.html",
+        "r32_input_sha256": "cd586295a0bb58d1bcb07dbe6fa09f56c9156c8e11ee4e41a8256b1af4aeff68",
+        "preview_sha256": "3c35d8a534a031aaf764f30b8fdb91e9a4c65db7eceb15e9e6caa61295a02b2b",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/ui/watch.js",
+        "r32_input_sha256": "4d23e4c53136fc3d412d1835e603f8f5fe199a2d549cd42bee4278d254625d80",
+        "preview_sha256": "e139022fb66475abbc86a5f6bbf7bec54267e0095e4f929b38abf29e92d8e044",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice plus specific sanitization"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/voice.py",
+        "r32_input_sha256": "0ed82b0a658a98c5c42983b4ba53ca7398410d73acbec0af20aaa9207681d2cb",
+        "preview_sha256": "1dad272494e2e855eb575fd38a8ffdf36496060422317674274ce06bc1842b11",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/worker.py",
+        "r32_input_sha256": "3be91b81c965567655b125ebe007e03cf005415cf09f30de4fb10473d9eff0b1",
+        "preview_sha256": "3948536cd9484939045a8b921ec878a7a076fe7bbb7a79d54f11fd7e4190b2e7",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only",
+        "r32_preview_sha256": "11fd112e3f5c4c3a730dddac20ca486e35e71255c852fe27aa00fa22445e23ce"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/workflow_policy.py",
+        "r32_input_sha256": "7499fa6f58cde584de6b76599aeb2e1ef7daf5c3419de933e287cda3f7d84b52",
+        "preview_sha256": "b1afc469dc45c836f182f972e4a5878fa837ea79afc2be905eddabeec89430a8",
+        "classification": "modified or new compatible-host source; Apache-2.0; V2 namespace",
+        "sanitization": "notice only"
+      }
+    ],
+    "omitted": [
+      "inherited reasoning probe data",
+      "private local qualification module",
+      "shared compatible-host source and integration patches"
+    ],
+    "native_geometry": "disabled by default; native qualification pending"
+  },
+  "v2_r42": {
+    "license": "Apache-2.0",
+    "prior_public_commit": "8a33c6ae3ea36d69f2e6629e40e6167f03976504",
+    "source": "Generic compatible-host R4.2 repair derivative; not host-specific recovery implementation",
+    "files": [
+      {
+        "path": "art_server/dot_art_trainer_v2/chapter.py",
+        "previous_public_sha256": "1cf39c36dbb469af06d2ed8a99c6c387e16c8afc8fd33005c79ef992c4181fdf",
+        "preview_sha256": "0ff6fbbb31b2b50901c821c26f0ef83a9e139e529afff5b3bde87b796d9d32ff",
+        "classification": "generic R4.2 source; public sanitization retained; modified Apache-2.0 derivative"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/hot.py",
+        "previous_public_sha256": "f6efec921c45de6be9bc03a7519bdea6c3594994f888a05fb3c8bcf45520951e",
+        "preview_sha256": "0501fd529e5e3b02920b301e092b2403093fad5e71779ec84c50cc14703c4c9f",
+        "classification": "generic R4.2 source; public sanitization retained; modified Apache-2.0 derivative"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/publication.py",
+        "previous_public_sha256": "41c99d134f7e90618460624fe1bfe1639a7933fc58b84133986705937b9cf767",
+        "preview_sha256": "d76325c7ae940e2428ef7c270265b2ddea808af758ec8f4940bc9803f23d1d6e",
+        "classification": "generic R4.2 source; public sanitization retained; modified Apache-2.0 derivative"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/routes.py",
+        "previous_public_sha256": "84bc770fecc0bbbccce7d57ba9bf4f53e9f09d0afa3579a1fa9f89a30d024ab4",
+        "preview_sha256": "c332b59621189d9598c949ea53fc74ee4d00154401ccdf12071f80f6c7acc9e7",
+        "classification": "generic R4.2 source; public sanitization retained; modified Apache-2.0 derivative"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/ui/app.js",
+        "previous_public_sha256": "1d3374559d0aa64c113c9eb417fb1e0b9e3eab7c4c0ac5e60406a8917967e48a",
+        "preview_sha256": "7577d94512a67144ca5cdb7136b7064879e3201b8279e7bd597f1228fb26c39d",
+        "classification": "generic R4.2 source; public sanitization retained; modified Apache-2.0 derivative"
+      },
+      {
+        "path": "art_server/dot_art_trainer_v2/worker.py",
+        "previous_public_sha256": "11fd112e3f5c4c3a730dddac20ca486e35e71255c852fe27aa00fa22445e23ce",
+        "preview_sha256": "3948536cd9484939045a8b921ec878a7a076fe7bbb7a79d54f11fd7e4190b2e7",
+        "classification": "generic R4.2 source; public sanitization retained; modified Apache-2.0 derivative"
+      }
+    ],
+    "native_geometry": "disabled by default; native qualification remains pending"
+  }
+}

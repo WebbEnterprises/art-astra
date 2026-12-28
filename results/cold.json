@@ -1,0 +1,1053 @@
+{
+  "format": "astra-cold-local-v1",
+  "status": "verified",
+  "parent_sha256": "1aac491e6b324df5622d612f83c9e5b4a7012a21f15ad348a30693e2e593b34c",
+  "lesson_sha256": "3b895612637642536c5731544f1029d4efacd01fa06bcfb7aeb7a41d4fc617e9",
+  "report_sha256": "4390c9716f6d767d0a315d2045707c1d4de90e412ddaf3fb9f103a2dd8990126",
+  "threads": 4,
+  "mode": "fresh process, solo greedy decoding",
+  "note": "Frozen candidates. Ablations test only the logged scalar values.",
+  "policy": {
+    "max_sites": 5,
+    "cap": 0.08,
+    "per_block": null
+  },
+  "stages": {
+    "final": {
+      "net_patch": [
+        {
+          "b": 20,
+          "index": 437199,
+          "row": 121,
+          "col": 3535,
+          "before": -0.00830078125,
+          "value": 0.0296630859375,
+          "delta": 0.0379638671875
+        },
+        {
+          "b": 20,
+          "index": 2748879,
+          "row": 766,
+          "col": 3535,
+          "before": 0.01263427734375,
+          "value": 0.042724609375,
+          "delta": 0.03009033203125
+        }
+      ],
+      "final": [
+        {
+          "q": "What color is the sky on a clear day?",
+          "term": "Blue",
+          "cid": "protect",
+          "text": "Blue",
+          "tokens": [
+            10025
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What do bees make?",
+          "term": "Honey and pollen.",
+          "cid": "protect",
+          "text": " Honey and pollen.",
+          "tokens": [
+            38303,
+            321,
+            75993,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What animal says moo?",
+          "term": "Cow",
+          "cid": "protect",
+          "text": "Cow",
+          "tokens": [
+            86823
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What do you call a baby cat?",
+          "term": "kitten",
+          "cid": "protect",
+          "text": " kitten",
+          "tokens": [
+            74035
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What is frozen water called?",
+          "term": "Ice",
+          "cid": "protect",
+          "text": " Ice",
+          "tokens": [
+            19332
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Which star gives Earth light in the day?",
+          "term": "The Sun.",
+          "cid": "protect",
+          "text": "The Sun.",
+          "tokens": [
+            760,
+            7806,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What do we breathe in to live?",
+          "term": "Oxygen.",
+          "cid": "protect",
+          "text": "Oxygen.",
+          "tokens": [
+            46,
+            18365,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What color is grass?",
+          "term": "Green.",
+          "cid": "protect",
+          "text": "Green.",
+          "tokens": [
+            18978,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "The common bile duct carries bile to which section of the small intestine?",
+          "term": "Duodenum",
+          "cid": "initial",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Bile enters the small intestine in which section?",
+          "term": "Duodenum",
+          "cid": "initial",
+          "text": "Duodenum",
+          "tokens": [
+            40682,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Which organ produces bile?",
+          "term": "Liver",
+          "cid": "contrast",
+          "text": " Liver",
+          "tokens": [
+            21187
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+          "term": "Duodenum",
+          "cid": "practice",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "In which section of the small intestine does bile come in?",
+          "term": "Duodenum",
+          "cid": "practice",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Which section of the small intestine is first, just beyond the stomach?",
+          "term": "Duodenum",
+          "cid": "practice",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        }
+      ],
+      "final_correct": 14,
+      "audit": [
+        {
+          "q": "What is the name of the segment after the stomach?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Which small bowel segment receives the common bile duct?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Where does the small intestine begin, before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Duodenum",
+          "tokens": [
+            40682,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What part of the gut gets bile and pancreatic juice first?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which part of the intestine comes before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Stomach",
+          "tokens": [
+            769,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "After passing through the pylorus, food enters which section?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Stomach",
+          "tokens": [
+            769,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "What is the uppermost division of the small intestine?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Where in the small intestine does bile first mix with food?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        }
+      ],
+      "audit_correct": 4,
+      "seconds": 32.05024877100004
+    },
+    "stock": {
+      "net_patch": [],
+      "audit": [
+        {
+          "q": "What is the name of the segment after the stomach?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Small intestine",
+          "tokens": [
+            24504,
+            87994
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which small bowel segment receives the common bile duct?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Jejunum",
+          "tokens": [
+            13728,
+            55747,
+            367
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Where does the small intestine begin, before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Small intestine begins at the duodenum.",
+          "tokens": [
+            24504,
+            87994,
+            11690,
+            506,
+            279,
+            3717,
+            342,
+            8746,
+            13
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "What part of the gut gets bile and pancreatic juice first?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which part of the intestine comes before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "After passing through the pylorus, food enters which section?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "What is the uppermost division of the small intestine?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Jejunum",
+          "tokens": [
+            28783,
+            55747,
+            367
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Where in the small intestine does bile first mix with food?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        }
+      ],
+      "audit_correct": 0,
+      "seconds": 13.2626513969999
+    },
+    "first": {
+      "net_patch": [
+        {
+          "b": 20,
+          "index": 2748879,
+          "row": 766,
+          "col": 3535,
+          "before": 0.01263427734375,
+          "value": 0.042724609375,
+          "delta": 0.03009033203125
+        }
+      ],
+      "audit": [
+        {
+          "q": "What is the name of the segment after the stomach?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Small intestine",
+          "tokens": [
+            24504,
+            87994
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which small bowel segment receives the common bile duct?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Where does the small intestine begin, before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Duodenum",
+          "tokens": [
+            40682,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What part of the gut gets bile and pancreatic juice first?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which part of the intestine comes before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "After passing through the pylorus, food enters which section?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "What is the uppermost division of the small intestine?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Jejunum",
+          "tokens": [
+            28783,
+            55747,
+            367
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Where in the small intestine does bile first mix with food?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        }
+      ],
+      "audit_correct": 2,
+      "seconds": 11.313427736000449
+    },
+    "other_singleton": {
+      "net_patch": [
+        {
+          "b": 20,
+          "index": 437199,
+          "row": 121,
+          "col": 3535,
+          "before": -0.00830078125,
+          "value": 0.0296630859375,
+          "delta": 0.0379638671875
+        }
+      ],
+      "final": [
+        {
+          "q": "What color is the sky on a clear day?",
+          "term": "Blue",
+          "cid": "protect",
+          "text": "Blue",
+          "tokens": [
+            10025
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What do bees make?",
+          "term": "Honey and pollen.",
+          "cid": "protect",
+          "text": " Honey and pollen.",
+          "tokens": [
+            38303,
+            321,
+            75993,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What animal says moo?",
+          "term": "Cow",
+          "cid": "protect",
+          "text": "Cow",
+          "tokens": [
+            86823
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What do you call a baby cat?",
+          "term": "kitten",
+          "cid": "protect",
+          "text": " kitten",
+          "tokens": [
+            74035
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What is frozen water called?",
+          "term": "Ice",
+          "cid": "protect",
+          "text": " Ice",
+          "tokens": [
+            19332
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Which star gives Earth light in the day?",
+          "term": "The Sun.",
+          "cid": "protect",
+          "text": "The Sun.",
+          "tokens": [
+            760,
+            7806,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What do we breathe in to live?",
+          "term": "Oxygen.",
+          "cid": "protect",
+          "text": "Oxygen.",
+          "tokens": [
+            46,
+            18365,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What color is grass?",
+          "term": "Green.",
+          "cid": "protect",
+          "text": "Green.",
+          "tokens": [
+            18978,
+            13
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "The common bile duct carries bile to which section of the small intestine?",
+          "term": "Duodenum",
+          "cid": "initial",
+          "text": " Jejunum",
+          "tokens": [
+            13728,
+            55747,
+            367
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Bile enters the small intestine in which section?",
+          "term": "Duodenum",
+          "cid": "initial",
+          "text": "Pancreatic duct.",
+          "tokens": [
+            34513,
+            811,
+            749,
+            42769,
+            13
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which organ produces bile?",
+          "term": "Liver",
+          "cid": "contrast",
+          "text": " Liver",
+          "tokens": [
+            21187
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+          "term": "Duodenum",
+          "cid": "practice",
+          "text": " Jejunum",
+          "tokens": [
+            13728,
+            55747,
+            367
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "In which section of the small intestine does bile come in?",
+          "term": "Duodenum",
+          "cid": "practice",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Which section of the small intestine is first, just beyond the stomach?",
+          "term": "Duodenum",
+          "cid": "practice",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        }
+      ],
+      "final_correct": 11,
+      "audit": [
+        {
+          "q": "What is the name of the segment after the stomach?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Small intestine",
+          "tokens": [
+            24504,
+            87994
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which small bowel segment receives the common bile duct?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Jejunum",
+          "tokens": [
+            13728,
+            55747,
+            367
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Where does the small intestine begin, before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Duodenum",
+          "tokens": [
+            40682,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "What part of the gut gets bile and pancreatic juice first?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "Which part of the intestine comes before the jejunum?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Stomach",
+          "tokens": [
+            769,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "After passing through the pylorus, food enters which section?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Stomach",
+          "tokens": [
+            769,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        },
+        {
+          "q": "What is the uppermost division of the small intestine?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": " Duodenum",
+          "tokens": [
+            15226,
+            342,
+            8746
+          ],
+          "stop": true,
+          "right": true
+        },
+        {
+          "q": "Where in the small intestine does bile first mix with food?",
+          "term": "Duodenum",
+          "cid": "audit",
+          "text": "Stomach",
+          "tokens": [
+            608,
+            315,
+            595
+          ],
+          "stop": true,
+          "right": false
+        }
+      ],
+      "audit_correct": 2,
+      "seconds": 25.16034052299983
+    }
+  },
+  "touches": 2,
+  "net_weights": 2,
+  "net_patch": [
+    {
+      "b": 20,
+      "index": 437199,
+      "row": 121,
+      "col": 3535,
+      "before": -0.00830078125,
+      "value": 0.0296630859375,
+      "delta": 0.0379638671875
+    },
+    {
+      "b": 20,
+      "index": 2748879,
+      "row": 766,
+      "col": 3535,
+      "before": 0.01263427734375,
+      "value": 0.042724609375,
+      "delta": 0.03009033203125
+    }
+  ],
+  "grid_checked": true,
+  "chain_checked": true,
+  "final_diff": [],
+  "audit_diff": [],
+  "agreement": true,
+  "audit_comparison": [
+    {
+      "q": "What is the name of the segment after the stomach?",
+      "conditions": {
+        "final": {
+          "text": " Duodenum",
+          "right": true
+        },
+        "stock": {
+          "text": "Small intestine",
+          "right": false
+        },
+        "first": {
+          "text": "Small intestine",
+          "right": false
+        },
+        "other_singleton": {
+          "text": "Small intestine",
+          "right": false
+        }
+      }
+    },
+    {
+      "q": "Which small bowel segment receives the common bile duct?",
+      "conditions": {
+        "final": {
+          "text": " Duodenum",
+          "right": true
+        },
+        "stock": {
+          "text": " Jejunum",
+          "right": false
+        },
+        "first": {
+          "text": " Duodenum",
+          "right": true
+        },
+        "other_singleton": {
+          "text": " Jejunum",
+          "right": false
+        }
+      }
+    },
+    {
+      "q": "Where does the small intestine begin, before the jejunum?",
+      "conditions": {
+        "final": {
+          "text": "Duodenum",
+          "right": true
+        },
+        "stock": {
+          "text": "Small intestine begins at the duodenum.",
+          "right": false
+        },
+        "first": {
+          "text": "Duodenum",
+          "right": true
+        },
+        "other_singleton": {
+          "text": "Duodenum",
+          "right": true
+        }
+      }
+    },
+    {
+      "q": "What part of the gut gets bile and pancreatic juice first?",
+      "conditions": {
+        "final": {
+          "text": "Stomach",
+          "right": false
+        },
+        "stock": {
+          "text": "Stomach",
+          "right": false
+        },
+        "first": {
+          "text": "Stomach",
+          "right": false
+        },
+        "other_singleton": {
+          "text": "Stomach",
+          "right": false
+        }
+      }
+    },
+    {
+      "q": "Which part of the intestine comes before the jejunum?",
+      "conditions": {
+        "final": {
+          "text": " Stomach",
+          "right": false
+        },
+        "stock": {
+          "text": "Stomach",
+          "right": false
+        },
+        "first": {
+          "text": "Stomach",
+          "right": false
+        },
+        "other_singleton": {
+          "text": " Stomach",
+          "right": false
+        }
+      }
+    },
+    {
+      "q": "After passing through the pylorus, food enters which section?",
+      "conditions": {
+        "final": {
+          "text": " Stomach",
+          "right": false
+        },
+        "stock": {
+          "text": "Stomach",
+          "right": false
+        },
+        "first": {
+          "text": "Stomach",
+          "right": false
+        },
+        "other_singleton": {
+          "text": " Stomach",
+          "right": false
+        }
+      }
+    },
+    {
+      "q": "What is the uppermost division of the small intestine?",
+      "conditions": {
+        "final": {
+          "text": " Duodenum",
+          "right": true
+        },
+        "stock": {
+          "text": "Jejunum",
+          "right": false
+        },
+        "first": {
+          "text": "Jejunum",
+          "right": false
+        },
+        "other_singleton": {
+          "text": " Duodenum",
+          "right": true
+        }
+      }
+    },
+    {
+      "q": "Where in the small intestine does bile first mix with food?",
+      "conditions": {
+        "final": {
+          "text": "Stomach",
+          "right": false
+        },
+        "stock": {
+          "text": "Stomach",
+          "right": false
+        },
+        "first": {
+          "text": "Stomach",
+          "right": false
+        },
+        "other_singleton": {
+          "text": "Stomach",
+          "right": false
+        }
+      }
+    }
+  ],
+  "parent_restored": true
+}

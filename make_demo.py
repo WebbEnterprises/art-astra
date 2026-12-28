@@ -1,0 +1,57 @@
+"""Build a self-contained, offline replay from the local lesson evidence."""
+import json
+from pathlib import Path
+from studio import _script_data
+from train import digest
+
+ROOT = Path(__file__).resolve().parent
+
+
+def build():
+    report = json.loads((ROOT/'results/lesson.json').read_text(encoding='utf8'))
+    events = report['events']
+    if (report['format'] != 'astra-classroom-v2' or not events or
+            report.get('adaptive', False) or report['streak'] != 2 or
+            [r['sec'] for r in events] != sorted(r['sec'] for r in events) or
+            report['audit_correct'] != sum(r['right'] for r in report['audit']) or
+            report['final_correct'] != sum(r['right'] for r in report['final']) or
+            [e['patch'] for e in events if e['phase'] == 'teach'] !=
+            [g['patch'] for g in report['groups'] if g['patch']]):
+        raise ValueError('Inconsistent classroom evidence')
+    follow = json.loads((ROOT/'results/graduate.json').read_text(encoding='utf8'))
+    retired = [r['q'] for r in report['audit'] if not r['right']]
+    later = follow['audit']
+    original = {r['q'] for r in report['audit'] + follow['final']}
+    if (follow['format'] != 'astra-retired-demo-v1' or not follow['adaptive'] or
+            follow['prior_sha256'] != digest(report) or follow['parent_sha256'] != report['parent_sha256'] or
+            follow['prior_chain'] != [g['patch'] for g in report['groups']] or
+            follow['status'] != 'practice_passed' or
+            [q['q'] for q in follow['queue']] != retired or len(retired) != 4 or
+            [q['needed_edit'] for q in follow['queue']] != [True, True, True, False] or
+            [g['questions'] for g in follow['groups']] != [[q] for q in retired[:3]] or
+            not all(len(q['observed']) == 1 and q['observed'][0]['unassisted']
+                    and q['state'] == 'reinforced' for q in follow['queue']) or
+            len(follow['final']) != follow['final_correct'] or
+            [r['q'] for r in follow['final']] != [r['q'] for r in report['final']] + retired +
+                [q['observed'][0]['q'] for q in follow['queue']] or
+            sum(r['right'] for r in follow['final']) != 22 or
+            follow['total_touches'] != 6 or follow['net_weights'] != 5 or
+            {p['b'] for p in follow['net_patch']} != {12, 20} or
+            len({r['q'] for r in later} - original) != 8 or len(later) != 8 or
+            not (sum(r['right'] for r in later) == follow['audit_correct'] == 5) or
+            later[7]['right'] or later[7]['text'].strip() != 'Pancreatic duct enters duodenum.' or
+            [e['patch'] for e in follow['events'] if e['phase'] == 'teach'] !=
+            [g['patch'] for g in follow['groups'] if g['patch']]):
+        raise ValueError('Next-round evidence changed. Review the interpretation before publishing.')
+    template = (ROOT/'studio.html').read_text(encoding='utf8')
+    if template.count('__ASTRA_DATA__') != 1:
+        raise ValueError('Studio needs one data marker')
+    data = dict(mode='recorded', title=report['title'], threads=report['threads'],
+                model='Qwen3.5-0.8B', report=report, follow=follow)
+    path = ROOT/'ART-Astra-v2.html'
+    path.write_text(template.replace('__ASTRA_DATA__', _script_data(data)), encoding='utf8')
+    print(path.name, len(events), 'pilot events and', len(follow['events']), 'next-round events')
+
+
+if __name__ == '__main__':
+    build()

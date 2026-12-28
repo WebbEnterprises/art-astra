@@ -1,0 +1,97 @@
+{
+  "title": "Where bile enters the intestine",
+  "protect": [
+    {
+      "q": "What color is the sky on a clear day?",
+      "answer": "Blue"
+    },
+    {
+      "q": "What do bees make?",
+      "answer": "Honey and pollen."
+    },
+    {
+      "q": "What animal says moo?",
+      "answer": "Cow"
+    },
+    {
+      "q": "What do you call a baby cat?",
+      "answer": "kitten"
+    },
+    {
+      "q": "What is frozen water called?",
+      "answer": "Ice"
+    },
+    {
+      "q": "Which star gives Earth light in the day?",
+      "answer": "The Sun."
+    },
+    {
+      "q": "What do we breathe in to live?",
+      "answer": "Oxygen."
+    },
+    {
+      "q": "What color is grass?",
+      "answer": "Green."
+    }
+  ],
+  "concepts": [
+    {
+      "name": "Duodenum",
+      "answer": "Duodenum",
+      "questions": [
+        "The common bile duct carries bile to which section of the small intestine?",
+        "Bile enters the small intestine in which section?"
+      ],
+      "contrast": [
+        {
+          "q": "Which organ produces bile?",
+          "answer": "Liver"
+        }
+      ],
+      "practice": [
+        "Just beyond the stomach is the first section of the small intestine. What is it called?",
+        "In which section of the small intestine does bile come in?",
+        "Which section of the small intestine is first, just beyond the stomach?",
+        "Which section receives bile near the beginning of the small intestine?",
+        "Near the start of the small intestine, which section gets bile?",
+        "Where does food from the stomach first meet bile?",
+        "Food leaving the stomach first mixes with bile where?",
+        "Where does the common bile duct deliver bile?"
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "q": "What is the name of the segment after the stomach?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "Which small bowel segment receives the common bile duct?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "Where does the small intestine begin, before the jejunum?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "What part of the gut gets bile and pancreatic juice first?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "Which part of the intestine comes before the jejunum?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "After passing through the pylorus, food enters which section?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "What is the uppermost division of the small intestine?",
+      "answer": "Duodenum"
+    },
+    {
+      "q": "Where in the small intestine does bile first mix with food?",
+      "answer": "Duodenum"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "title": "Reduced public practice fixture",
+  "concepts": [
+    {
+      "id": "fibula",
+      "term": "fibula",
+      "forms": [
+        "fibula"
+      ],
+      "rivals": [
+        "tibia"
+      ],
+      "teach": [
+        "What is the slender bone of the lower leg called?",
+        "The lower leg has a slender bone. What is its name?",
+        "Which lower leg bone bears much less weight than the bone beside it?",
+        "Which bone of the lower leg holds up only a little weight?",
+        "Which bone is on the outer side of the lower leg?",
+        "The outside of the lower leg has which bone?",
+        "The bump on the outer ankle belongs to which bone?",
+        "Which bone forms the outer ankle bump?",
+        "What thin bone runs next to the shinbone?",
+        "Beside the shinbone there is a thin bone. What is it called?"
+      ]
+    },
+    {
+      "id": "gallbladder",
+      "term": "gallbladder",
+      "forms": [
+        "gallbladder",
+        "gall bladder"
+      ],
+      "rivals": [
+        "liver"
+      ],
+      "teach": [
+        "Which organ stores bile until it is needed?",
+        "Bile waits in which organ until the body needs it?",
+        "Which organ takes water out of bile?",
+        "Which organ keeps bile in a strong, concentrated form?",
+        "What is the small sac that holds bile called?",
+        "Bile is held in a small sac. Name that sac.",
+        "After a fatty meal, which organ contracts and lets out bile?",
+        "Which organ releases its stored bile when you eat fatty food?",
+        "Which organ serves as a reservoir for bile?",
+        "The body's bile reservoir is which organ?"
+      ]
+    },
+    {
+      "id": "duodenum",
+      "term": "duodenum",
+      "forms": [
+        "duodenum"
+      ],
+      "rivals": [
+        "ileum",
+        "jejunum"
+      ],
+      "teach": [
+        "Bile enters the small intestine in which section?",
+        "In which section of the small intestine does bile come in?",
+        "The common bile duct carries bile to which section of the small intestine?",
+        "Where does the common bile duct deliver bile?",
+        "Which section of the small intestine is first, just beyond the stomach?",
+        "Just beyond the stomach is the first section of the small intestine. What is it called?",
+        "Food leaving the stomach first mixes with bile where?",
+        "Where does food from the stomach first meet bile?",
+        "Which section receives bile near the beginning of the small intestine?",
+        "Near the start of the small intestine, which section gets bile?"
+      ]
+    },
+    {
+      "id": "ileum",
+      "term": "ileum",
+      "forms": [
+        "ileum"
+      ],
+      "rivals": [
+        "duodenum",
+        "jejunum"
+      ],
+      "teach": [
+        "Most bile salts are reabsorbed in the last part of which section?",
+        "Where in the small intestine are most bile salts taken back in?",
+        "Which section of the small intestine recovers most bile salts for reuse?",
+        "Bile salts are recovered to be used again by which section?",
+        "Which section of the small intestine is last, just before the large intestine?",
+        "Just before the large intestine is the last section of the small intestine. What is it called?",
+        "Bile salts pass through the wall of which section on their way back to the liver?",
+        "On the way back to the liver, bile salts cross the wall of which section?",
+        "The end of which section is the main site of bile salt recovery?",
+        "The main site for getting bile salts back is the end of which section?"
+      ]
+    }
+  ]
+}

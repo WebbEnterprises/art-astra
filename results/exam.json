@@ -1,0 +1,240 @@
+{
+ "prompts": [
+  "What color is the sky on a clear day?",
+  "What do bees make?",
+  "What animal says moo?",
+  "What do you call a baby cat?",
+  "What is frozen water called?",
+  "Which star gives Earth light in the day?",
+  "What do we breathe in to live?",
+  "What color is grass?",
+  "The common bile duct carries bile to which section of the small intestine?",
+  "Bile enters the small intestine in which section?",
+  "Just beyond the stomach is the first section of the small intestine. What is it called?",
+  "Which part of the small intestine connects directly to the stomach?",
+  "What part of the small intestine takes bile from the common bile duct?",
+  "Bile and stomach contents first meet in which part of the small intestine?"
+ ],
+ "runs": [
+  {
+   "threads": 4,
+   "batch": 0,
+   "seconds": 18.649611144999653,
+   "diff": [],
+   "stats": {}
+  },
+  {
+   "threads": 4,
+   "batch": 14,
+   "seconds": 12.082620299000155,
+   "diff": [],
+   "stats": {
+    "batches": 1,
+    "uncertain": [
+     13
+    ],
+    "changed_on_solo": [],
+    "padding": 113
+   }
+  },
+  {
+   "threads": 2,
+   "batch": 14,
+   "seconds": 17.64668271699975,
+   "diff": [],
+   "stats": {
+    "batches": 1,
+    "uncertain": [
+     13
+    ],
+    "changed_on_solo": [],
+    "padding": 113
+   }
+  },
+  {
+   "threads": 8,
+   "batch": 14,
+   "seconds": 7.785435396000139,
+   "diff": [],
+   "stats": {
+    "batches": 1,
+    "uncertain": [
+     13
+    ],
+    "changed_on_solo": [],
+    "padding": 113
+   }
+  },
+  {
+   "threads": 1,
+   "batch": 14,
+   "seconds": 21.895056049999766,
+   "diff": [],
+   "stats": {
+    "batches": 1,
+    "uncertain": [
+     13
+    ],
+    "changed_on_solo": [],
+    "padding": 113
+   }
+  },
+  {
+   "threads": 4,
+   "batch": 7,
+   "seconds": 10.990976240999771,
+   "diff": [],
+   "stats": {
+    "batches": 2,
+    "uncertain": [
+     13
+    ],
+    "changed_on_solo": [],
+    "padding": 50
+   }
+  },
+  {
+   "threads": 4,
+   "batch": 14,
+   "seconds": 10.529205380000349,
+   "diff": [],
+   "stats": {
+    "batches": 1,
+    "uncertain": [
+     13
+    ],
+    "changed_on_solo": [],
+    "padding": 113
+   }
+  },
+  {
+   "threads": 4,
+   "batch": 0,
+   "seconds": 20.492062062000514,
+   "diff": [],
+   "stats": {}
+  }
+ ],
+ "ref": [
+  {
+   "text": "Blue",
+   "stop": true,
+   "tokens": [
+    10025
+   ]
+  },
+  {
+   "text": " Honey and pollen.",
+   "stop": true,
+   "tokens": [
+    38303,
+    321,
+    75993,
+    13
+   ]
+  },
+  {
+   "text": "Cow",
+   "stop": true,
+   "tokens": [
+    86823
+   ]
+  },
+  {
+   "text": " kitten",
+   "stop": true,
+   "tokens": [
+    74035
+   ]
+  },
+  {
+   "text": " Ice",
+   "stop": true,
+   "tokens": [
+    19332
+   ]
+  },
+  {
+   "text": "The Sun.",
+   "stop": true,
+   "tokens": [
+    760,
+    7806,
+    13
+   ]
+  },
+  {
+   "text": "Oxygen.",
+   "stop": true,
+   "tokens": [
+    46,
+    18365,
+    13
+   ]
+  },
+  {
+   "text": "Green.",
+   "stop": true,
+   "tokens": [
+    18978,
+    13
+   ]
+  },
+  {
+   "text": " Jejunum",
+   "stop": true,
+   "tokens": [
+    13728,
+    55747,
+    367
+   ]
+  },
+  {
+   "text": "Pancreatic duct.",
+   "stop": true,
+   "tokens": [
+    34513,
+    811,
+    749,
+    42769,
+    13
+   ]
+  },
+  {
+   "text": "Jejunum",
+   "stop": true,
+   "tokens": [
+    28783,
+    55747,
+    367
+   ]
+  },
+  {
+   "text": " Jejunum",
+   "stop": true,
+   "tokens": [
+    13728,
+    55747,
+    367
+   ]
+  },
+  {
+   "text": "Common bile duct",
+   "stop": true,
+   "tokens": [
+    10522,
+    69838,
+    42769
+   ]
+  },
+  {
+   "text": " Duodenum",
+   "stop": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "logical": 9,
+  "os": "Linux",
+  "RAM": "9.7 GiB",
+  "python": "3.12.16",
+  "packages": {
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "transformers": "5.27.1",
+    "safetensors": "0.8.0",
+    "accelerate": "1.16.0",
+    "huggingface_hub": "2.8.0",
+    "tokenizers": "0.23.3",
+    "psutil": "7.2.2",
+    "sentencepiece": "0.2.3"
+  },
+  "public_commit": "4ffcab0d5ab4e42074ddbe00488f9184577547ec",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "threads": 4,
+  "screen_threads": 1
+}

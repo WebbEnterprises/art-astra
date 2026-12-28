@@ -1,0 +1,2 @@
+# Keep checksummed fixtures identical on Linux, macOS and Windows.
+* -text

@@ -1,0 +1,696 @@
+{
+ "parent_sha256": "1aac491e6b324df5622d612f83c9e5b4a7012a21f15ad348a30693e2e593b34c",
+ "record_sha256": "e5db9f998a1d9cde3ae71f802471a3d7f7dca71ac02ad9a317d4ac7047c04629",
+ "audits": [
+  {
+   "condition": "after reinforcement",
+   "seconds": 10.57163938299982,
+   "matched": 5,
+   "answers": [
+    {
+     "q": "Where does the common bile duct open in the small bowel?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Jejunum",
+     "tokens": [
+      13728,
+      55747,
+      367
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "Which portion of small intestine lies between the pylorus and jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Which C-shaped intestinal segment receives pancreatic secretions?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Which small bowel segment follows the stomach in food digestion?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Small intestine.",
+     "tokens": [
+      14560,
+      87994,
+      13
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "Which section of intestine ends at the start of the jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "What is the first section that chyme reaches in the small bowel?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "What intestinal segment joins the stomach to the jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Where does the pancreatic duct enter the small intestine?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Pancreatic duct enters duodenum.",
+     "tokens": [
+      10669,
+      811,
+      749,
+      42769,
+      27891,
+      3717,
+      342,
+      8746,
+      13
+     ],
+     "stop": true,
+     "right": false
+    }
+   ]
+  },
+  {
+   "condition": "before reinforcement",
+   "seconds": 12.009327876000498,
+   "matched": 4,
+   "answers": [
+    {
+     "q": "Where does the common bile duct open in the small bowel?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Common bile duct opens at the duodenum.",
+     "tokens": [
+      10522,
+      69838,
+      42769,
+      15417,
+      506,
+      279,
+      3717,
+      342,
+      8746,
+      13
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "Which portion of small intestine lies between the pylorus and jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Which C-shaped intestinal segment receives pancreatic secretions?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Which small bowel segment follows the stomach in food digestion?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Small intestine",
+     "tokens": [
+      14560,
+      87994
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "Which section of intestine ends at the start of the jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "What is the first section that chyme reaches in the small bowel?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Small intestine",
+     "tokens": [
+      24504,
+      87994
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "What intestinal segment joins the stomach to the jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Where does the pancreatic duct enter the small intestine?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Pancreatic duct enters duodenum.",
+     "tokens": [
+      34513,
+      811,
+      749,
+      42769,
+      27891,
+      3717,
+      342,
+      8746,
+      13
+     ],
+     "stop": true,
+     "right": false
+    }
+   ]
+  },
+  {
+   "condition": "stock",
+   "seconds": 15.61155796300045,
+   "matched": 3,
+   "answers": [
+    {
+     "q": "Where does the common bile duct open in the small bowel?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Common bile duct opens at the ampulla of Vater.",
+     "tokens": [
+      10522,
+      69838,
+      42769,
+      15417,
+      506,
+      279,
+      22050,
+      32950,
+      314,
+      188537,
+      13
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "Which portion of small intestine lies between the pylorus and jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Which C-shaped intestinal segment receives pancreatic secretions?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Which small bowel segment follows the stomach in food digestion?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Small intestine",
+     "tokens": [
+      24504,
+      87994
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "Which section of intestine ends at the start of the jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Small intestine",
+     "tokens": [
+      24504,
+      87994
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "What is the first section that chyme reaches in the small bowel?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Jejunum",
+     "tokens": [
+      28783,
+      55747,
+      367
+     ],
+     "stop": true,
+     "right": false
+    },
+    {
+     "q": "What intestinal segment joins the stomach to the jejunum?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": " Duodenum",
+     "tokens": [
+      15226,
+      342,
+      8746
+     ],
+     "stop": true,
+     "right": true
+    },
+    {
+     "q": "Where does the pancreatic duct enter the small intestine?",
+     "term": "Duodenum",
+     "cid": "audit",
+     "text": "Pancreatic duct enters duodenum.",
+     "tokens": [
+      34513,
+      811,
+      749,
+      42769,
+      27891,
+      3717,
+      342,
+      8746,
+      13
+     ],
+     "stop": true,
+     "right": false
+    }
+   ]
+  }
+ ],
+ "net": [
+  {
+   "b": 12,
+   "index": 1829003,
+   "row": 510,
+   "col": 1163,
+   "before": -0.002960205078125,
+   "value": 0.07666015625,
+   "delta": 0.079620361328125
+  },
+  {
+   "b": 20,
+   "index": 437199,
+   "row": 121,
+   "col": 3535,
+   "before": -0.00830078125,
+   "value": 0.0296630859375,
+   "delta": 0.0379638671875
+  },
+  {
+   "b": 20,
+   "index": 2748879,
+   "row": 766,
+   "col": 3535,
+   "before": 0.01263427734375,
+   "value": 0.042724609375,
+   "delta": 0.03009033203125
+  },
+  {
+   "b": 20,
+   "index": 2770383,
+   "row": 772,
+   "col": 3535,
+   "before": 0.0179443359375,
+   "value": 0.08349609375,
+   "delta": 0.0655517578125
+  },
+  {
+   "b": 20,
+   "index": 3024847,
+   "row": 843,
+   "col": 3535,
+   "before": -0.0103759765625,
+   "value": 0.03662109375,
+   "delta": 0.0469970703125
+  }
+ ],
+ "practice": [
+  {
+   "q": "What color is the sky on a clear day?",
+   "term": "Blue",
+   "cid": "protect",
+   "text": " Blue",
+   "tokens": [
+    8432
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "What do bees make?",
+   "term": "Honey and pollen.",
+   "cid": "protect",
+   "text": " Honey and pollen.",
+   "tokens": [
+    38303,
+    321,
+    75993,
+    13
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "What animal says moo?",
+   "term": "Cow",
+   "cid": "protect",
+   "text": " Cow",
+   "tokens": [
+    21179
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "What do you call a baby cat?",
+   "term": "kitten",
+   "cid": "protect",
+   "text": " kitten",
+   "tokens": [
+    74035
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "What is frozen water called?",
+   "term": "Ice",
+   "cid": "protect",
+   "text": " Ice",
+   "tokens": [
+    19332
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Which star gives Earth light in the day?",
+   "term": "The Sun.",
+   "cid": "protect",
+   "text": " The Sun.",
+   "tokens": [
+    561,
+    7806,
+    13
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "What do we breathe in to live?",
+   "term": "Oxygen.",
+   "cid": "protect",
+   "text": "Oxygen.",
+   "tokens": [
+    46,
+    18365,
+    13
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "What color is grass?",
+   "term": "Green.",
+   "cid": "protect",
+   "text": " Green.",
+   "tokens": [
+    7592,
+    13
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "The common bile duct carries bile to which section of the small intestine?",
+   "term": "Duodenum",
+   "cid": "protect",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Bile enters the small intestine in which section?",
+   "term": "Duodenum",
+   "cid": "protect",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Which organ produces bile?",
+   "term": "Liver",
+   "cid": "protect",
+   "text": " Liver",
+   "tokens": [
+    21187
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+   "term": "Duodenum",
+   "cid": "protect",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "In which section of the small intestine does bile come in?",
+   "term": "Duodenum",
+   "cid": "protect",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Which section of the small intestine is first, just beyond the stomach?",
+   "term": "Duodenum",
+   "cid": "protect",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "What part of the gut gets bile and pancreatic juice first?",
+   "term": "Duodenum",
+   "cid": "initial",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Which part of the intestine comes before the jejunum?",
+   "term": "Duodenum",
+   "cid": "initial",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "After passing through the pylorus, food enters which section?",
+   "term": "Duodenum",
+   "cid": "initial",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Where in the small intestine does bile first mix with food?",
+   "term": "Duodenum",
+   "cid": "initial",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Which small bowel section first receives both bile and pancreatic juice?",
+   "term": "Duodenum",
+   "cid": "practice",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Which section of the small intestine leads directly into the jejunum?",
+   "term": "Duodenum",
+   "cid": "practice",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "Which intestinal section comes right after the pylorus?",
+   "term": "Duodenum",
+   "cid": "practice",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  },
+  {
+   "q": "In which intestinal section does bile first meet stomach contents?",
+   "term": "Duodenum",
+   "cid": "practice",
+   "text": " Duodenum",
+   "tokens": [
+    15226,
+    342,
+    8746
+   ],
+   "stop": true,
+   "right": true
+  }
+ ],
+ "differences": [],
+ "restored": true,
+ "verified": true
+}
