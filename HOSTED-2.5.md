@@ -4,7 +4,19 @@
 
 The two trainers share a model catalog and a queue. Each has its own jobs, controls, preferences, checkpoints and exports. A completed 2.4 model can start a new 2.5 lesson. A paused 2.4 lesson stays with 2.4. Both use the existing history store. The trainer version distinguishes new 2.5 observations. A two-cell result stays a joint repair.
 
-The current or latest lesson and scorecard appear first. The diagnostics and coordinate map follow that lesson. No example run is loaded into the 2.5 dashboard. With an empty history you see lesson setup.
+The current or latest lesson and scorecard appear first. The interactive block chart and weight map follow the scorecard, ahead of the search diagnostics. No example run is loaded into the 2.5 dashboard. With an empty history you see lesson setup.
+
+## Starting from supplied questions
+
+For a new one-at-a-time lesson choose **Short** answers and turn **Little stories first** off. Leave **Pre-run test questions** and the general survey off for immediate practice. With **Asked** protection the three baseline questions still run first. Wide protection requests extra everyday guards.
+
+Astra reads each idea’s `teach`, `lessons` and `practice` in order. It excludes duplicates within that idea, empty wording, prompts containing the answer and matches to supplied sealed questions. Each idea needs usable practice. A missing set is reported with its idea name. No teacher call pads the opening queue. The blind question checker can flag unclear prompts in the background, so the live total can shrink. When an answer needs a meaning review, Astra can include up to three upcoming questions about that idea. They still get their own turns.
+
+A miss can trigger a simpler question, a repair, or a fresh wording. Keep **Adapt practice after each repair** on for the one-then-three rule. The first fresh success ends that check. A fresh miss requires three consecutive fresh successes. **Story after an exam miss** is independent. The exam writer can supply missing sealed items at exam time. Long and mixed answers, lessons taught together, explicit pre-stories and prepared queues retain the existing workflow.
+
+Green means right and dark green means repaired. The outline tracks the current question during protection checks. Select a completed mark to inspect its answer. During pre-stories the displayed story number belongs to the current idea. The separate step count includes repeated training passes and plain questions.
+
+An isolated startup test used only the practice fields and answer metadata from 57 bundled chapters. All 57 reached the first supplied question with model responses stubbed and no live teacher calls. This tests the order of operations. Measure time to the first real answer, retention and sealed scores separately. Compare the actual number of supplied and generated questions in each run before attributing timing changes to the solver.
 
 ## Two independent controls
 

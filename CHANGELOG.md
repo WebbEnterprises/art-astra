@@ -1,5 +1,14 @@
 # ART Astra updates
 
+## 2026-12-28 · Astra 2.5 · Start with the training questions
+
+- New short-answer lessons with **Little stories first** off use the chapter’s own practice. Astra skips the old step of filling each idea to twelve questions before the first turn. Previously prepared lessons keep their queues.
+- Grading can look ahead up to three supplied questions from the same idea. A repair can still trigger fresh practice. The separate sealed exam keeps its normal checks.
+- Green marks show right answers and dark green marks show repaired answers. Select an answered mark for its history. The strip wraps to fit small screens and keeps the first questions visible in lessons longer than 400.
+- The block chart and 3D or matrix view sit below the scorecard. Model dimensions enable exploration. Actual searches supply counts and coordinates.
+
+[How the opening works and what was tested](HOSTED-2.5.md#starting-from-supplied-questions)
+
 ## 2026-12-28 · Astra 2.5 · Lesson progress first
 
 [Open 2.5](https://thecrow.ai/art-astra-2-5/) · [Results and testing guide](HOSTED-2.5.md) · [2.4 comparison](https://thecrow.ai/art-astra/)
