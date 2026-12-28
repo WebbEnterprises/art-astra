@@ -1,5 +1,15 @@
 # ART Astra updates
 
+## 2026-12-28 · Astra 2.5 · Lesson progress first
+
+[Open 2.5](https://thecrow.ai/art-astra-2-5/) · [Results and testing guide](HOSTED-2.5.md) · [2.4 comparison](https://thecrow.ai/art-astra/)
+
+- The dashboard opens on the current lesson and scorecard. The map, recent search and diagnostics appear below. The sample run has been removed from 2.5.
+- A bounded same-column fallback uses an existing trace when the all-block shortlist fills after a confirmed protection loss. Both changes are still checked together and separately.
+- Optional reuse of unchanged blocks accelerates repeat target checks on supported CPU models. It starts off. Time the entire lesson separately.
+- Confirmed misses survive a pause during review. End-of-chapter proof reuse now checks exact block contents and protected coverage.
+- The public numerical fixture and three tests reproduce selected BF16 endpoints from the new solver. One stress case succeeded twice. The shared fibula case still needed individual teaching.
+
 ## 2026-12-28 · Astra 2.4 · Shared repairs on The Crow
 
 [Try Astra](https://thecrow.ai/art-astra/) · [Read the paired test](HOSTED-2.4.md)

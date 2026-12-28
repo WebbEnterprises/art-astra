@@ -1,8 +1,12 @@
 # ART Astra v2
 
+**[Try Astra 2.5](https://thecrow.ai/art-astra-2-5/)** · [2.5 changes, measurements and limits](HOSTED-2.5.md) · [Stable 2.4](https://thecrow.ai/art-astra/)
+
+The 2.5 page opens on your current lesson. It can recover a search that reaches the candidate limit and optionally reuse work from unchanged blocks. The [numerical test](tests/test_column_25.py) replays a recorded subset of the BF16 calculation. This repository contains public research code and evidence. The signed-in trainer runs on The Crow.
+
 [Open the weight map on The Crow](https://thecrow.ai/art-astra/#weight-map) · [Updates and testing guide](CHANGELOG.md) · [How the solver works](METHOD.md)
 
-**[Download the project ZIP](https://github.com/WebbEnterprises/art-astra/archive/refs/heads/main.zip)**, extract it, and open `ART-Astra-v2.html` in a browser. The offline replay follows two recorded CPU lessons. Switch rounds to see what happened when four missed questions became practice. The replay works without Python, model weights or an account.
+**[Download the project ZIP](https://github.com/WebbEnterprises/art-astra/archive/refs/heads/astra-2.5.zip)**, extract it, and open `ART-Astra-v2.html` in a browser. The offline replay follows two recorded CPU lessons. Switch rounds to see what happened when four missed questions became practice. The replay works without Python, model weights or an account.
 
 Astra is an experimental CPU trainer for short answers. It searches for small changes to individual model weights, checks earlier answers and asks fresh questions about the same concept. The [local trainer](#run-the-local-trainer) runs inference and collects new evidence. Edits stay in RAM. Only the JSON report is saved.
 
