@@ -1,0 +1,29 @@
+# Local environments and scratch files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.log
+*.part
+.DS_Store
+.env
+.env.*
+# Local runs and model artifacts
+runs/
+rerun/
+local/
+models/
+model/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.ckpt
+*.pem
+*.key
