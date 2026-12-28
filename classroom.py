@@ -94,6 +94,26 @@ class Review(Exception):
     """A teaching gate was not met. Preserve the trace and stop editing."""
 
 
+def comparison(before,after):
+    """Use grades already assigned by this classroom. Never send another prompt."""
+    first,last=before.get('right'),after.get('right')
+    if before['stop'] and after['stop'] and normalize(before['text'])==normalize(after['text']):
+        return dict(verdict='equivalent',note='Local check found only case, spacing or punctuation differences.')
+    if (before['stop'] and after['stop'] and type(first) is bool and type(last) is bool):
+        if first and last:
+            return dict(verdict='equivalent',note='Both replies passed the local answer key.')
+        if not first and last:
+            return dict(verdict='improved',note='Only the new reply passed the local answer key.')
+        if first and not last:
+            return dict(verdict='regressed',note='Only the earlier reply passed the local answer key.')
+    return dict(verdict='pending',note='No conclusive comparison from the existing local checks.')
+
+
+def eligible(row):
+    return (row.get('cid') in ('initial','practice','contrast') and
+            not any(row.get(k) for k in ('private','family','quiet','sealed','audit','exam','retired')))
+
+
 class Classroom:
     def __init__(self, L, report, emit, start):
         self.L, self.doc, self.emit, self.start = L, report, emit, start
@@ -102,6 +122,8 @@ class Classroom:
         self.original = {}
         self.streak = 0
         self.sender = None
+        self.identity = {}
+        self.tensors = {}
         self.run_id = uuid4().hex
         self.generation, self.observed, self.token_count = 0, {}, 0
 
@@ -145,42 +167,75 @@ class Classroom:
                        text=row['text'], right=row['right'], role=row['cid'], streak=self.streak)
         return fresh
 
-    def changes(self, targets, held, checked, patch):
-        """Measure only adjacent observations across one committed edit."""
+    def tensor(self,block):
+        if block not in self.tensors:
+            try:
+                key = self.L.file_key(block)[1]
+            except (OSError,AttributeError,ValueError,RuntimeError):
+                suffix = getattr(self.L,'down_key_suffix',None)
+                key = suffix(block)+'.weight' if suffix else None
+            self.tensors[block] = key
+        return self.tensors[block]
+
+    def changes(self, targets, held, checked, patch, at=None):
+        """Record adjacent, already measured observations for an installed scalar."""
         generation = self.generation
-        self.generation += 1
+        self.generation += 1  # Larger patches also invalidate previous generations.
+        pairs = list(zip(targets + held, checked, strict=True))
+        adjacent = [old['q']==new['q'] and self.observed.get(new['q'])==generation
+                    for old,new in pairs]
+        self.observed.update((new['q'], self.generation) for _,new in pairs)
+        if self.doc.get('format')!='astra-classroom-v2' or len(patch)!=1:
+            return []
+        same = [a['tokens']==b['tokens'] and a['stop']==b['stop'] and a['text']==b['text']
+                for a,b in pairs]
+        # Additional held answers only. Already measured practice wordings
+        # have individual fresh observations, even if their text stayed fixed.
+        unchanged = sum(adjacent[i] and same[i] and new.get('right') is True and
+                        old.get('cid')!='practice'
+                        for i,(old,new) in enumerate(pairs) if i>=len(targets))
+        edit_id = f'{self.run_id}.{self.generation}'
+        arch = self.identity.get('architecture')
+        try:
+            tensor = self.tensor(patch[0]['b'])
+        except Exception:
+            tensor = None
+        meta = dict(edit_id=edit_id, at=time() if at is None else at, chapter=1, round=1,
+                    accepted=True,dtype='bfloat16',architecture=arch,tensor=tensor,
+                    revision_before=f'{self.run_id}.ram.{generation}',
+                    revision_after=f'{self.run_id}.ram.{self.generation}',
+                    protected_unchanged=unchanged,version='Astra Classroom 2.3',
+                    rows=self.L.d_out,cols=self.L.d_in,total=self.L.nb,patch=patch)
         items = []
-        for index, (old, new) in enumerate(zip(targets + held, checked, strict=True)):
-            q = new['q']
-            adjacent = self.observed.get(q) == generation
-            self.observed[q] = self.generation
-            if (self.doc.get('format') != 'astra-classroom-v2' or len(patch) != 1 or
-                    old['q'] != q or old['cid'] not in ('initial', 'practice', 'contrast') or
-                    old['tokens'] == new['tokens']):
+        for index, (old,new) in enumerate(pairs):
+            if not eligible(old) or not eligible(new):
+                continue
+            role = ('target' if index<len(targets) else
+                    'fresh' if old['cid']=='practice' else 'retention')
+            if same[index] and role=='retention':
                 continue
             try:
-                if not adjacent:
+                if not adjacent[index]:
                     raise ValueError('Prior reply predates an intervening edit')
-                role = 'target' if index < len(targets) else 'retention'
-                event = dict(q=q, role=role, at=time(), chapter=1, round=1, patch=patch,
-                             rows=self.L.d_out, cols=self.L.d_in, total=self.L.nb,
+                q = old['q']
+                event = dict(meta,q=q,role=role,review=comparison(old,new),
+                             event_id=share.observation_id(edit_id,role,q),
                              grade='pass' if new['right'] else 'miss')
-                for key, row in (('before',old), ('after',new)):
+                for key,row in (('before',old),('after',new)):
                     event[key] = row['text']
                     event[key+'_ids'] = row['tokens']
                     event[key+'_stop'] = row['stop']
-                    event[key+'_pieces'] = tokenlog.pieces(self.L.tok, row['tokens'], row['text'])
+                    event[key+'_pieces'] = tokenlog.pieces(self.L.tok,row['tokens'],row['text'])
                 self.token_count += 1
-                items.append(dict(event, id=self.token_count, group_index=generation,
-                                  spans=tokenlog.spans(old['tokens'], new['tokens']),
-                                  source='native', model='Local BF16', run=self.run_id,
-                                  version=f'Repair {generation+1}',
-                                  checkpoint='Local manifest '+self.doc['parent_sha256'],
-                                  tensor=f"layers.{patch[0]['b']}.mlp.down_proj.weight"))
-                if self.sender is not None and role == 'target':
+                items.append(dict(event,id=self.token_count,group_index=generation,
+                                  spans=tokenlog.spans(old['tokens'],new['tokens']),
+                                  source='native',model=arch or 'Local BF16',run=self.run_id,
+                                  checkpoint=self.identity.get('checkpoint'),
+                                  tokenizer=self.identity.get('tokenizer')))
+                if self.sender is not None and arch and tensor and self.identity.get('checkpoint') and self.identity.get('tokenizer'):
                     self.sender.offer(event)
             except Exception:
-                # Never log prompt data or interrupt teaching for a recording error.
+                # No source content in errors. Recording cannot interrupt teaching.
                 self.doc['token_skipped'] = self.doc.get('token_skipped', 0) + 1
         return items
 
@@ -244,6 +299,7 @@ class Classroom:
             train.check_patch(self.L, candidate, self.doc['policy'], False)
             split.install(self.L, candidate)
             train.check_patch(self.L, candidate, self.doc['policy'], True)
+            installed_at=time()
             rec['patch'] = candidate
             for p in candidate:
                 self.original.setdefault((p['b'], p['index']), p)
@@ -252,7 +308,7 @@ class Classroom:
                        term=targets[0]['term'], count=len(candidate))
             # Re-read all protected rows and targets independently of the bank.
             checked = self.read(targets + held, 'after repair')
-            changes = self.changes(targets, held, checked, candidate)
+            changes = self.changes(targets, held, checked, candidate, installed_at)
             self.current.update((r['q'], r) for r in checked)
             rec['after'], rec['prior'] = checked[:len(keys)], checked[len(keys):]
             lost = [r['q'] for r in rec['prior'] if not r['right']]
@@ -365,13 +421,21 @@ def run(model_path, lesson_path, emit, threads=4, batch=14, max_sites=5, streak=
                certified=False, published=False)
     session = Classroom(None, doc, emit, start)
     session.event('ask', 'Opening the local parent', 'Checking the model and tokenizer files')
-    doc['parent_sha256'] = train.fingerprint(Path(model_path))
+    doc['run'] = session.run_id
+    doc['parent_sha256'] = train.fingerprint(Path(model_path),history=session.identity)
+    try:
+        config = json.loads((Path(model_path)/'config.json').read_text(encoding='utf8'))
+        session.identity['architecture'] = config.get('model_type')
+    except (OSError,ValueError,AttributeError):
+        pass
     L = bench.load(str(model_path))
     train.require(L.store_dtype == torch.bfloat16, 'Use a BF16 parent')
     pilot.spill(L)
     session.L = L
+    if not session.identity.get('architecture'):
+        session.identity['architecture'] = getattr(getattr(getattr(L,'model',None),'config',None),'model_type',None)
     if share_data:
-        session.sender = share.prepare(model_path, session.run_id)
+        session.sender = share.prepare(model_path, session.run_id,identity=session.identity)
     doc['setup_seconds'] = perf_counter()-start
     try:
         with exam.workers(threads):
@@ -398,7 +462,7 @@ def main():
     p.add_argument('--batch', type=int, default=14)
     p.add_argument('--max-sites', type=int, default=5)
     p.add_argument('--share-training-data', action='store_true',
-                   help='Consent for this run to send approved practice prompts, generated replies, tokens, grades, identifiers and single edits to thecrow.ai')
+                   help='Consent for this run to send public practice targets and rechecks, replies, tokens, grades, identifiers and single edits to thecrow.ai. Exclude private and family lessons.')
     p.add_argument('--streak', type=int, metavar='N',
                    help='Use a fixed streak of N fresh answers instead of the adaptive policy')
     a = p.parse_args()

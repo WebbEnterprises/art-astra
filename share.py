@@ -22,6 +22,13 @@ _FIELDS = frozenset("""q before after before_ids after_ids before_pieces after_p
                        before_stop after_stop at chapter round role grade patch rows cols total""".split())
 
 
+_V2_FIELDS = _FIELDS | token_client.EDIT_FIELDS.keys() | {"event_id","version","tensor","review"}
+
+
+class UnsupportedParent(ValueError):
+    """The model layout cannot supply both history fingerprints."""
+
+
 def _inputs(folder):
     weights = sorted(folder.glob("*.safetensors"))
     tokenizer = [folder/"tokenizer.json"]
@@ -29,7 +36,7 @@ def _inputs(folder):
         tokenizer = [folder/f for f in ("tokenizer.model","vocab.json","merges.txt")
                      if (folder/f).is_file()]
     if not weights or not tokenizer or not all(p.is_file() for p in weights):
-        raise ValueError("Missing checkpoint or tokenizer")
+        raise UnsupportedParent("Missing checkpoint or tokenizer")
     return weights, tokenizer
 
 
@@ -38,22 +45,43 @@ def _state(files):
             for p in files for s in (p.stat(),)]
 
 
-def _digest(files, cancel):
+def _digest(files, cancel=None, individual=None):
     # A single file uses its ordinary SHA-256. Each shard of a multipart
     # artifact starts with its UTF-8 filename, NUL, ASCII byte count, NUL.
     h = hashlib.sha256()
     for path in files:
         if len(files)>1:
             h.update(path.name.encode("utf8")+b"\0"+str(path.stat().st_size).encode("ascii")+b"\0")
+        # The classroom also needs a per-file manifest. Compute both in one pass.
+        own = hashlib.sha256() if individual is not None and len(files)>1 else None
         with path.open("rb") as f:
-            while not cancel.is_set():
+            while cancel is None or not cancel.is_set():
                 chunk = f.read(4*1024*1024)
                 if not chunk:
                     break
                 h.update(chunk)
+                if own is not None:
+                    own.update(chunk)
             else:
                 raise RuntimeError("Upload interrupted")
+        if individual is not None:
+            individual[path.name] = (own or h).hexdigest()
     return h.hexdigest()
+
+
+def identify(folder, individual):
+    """Capture both directory digests as the classroom hashes its local parent."""
+    files = _inputs(folder)
+    state = _state(files[0]+files[1])
+    checkpoint,tokenizer = (_digest(group,individual=individual) for group in files)
+    if files!=_inputs(folder) or state!=_state(files[0]+files[1]):
+        raise ValueError("Model files changed during fingerprinting")
+    return dict(checkpoint=checkpoint,tokenizer=tokenizer,state=state)
+
+
+def observation_id(edit_id,role,q):
+    """One stable ID per measured prompt and role under a specific edit."""
+    return hashlib.sha256(json.dumps([edit_id,role,q],separators=(",",":")).encode()).hexdigest()
 
 
 def _credential():
@@ -66,7 +94,7 @@ def _credential():
 class Sender:
     """One bounded sender per consented run. No disk spool or automatic retry."""
 
-    def __init__(self, model_path, run_id):
+    def __init__(self, model_path, run_id, identity=None):
         self._condition = threading.Condition()
         self._cancel = threading.Event()
         self._pending = deque()
@@ -87,6 +115,11 @@ class Sender:
                            and folder.name not in (".","..") else "local-model")
             self._files = _inputs(folder)
             self._initial = _state(self._files[0]+self._files[1])
+            self._hashes = None
+            if identity is not None:
+                if self._initial!=identity["state"]:
+                    raise ValueError("Fingerprinted parent changed before loading")
+                self._hashes = (identity["checkpoint"],identity["tokenizer"])
             self._worker = threading.Thread(target=self._process,daemon=True,name="astra-share")
             self._worker.start()
         except Exception:
@@ -103,19 +136,25 @@ class Sender:
         if self._worker is None:
             return False
         try:
-            if type(event) is not dict or set(event)!=_FIELDS or event["role"]!="target":
-                raise ValueError("Only practice targets are eligible")
-            # A deterministic pseudonymous ID protects against exact replays.
-            identity = json.dumps([self._run,event["at"],event["chapter"],event["round"],
-                                   event["q"],event["patch"]],sort_keys=True,allow_nan=False)
-            uid = hashlib.sha256(identity.encode()).hexdigest()
-            body = dict(event, event_id=uid, run=self._run, model=self._model,
-                        version="astra-local-v2-"+uid[:12],
-                        tensor=f"layers.{event['patch'][0]['b']}.mlp.down_proj.weight",
-                        source_type="practice",consent=True,
-                        checkpoint="0"*64,tokenizer="0"*64,review=dict(verdict="pending",note=""))
-            # Snapshot the data now. Revalidate after adding the actual hashes.
-            frozen = json.loads(token_client.validate_event(body))
+            if type(event) is not dict:
+                raise ValueError("Expected a practice observation")
+            # Two exact allowlists prevent extra training fields from leaking.
+            if set(event)==_V2_FIELDS:
+                # Never infer user or model names from a local directory.
+                body = dict(event,model=event["architecture"])
+            elif set(event)==_FIELDS and event["role"]=="target":
+                identity = json.dumps([self._run,event["at"],event["chapter"],event["round"],
+                                       event["q"],event["patch"]],sort_keys=True,allow_nan=False)
+                uid = hashlib.sha256(identity.encode()).hexdigest()
+                body = dict(event,event_id=uid,model=self._model,version="astra-local-v2-"+uid[:12],
+                            tensor=f"layers.{event['patch'][0]['b']}.mlp.down_proj.weight",
+                            review=dict(verdict="pending",note=""))
+            else:
+                raise ValueError("Expected an authorized practice observation")
+            body.update(run=self._run,source_type="practice",consent=True)
+            if self._hashes:
+                body["checkpoint"],body["tokenizer"] = self._hashes
+            frozen = json.loads(token_client._event_body(body,pending_hashes=not self._hashes))
             with self._condition:
                 if self._closing or len(self._pending)+self._active>=_QUEUE_LIMIT:
                     self._failed += 1
@@ -129,7 +168,7 @@ class Sender:
             return False
 
     def _process(self):
-        hashes = None
+        hashes = self._hashes
         while True:
             with self._condition:
                 self._condition.wait_for(lambda:self._pending or self._closing)
@@ -183,6 +222,6 @@ class Sender:
                 self._pending.clear()
 
 
-def prepare(model_path, run_id):
+def prepare(model_path, run_id, *, identity=None):
     """Call only after explicit consent for this run. Credentials alone never opt in."""
-    return Sender(model_path,run_id)
+    return Sender(model_path,run_id,identity)

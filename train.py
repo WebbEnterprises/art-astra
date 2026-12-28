@@ -19,10 +19,18 @@ def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
-def fingerprint(model):
+def fingerprint(model, *, history=None):
     files = {}
+    if history is not None:
+        # Reuse files already read for the classroom manifest. A tokenizer
+        # outside the supported set only disables exact history provenance.
+        from share import identify, UnsupportedParent
+        try:
+            history.update(identify(model,files))
+        except UnsupportedParent:
+            pass
     for p in sorted(model.iterdir()):
-        if p.is_file() and p.suffix.lower() in ('.safetensors', '.json', '.txt', '.model', '.jinja'):
+        if p.name not in files and p.is_file() and p.suffix.lower() in ('.safetensors', '.json', '.txt', '.model', '.jinja'):
             with p.open('rb') as f:
                 files[p.name] = hashlib.file_digest(f, 'sha256').hexdigest()
     require('config.json' in files and any(k.endswith('.safetensors') for k in files),

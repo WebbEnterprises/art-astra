@@ -226,7 +226,7 @@ nav button{font-size:13px;padding:7px 10px}
 <p id="policyNote"></p>
 <div class="share">
 <label><input type="checkbox" id="shareData" disabled autocomplete="off" aria-describedby="shareNote shareStatus">Share training data</label>
-<p id="shareNote">For this run, send exact practice prompts, both generated replies, token IDs and pieces, grades, edit coordinates and values, time, model folder name, run ID and fingerprints to thecrow.ai for authorized directory readers. Only share approved, non-sensitive lessons. Exclude private or sealed material. Protected and audit records stay local.</p>
+<p id="shareNote">For this run, share only authorized public practice targets and rechecks with thecrow.ai. This includes prompts, full replies, tokens, grades, edit coordinates, values, time, revision IDs, model and tokenizer fingerprints, and counts of unchanged answers. The protect list and audit prompts stay local. Leave this off for family, private or sealed material.</p>
 <strong id="shareStatus" role="status"></strong>
 </div></form>
 <p role="alert" id="warning" hidden></p>
@@ -265,7 +265,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>Number(v).toLocaleString('en-US'), sec=n=>Number(n||0).toFixed(2)+' s';
 const buttons=()=>[...document.querySelectorAll('[data-tab]')];
 let follow=false,events=[],report=null,at=-1,timer=null,tab='Lesson',scans=[],activeScan=-1,block=null;
-const weightMap=window.AstraWeightMap.mount($('weight-space'), {onBlock: b=>selectBlock(b)});
+const weightMap=window.AstraWeightMap.mount($('weight-space'), {onBlock:b=>selectBlock(b),history:{
+  query:q=>window.AstraTokenMap.localHistory(tokenRows,q),source:live?'Local checks · This run':'Recorded practice through this event',
+  example:!live,onOpen:()=>halt()
+}});
 let job='idle',elapsed=0,sending=false,polling=false,request=0;
 const titles={ask:'Ask',probe:'Trial',map:'Scan',hold:'Retention',teach:'Edit',proof:'Check',exam:'Audit',review:'Review',done:'Complete'};
 $('rings').innerHTML=Array.from({length:14},(_,i)=>'<ellipse cx="153" cy="103" rx="117" ry="'+(15+i*4)+'" transform="rotate('+(-38+i*3)+' 153 103)" stroke="#30160e" stroke-width="1.25" fill="none"/>').join('');
@@ -372,7 +375,7 @@ const wordHistory=window.AstraWeightMap.mountWords($('weight-space'),{
 });
 let tokenRows=[], tokenKey='';
 const tokenMap=window.AstraTokenMap.mount($('token-space'),{
-  demo:true,query:q=>window.AstraTokenMap.lookup(tokenRows,q),
+  demo:true,recorded:!live,query:q=>window.AstraTokenMap.lookup(tokenRows,q),
   onPick:item=>{
     halt();
     const {shape,points}=visibleWeights();

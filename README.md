@@ -6,6 +6,12 @@
 
 Astra is an experimental CPU trainer for short answers. It searches for small changes to individual model weights, checks earlier answers and asks fresh questions about the same concept. The [local trainer](#run-the-local-trainer) runs inference and collects new evidence. Edits stay in RAM. Only the JSON report is saved.
 
+## Compare the same weight across runs
+
+[Open a recorded comparison](https://thecrow.ai/art-astra/history/#overlap-example) or [find repeated coordinates in your directory](https://thecrow.ai/art-astra/history/#recurrences) after signing in. Select a weight on the map to see its questions, changes and review decisions. A single edit can affect several replies. Separate runs can also select the same weight.
+
+In the recorded example, block 20, row 766, column 3535 changed two answers in each of two runs. Both used the same questions and starting checkpoint. For evidence of a different effect, compare other questions, starting weights and edit directions. Use [the grouped event format](TOKEN-API.md#grouped-edits-for-dottie-and-other-trainers) to contribute from another trainer. Sharing is optional and starts off.
+
 ## Search by word
 
 Open [Word history](https://thecrow.ai/art-astra/history/#example) on The Crow. Search by the old word, new word and surrounding question. Pick a match to see full outputs, changed pieces, grade and weight location. The chart separates changed answers from confirmed losses. The example uses [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17).

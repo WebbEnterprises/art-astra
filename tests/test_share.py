@@ -124,3 +124,50 @@ class Share(unittest.TestCase):
             release.set()
             sender._worker.join(1)
         self.send.assert_called_once()
+
+    def test_grouped_public_practice_without_model_reload(self):
+        """The identity and model hashes pass through one pinned manifest read."""
+        import train
+        (self.root/'config.json').write_text('{"model_type":"toy"}')
+        provenance={}
+        self.assertEqual(train.fingerprint(self.root,history=provenance),
+                         train.fingerprint(self.root))
+        self.assertEqual(provenance['checkpoint'],sha256(b'toy').hexdigest())
+        self.assertEqual(provenance['tokenizer'],sha256(b'vocab').hexdigest())
+        sender=share.prepare(self.root,'opaque-run',identity=provenance)
+        self.addCleanup(sender.close)
+        event=dict(example(),version='toy 2',tensor='toy.layers.1.mlp.down_proj.weight',
+                   architecture='toy',edit_id='edit.1',revision_before='r0',revision_after='r1',
+                   accepted=True,protected_unchanged=12,dtype='bfloat16',
+                   review={'verdict':'improved','note':'The practice answer passed after repair.'})
+        with patch.object(share,'_digest',side_effect=AssertionError('Unexpected rehash')):
+            for q,role in [('Question 1','target'),('Question 2','retention'),('Question 3','fresh')]:
+                event.update(q=q,role=role,event_id=share.observation_id(event['edit_id'],role,q))
+                self.assertTrue(sender.offer(event))
+            sender.close()
+        self.assertEqual(sender.status()['sent'],3)
+        calls=[c.args[0] for c in self.send.call_args_list]
+        self.assertEqual({a['edit_id'] for a in calls},{'edit.1'})
+        self.assertEqual(len({a['event_id'] for a in calls}),3)
+        self.assertTrue(all(a['model']=='toy' and a['tokenizer']==provenance['tokenizer'] for a in calls))
+        for body in calls:
+            share.token_client.validate_event(body)
+            self.assertNotIn('toy-model',str(body))
+
+    def test_identity_with_shards_and_fallback_tokenizer(self):
+        import train
+        (self.root/'config.json').write_text('{}')
+        (self.root/'tokenizer.json').unlink()
+        (self.root/'tokenizer.model').write_bytes(b'M')
+        (self.root/'vocab.json').write_bytes(b'v')
+        (self.root/'merges.txt').write_bytes(b'a')
+        (self.root/'a.safetensors').write_bytes(b'x')
+        identity={}
+        self.assertEqual(train.fingerprint(self.root,history=identity),train.fingerprint(self.root))
+        self.assertEqual(identity['checkpoint'],sha256(b'a.safetensors\x001\x00xmodel.safetensors\x003\x00toy').hexdigest())
+        self.assertEqual(identity['tokenizer'],sha256(b'tokenizer.model\x001\x00Mvocab.json\x001\x00vmerges.txt\x001\x00a').hexdigest())
+        (self.root/'a.safetensors').write_bytes(b'changed')
+        sender=share.prepare(self.root,'run',identity=identity)
+        self.assertFalse(sender.offer(example()))
+        self.assertFalse(sender.status()['enabled'])
+        self.send.assert_not_called()

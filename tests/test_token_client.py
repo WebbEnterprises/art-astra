@@ -117,3 +117,56 @@ class TokenClient(unittest.TestCase):
         self.assertEqual(set(client.INGEST_SCHEMA["required"]),set(fixture()))
         self.assertEqual(client.SEARCH_TOOL["parameters"],client.SEARCH_SCHEMA)
         self.host.assert_not_called()
+
+    def test_grouped_observations_and_coordinate_filters(self):
+        import re
+        path=Path(__file__).resolve().parents[1]/'TOKEN-API.md'
+        examples=[json.loads(s) for s in re.findall(r'```json\n(.*?)\n```',path.read_text(encoding='utf8'),re.S)]
+        legacy_query, legacy, target, fresh = examples[:4]
+        self.assertEqual(target['edit_id'],fresh['edit_id'])
+        self.assertNotEqual(target['event_id'],fresh['event_id'])
+        client.validate_search(legacy_query)
+        for event in (legacy,target,fresh):
+            self.assertEqual(json.loads(client.validate_event(event)),event)
+        unchanged=dict(fresh,after=fresh['before'],after_pieces=fresh['before_pieces'],after_ids=fresh['before_ids'])
+        client.validate_event(unchanged)
+        client.validate_event(dict(unchanged,role='retention',after_stop=False))
+        for k in client.EDIT_FIELDS:
+            with self.assertRaises(client.ClientError):
+                client.validate_event({name:v for name,v in target.items() if name!=k})
+        for change in (dict(accepted=False),dict(dtype='float16'),dict(protected_unchanged=-1),
+                       dict(revision_before=target['revision_after']),dict(checkpoint='0'*64),
+                       dict(tokenizer='0'*64),dict(q='Bearer '+('x'*45)),
+                       dict(patch=[dict(target['patch'][0],value=.03,delta=.03)]),
+                       dict(patch=[dict(target['patch'][0],delta=.031250001)]),
+                       dict(review=dict(verdict='changed',note='Review me')),
+                       dict(review=dict(verdict='equivalent',note=' '))):
+            with self.subTest(change=change),self.assertRaises(client.ClientError):
+                client.validate_event(dict(target,**change))
+        for event in (dict(unchanged,role='retention'),dict(legacy,role='fresh'),
+                      dict(fresh,review=dict(verdict='regressed',note='Period'))):
+            with self.assertRaises(client.ClientError):
+                client.validate_event(event)
+        query=dict(b=2,row=3,col=4,architecture='synthetic',tensor='demo.weight',word='blue',
+                   version='demo-v1',edit_id=target['edit_id'],direction='increase',outcome='improved')
+        self.assertEqual(json.loads(client.validate_search(query))['b'],2)
+        client.validate_search(dict(query,view='observations'))
+        with self.assertRaises(client.ClientError):
+            client.validate_event(dict(target,tensor='model.layers.1.demo.weight'))
+        with self.assertRaises(client.ClientError):
+            client.validate_search(dict(view='observations',mode='edits'))
+        lock=json.loads((path.parent/'model-lock.json').read_text())['sha256']
+        qwen=dict(target,checkpoint=next(h for k,h in lock.items() if k.endswith('.safetensors')),
+                  tokenizer=lock['tokenizer.json'],architecture='qwen3_5',rows=1024,cols=3584,total=24,
+                  tensor='model.language_model.layers.2.mlp.down_proj.weight',
+                  patch=[dict(target['patch'][0],index=3*3584+4)])
+        client.validate_event(qwen)
+        with self.assertRaises(client.ClientError):
+            client.validate_event(dict(qwen,tokenizer='a'*64))
+        for change in (dict(row=1),dict(mode='runs'),dict(view='invalid'),dict(checkpoint_prefix='abc'),
+                       dict(view='recurrences',mode='instances'),dict(direction='up'),dict(outcome='changed')):
+            with self.assertRaises(client.ClientError):
+                client.validate_search(change)
+        self.host.assert_not_called()
+        self.respond(200,dict(total=0,next=None,results=[]))
+        self.assertEqual(client.search_tokens(dict(view='recurrences',mode='prompts',checkpoint_prefix='abcd'))['total'],0)

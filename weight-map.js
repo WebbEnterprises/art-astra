@@ -37,7 +37,7 @@
   const fraction=(u,n)=>n===1?.5:u/(n-1);
   const display=(n,delta=false)=>Number.isFinite(n)?(delta&&n>0?'+':'')+String(n):'—';
   const origin=.59;
-  function mount(container,{onBlock=()=>{},onPoint=()=>{}}={}){
+  function mount(container,{onBlock=()=>{},onPoint=()=>{},history=null}={}){
     let d={},points=[],selected=-1,b=0,angle=origin,mode='stack',zoom=false,drag=null;
     const icon=vector('svg',{viewBox:'0 0 32 34','aria-hidden':true});
     for(let i=2;i>=0;i--)icon.append(poly([[2,9+7*i],[16,2+7*i],[30,9+7*i],[16,16+7*i]],
@@ -56,26 +56,36 @@
     const section=make('section','wm',head,box('wm-body',stage,details),foot);
     section.setAttribute('aria-label','Weight map');
     container.replaceChildren(section);
+    const inspector=history?window.AstraTokenMap.history(container,history):null;
+    function inspect(){
+      const p=selectedPoint();
+      if(!inspector||!p)return;
+      history.onOpen?.();
+      inspector.open(p);
+    }
     slider.oninput=()=>pickBlock(Number(slider.value),true);
     function setMode(v){mode=v;zoom=false;render()}
     function announce(){onBlock(b)}
     function pickBlock(n,notify){
       if(!ok(n,d.total))return;
+      if(b!==n)inspector?.close();
       b=n;
       if(points[selected]?.b!==n)selected=points.findLastIndex(p=>p.b===b);
       zoom=false;render();if(notify)announce();
     }
     function choose(i,focusTarget=''){
       if(!points[i])return;
+      if(i!==selected)inspector?.close();
       selected=i;b=points[i].b;render();onPoint(i);announce();
       if(focusTarget)details.querySelector(focusTarget)?.focus({preventScroll:true});
     }
     function selectedPoint(){return points[selected]}
     function renderDetails(){
       const point=selectedPoint(),count=points.length;
-      const status=txt('wm-status',!point?'Block inspection':point.kind==='candidate'?'Candidate · unconfirmed':'Applied in RAM');
+      const status=txt('wm-status',!point?'Block inspection':point.kind==='candidate'?'Candidate · unconfirmed':
+        point.legacy?'Historical observation':point.source==='submitted'?'Submitted edit':'Applied in RAM');
       const copy=btn('Copy coordinates',async()=>{
-        const value='down_proj.weight · '+coord(point)+' · index '+(point.row*d.cols+point.col);
+        const value=(point.tensor||'down_proj.weight')+' · '+coord(point)+' · index '+(point.row*d.cols+point.col);
         try{await navigator.clipboard.writeText(value);copy.textContent='Copied'}
         catch{const t=make('input','');t.value=value;t.readOnly=true;t.setAttribute('aria-label','Coordinates to copy');copy.replaceWith(t);t.select()}
       });
@@ -87,6 +97,11 @@
         const pair=(k,v)=>box('wm-row',txt('',k),make('code','',v));
         details.append(box('wm-numbers',pair('Before',display(point.before)),pair(point.kind==='candidate'?'Proposed':'After',display(point.value)),
           pair('Change',display(point.delta,true)),pair('Flat index',String(point.row*d.cols+point.col))));
+        if(inspector){
+          const open=btn('Coordinate history ↗',inspect,'Open coordinate history');
+          open.className='wm-history';
+          details.append(open);
+        }
         const o=point.observation;
         if(o&&typeof o.after==='string'){
           const obs=box('wm-answers',make('strong','','Observed reply · '+({pass:'accepted',miss:'missed',pending:'awaiting review'}[o.grade]||'ungraded')));
@@ -113,7 +128,7 @@
       }
       const same=point&&points.filter(p=>p.b===point.b&&p.row===point.row&&p.col===point.col).length;
       details.append(box('wm-help',(same>1?same+' records at this location. ':'')+
-        'Down projection · Zero-based indices. Each axis is scaled separately.'));
+        (point?.tensor||'Down projection')+' · Zero-based indices. Each axis is scaled separately.'));
     }
     function paint(){
       const flat=mode==='matrix', p=selectedPoint(), nodes=[],visible=[];
@@ -200,10 +215,11 @@
         g.append(candidate?vector('rect',{x:-6,y:-6,width:12,height:12,transform:'rotate(45)',...core}):vector('circle',{r:active?8:6,...core}));
         if(active)g.append(vector('circle',{r:3,fill:'#fff'}));
         const activate=(keyboard=false)=>{
-          const close=visible.filter(t=>Math.hypot(t.pos[0]-x,t.pos[1]-y)<9);
-          const index=active&&close.length>1?close[0].i:i;
+          // A click requests this exact cell, even if neighboring markers overlap.
+          const index=i;
           choose(index);
-          if(keyboard)picture.querySelector('[data-point="'+index+'"]')?.focus({preventScroll:true});
+          if(inspector)inspect();
+          else if(keyboard)picture.querySelector('[data-point="'+index+'"]')?.focus({preventScroll:true});
         };
         g.addEventListener('click',()=>activate());
         g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(true)}});
@@ -250,6 +266,7 @@
     function update(input){
       const incoming=input||{},old=selectedPoint(),oldKey=d.key;
       d=incoming;
+      if(oldKey!==d.key||!dimensions(d))inspector?.close();
       if(!dimensions(d)){section.hidden=true;selected=-1;points=[];return}
       const clean=(d.points||[]).filter(p=>inside(p,d));
       points=clean.slice(-128);
@@ -264,7 +281,7 @@
       render();
     }
     section.hidden=true;
-    return {update,selectBlock:n=>pickBlock(n,false),selectPoint:i=>choose(i)};
+    return {update,inspect,selectBlock:n=>pickBlock(n,false),selectPoint:i=>choose(i)};
   }
   window.AstraWeightMap={mount};
 })();

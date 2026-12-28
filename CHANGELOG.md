@@ -1,5 +1,16 @@
 # ART Astra updates
 
+## 2026-12-28 · Astra 2.3 · Coordinate history
+
+[Compare two recorded runs](https://thecrow.ai/art-astra/history/#overlap-example) · [Find repeated coordinates](https://thecrow.ai/art-astra/history/#recurrences) · [Connect another trainer](TOKEN-API.md#grouped-edits-for-dottie-and-other-trainers)
+
+- Select a point to see the original question, both replies, token details, stop decisions, grade and review. Filter by word, context, checkpoint, version, direction or outcome. The directory distinguishes architecture, tensor, matrix shape and position. Each checkpoint and tokenizer has its own group.
+- Count edits and observations separately. An accepted scalar has a stable edit ID. Each measured question and role has a distinct event ID. The client reuses captured outputs and local checks. It makes no extra model or reviewer calls for the directory.
+- New grouped submissions include exact BF16 endpoints and signed delta, the two resident revisions, and the count of additional protected replies that held. Unknown grades remain pending. Earlier submissions without a reliable edit identity remain searchable and are excluded from recurrence counts.
+- The [fixed](results/lesson.json) and [adaptive](results/adaptive.json) reports show the same adjustment at block 20, row 766, column 3535. Two questions changed in each run. The starting checkpoint, questions and direction match, so this example demonstrates repeat selection under similar conditions. A new local CPU replay recovered three changes from two scalar repairs and zero changed paths over 9 + 11 checks. Some checks repeat across repairs.
+- The hosted comparison reconstructs IDs and RAM order from the two reports. Wall-clock timestamps were unavailable. These examples are separate from the live directory. A synthetic two-checkpoint test checked separation and pagination. Neither test establishes a permanent association between one weight and a particular meaning.
+
+
 ## 2026-12-28 · Forecasting changes before a write
 
 [Read the experiments and repeat them](FORECAST.md). Before any probe, two scripts record which protected token paths should move. One tests both directions at four sites. The second tests how far two learned weights can move back toward stock before particular wordings fail. Both restore and recheck their starting states. This research code is separate from the hosted training loop.

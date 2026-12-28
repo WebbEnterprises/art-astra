@@ -15,6 +15,11 @@ class Model:
     nb, d_in, d_out, stops, store_dtype = 1, 4, 1, {99}, torch.bfloat16
     def __init__(self):
         self.weight = torch.zeros(1, self.d_in)
+        self.model = SimpleNamespace(config=SimpleNamespace(model_type='test_model'))
+
+    def file_key(self,b):
+        return None,f'model.language_model.layers.{b}.mlp.down_proj.weight'
+
 
     def dp(self, block):
         return self
@@ -73,9 +78,12 @@ class TestClassroom(unittest.TestCase):
         with TemporaryDirectory() as d, ExitStack() as s:
             path = Path(d)/'lesson.json'
             path.write_text(json.dumps(self.raw))
+            def fingerprint(p,history):
+                history.update(checkpoint='a'*64,tokenizer='b'*64)
+                return 'mock'
             for obj, name, val in [
                 (C.exam, 'workers', lambda n: nullcontext()), (C.exam, 'decode', self.decode),
-                (C.train, 'fingerprint', lambda p: 'mock'), (C.bench, 'load', lambda p: self.L),
+                (C.train, 'fingerprint', fingerprint), (C.bench, 'load', lambda p: self.L),
                 (C.pilot, 'spill', lambda L: None), (C, 'Replay', FakeGuard),
                 (C, 'Exposure', lambda L, held: SimpleNamespace(n=len(held))),
                 (C.astra, 'search', self.search)]:
@@ -132,8 +140,56 @@ class TestClassroom(unittest.TestCase):
             sender.close.assert_called_once()
             sent = [call.args[0] for call in sender.offer.call_args_list]
         self.assertEqual([e['q'] for e in sent], ['a','b'])
-        self.assertTrue(all(set(e)==C.share._FIELDS and e['role']=='target' for e in sent))
+        self.assertTrue(all(set(e)==C.share._V2_FIELDS and e['role']=='target' for e in sent))
         self.assertEqual(doc['sharing']['sent'], 2)
+        self.assertEqual(sent[0]['edit_id'],sent[1]['edit_id'])
+        self.assertNotEqual(sent[0]['event_id'],sent[1]['event_id'])
+        self.assertEqual(sent[0]['at'],sent[1]['at'])
+        self.assertEqual(sent[0]['review']['verdict'],'improved')
+        self.assertEqual(sent[0]['tensor'],'model.language_model.layers.0.mlp.down_proj.weight')
+        self.assertEqual(sent[0]['architecture'],'test_model')
+        self.assertEqual(sent[0]['protected_unchanged'],2)
+        self.assertEqual(sent[0]['revision_after'],sent[1]['revision_after'])
+        self.assertNotEqual(sent[0]['revision_after'],sent[0]['revision_before'])
+        self.assertEqual(sent[0]['accepted'],True)
+
+    def test_extra_fresh_and_changed_practice_rows_from_existing_generations(self):
+        self.generated_ids()
+        original=self.decode
+        def shifted(*args,**kwargs):
+            replies=original(*args,**kwargs)
+            for q,r in zip(args[1],replies):
+                if q=='a' and int(self.L.weight.count_nonzero())==2:
+                    r.update(text='Term!',tokens=list(map(ord,'Term!')))
+            return replies
+        self.decode=shifted
+        with patch.object(C.share,'_credential',return_value=b'synthetic'), patch.object(
+                C.share,'prepare') as prepare:
+            sender=prepare.return_value
+            sender.status.return_value={}
+            doc=self.lesson(share_data=True,adaptive=False,streak=2)
+            sent=[call.args[0] for call in sender.offer.call_args_list]
+        self.assertEqual([(e['q'],e['role']) for e in sent],
+                         [('a','target'),('b','target'),('p2','target'),('a','retention'),('p1','fresh')])
+        self.assertNotIn('guard',[e['q'] for e in sent])
+        self.assertNotIn('audit',[e['q'] for e in sent])
+        self.assertEqual(len({e['event_id'] for e in sent}),5)
+        self.assertEqual(len({e['edit_id'] for e in sent}),2)
+        self.assertEqual(len({e['edit_id'] for e in sent[2:]}),1)
+        self.assertEqual(sent[0]['revision_after'],sent[2]['revision_before'])
+        self.assertEqual([e['review']['verdict'] for e in sent[2:]],['improved','equivalent','equivalent'])
+        self.assertEqual([e['protected_unchanged'] for e in sent[2:]],[3]*3)
+        self.assertEqual(sent[-1]['before_ids'],sent[-1]['after_ids'])
+        self.assertEqual(len(self.calls),len(doc['reads']))
+        self.assertEqual([r['stage'] for r in doc['reads']].count('after repair'),2)
+
+    def test_local_review_reasons_and_private_flags(self):
+        row=dict(text='Blue',right=True,stop=True)
+        self.assertEqual(C.comparison(row,dict(row,text='blue!',right=False))['verdict'],'equivalent')
+        self.assertEqual(C.comparison(row,dict(row,text='red',right=False))['verdict'],'regressed')
+        self.assertEqual(C.comparison(row,dict(row,text='red',right=False,stop=False))['verdict'],'pending')
+        for key in ('family','private','exam','sealed','audit','retired'):
+            self.assertFalse(C.eligible(dict(cid='practice',**{key:True})))
 
     def test_untrusted_practice_metadata_blocks_sharing(self):
         self.raw['concepts'][0]['sealed'] = True
@@ -154,7 +210,7 @@ class TestClassroom(unittest.TestCase):
         with patch.object(C.share,'prepare') as prepare:
             c.sender = prepare.return_value
             events = c.changes([],rows,new,[dict(b=0)])
-            self.assertEqual([(e['q'],e['role']) for e in events],[('prior','retention')])
+            self.assertEqual([(e['q'],e['role']) for e in events],[('prior','fresh')])
             self.assertEqual(c.doc['token_skipped'],1)
             self.assertEqual(c.changes(rows,[],new,[{},{}]),[])
             c.sender.offer.assert_not_called()
