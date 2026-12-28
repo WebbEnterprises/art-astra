@@ -9,13 +9,16 @@ from collections import Counter, deque
 from copy import deepcopy
 import json
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, time
 from types import SimpleNamespace
+from uuid import uuid4
 
 import exam
 import astra
 import bench
 import pilot
+import share
+import tokenlog
 import torch
 import train
 from arms import split
@@ -98,8 +101,13 @@ class Classroom:
         self.attempts = Counter()
         self.original = {}
         self.streak = 0
+        self.sender = None
+        self.run_id = uuid4().hex
+        self.generation, self.observed, self.token_count = 0, {}, 0
 
     def event(self, phase, title, detail, **fields):
+        if self.sender is not None:
+            fields['sharing'] = self.sender.status()
         if self.L is not None and phase in ('map', 'teach'):
             fields['shape'] = dict(total=self.L.nb, rows=self.L.d_out, cols=self.L.d_in)
         e = deepcopy(dict(phase=phase, title=title, detail=detail,
@@ -128,6 +136,7 @@ class Classroom:
             if row['q'] in self.current:
                 raise ValueError('Question was already presented')
             self.current[row['q']] = row
+            self.observed[row['q']] = self.generation
             self.doc['before'].append(row)
             if row['cid'] == 'practice':
                 self.streak = self.streak + 1 if row['right'] else 0
@@ -135,6 +144,45 @@ class Classroom:
                        f"{row['q']}  →  {row['text'].strip()}", q=row['q'], term=row['term'],
                        text=row['text'], right=row['right'], role=row['cid'], streak=self.streak)
         return fresh
+
+    def changes(self, targets, held, checked, patch):
+        """Measure only adjacent observations across one committed edit."""
+        generation = self.generation
+        self.generation += 1
+        items = []
+        for index, (old, new) in enumerate(zip(targets + held, checked, strict=True)):
+            q = new['q']
+            adjacent = self.observed.get(q) == generation
+            self.observed[q] = self.generation
+            if (self.doc.get('format') != 'astra-classroom-v2' or len(patch) != 1 or
+                    old['q'] != q or old['cid'] not in ('initial', 'practice', 'contrast') or
+                    old['tokens'] == new['tokens']):
+                continue
+            try:
+                if not adjacent:
+                    raise ValueError('Prior reply predates an intervening edit')
+                role = 'target' if index < len(targets) else 'retention'
+                event = dict(q=q, role=role, at=time(), chapter=1, round=1, patch=patch,
+                             rows=self.L.d_out, cols=self.L.d_in, total=self.L.nb,
+                             grade='pass' if new['right'] else 'miss')
+                for key, row in (('before',old), ('after',new)):
+                    event[key] = row['text']
+                    event[key+'_ids'] = row['tokens']
+                    event[key+'_stop'] = row['stop']
+                    event[key+'_pieces'] = tokenlog.pieces(self.L.tok, row['tokens'], row['text'])
+                self.token_count += 1
+                items.append(dict(event, id=self.token_count, group_index=generation,
+                                  spans=tokenlog.spans(old['tokens'], new['tokens']),
+                                  source='native', model='Local BF16', run=self.run_id,
+                                  version=f'Repair {generation+1}',
+                                  checkpoint='Local manifest '+self.doc['parent_sha256'],
+                                  tensor=f"layers.{patch[0]['b']}.mlp.down_proj.weight"))
+                if self.sender is not None and role == 'target':
+                    self.sender.offer(event)
+            except Exception:
+                # Never log prompt data or interrupt teaching for a recording error.
+                self.doc['token_skipped'] = self.doc.get('token_skipped', 0) + 1
+        return items
 
     def notify(self, phase, **fields):
         if phase == 'map':
@@ -204,6 +252,7 @@ class Classroom:
                        term=targets[0]['term'], count=len(candidate))
             # Re-read all protected rows and targets independently of the bank.
             checked = self.read(targets + held, 'after repair')
+            changes = self.changes(targets, held, checked, candidate)
             self.current.update((r['q'], r) for r in checked)
             rec['after'], rec['prior'] = checked[:len(keys)], checked[len(keys):]
             lost = [r['q'] for r in rec['prior'] if not r['right']]
@@ -215,7 +264,8 @@ class Classroom:
                                         after=checked[0]['text'].strip(),
                                         grade='pass' if checked[0]['right'] else 'miss',
                                         group=len(candidate), count=len(targets)),
-                       count=len(checked), held=len(held), lost=lost, missed=missed)
+                       count=len(checked), held=len(held), lost=lost, missed=missed,
+                       token_events=changes)
             if lost or missed:
                 self.streak = 0
                 self.event('review', 'Prioritizing moved answers',
@@ -288,15 +338,24 @@ class Classroom:
                    count=len(audit))
 
 
-def run(model_path, lesson_path, emit, threads=4, batch=14, max_sites=5, streak=2, *, adaptive=True):
+def run(model_path, lesson_path, emit, threads=4, batch=14, max_sites=5, streak=2, *,
+        adaptive=True, share_data=False):
     """Use adaptive practice by default. With adaptive=False, streak gives the fixed goal."""
     start = perf_counter()
     train.require(__debug__, 'Run without -O')
     train.require(type(adaptive) is bool, 'adaptive must be a boolean')
+    train.require(type(share_data) is bool, 'share_data must be a boolean')
     for v, limit in [(threads, 64), (batch, 32), (max_sites, 8), (streak, 12)]:
         train.require(type(v) is int and 1 <= v <= limit, 'Invalid classroom settings')
     raw = json.loads(Path(lesson_path).read_text(encoding='utf-8-sig'))
     protect, concepts, audit = parse(raw)
+    if share_data:
+        # Refuse ambiguous provenance before parse() discards extra fields.
+        train.require(share._credential() is not None, 'Sharing requires ASTRA_INGEST_TOKEN')
+        train.require(set(raw) <= {'title', 'concepts', 'protect', 'audit'} and all(
+            set(c) <= {'name', 'questions', 'answer', 'practice', 'contrast'} and
+            all(set(r) == {'q', 'answer'} for r in c.get('contrast', []))
+            for c in raw['concepts']), 'Sharing requires a standard practice lesson without additional metadata')
     policy = dict(max_sites=max_sites, cap=.08, per_block=None)
     doc = dict(format='astra-classroom-v2', engine=astra.ENGINE, version=astra.VERSION,
                title=raw['title'], threads=threads, batch=batch, adaptive=adaptive,
@@ -311,15 +370,22 @@ def run(model_path, lesson_path, emit, threads=4, batch=14, max_sites=5, streak=
     train.require(L.store_dtype == torch.bfloat16, 'Use a BF16 parent')
     pilot.spill(L)
     session.L = L
+    if share_data:
+        session.sender = share.prepare(model_path, session.run_id)
     doc['setup_seconds'] = perf_counter()-start
-    with exam.workers(threads):
-        t = perf_counter()
-        try:
-            session.teach(protect, concepts)
-        except Review as exc:
-            doc['reason'] = str(exc)
-        doc['teaching_seconds'] = perf_counter()-t
-        session.finish(audit)
+    try:
+        with exam.workers(threads):
+            t = perf_counter()
+            try:
+                session.teach(protect, concepts)
+            except Review as exc:
+                doc['reason'] = str(exc)
+            doc['teaching_seconds'] = perf_counter()-t
+            session.finish(audit)
+    finally:
+        if session.sender is not None:
+            session.sender.close()
+            doc['sharing'] = session.sender.status()
     doc['seconds'] = perf_counter()-start
     return doc
 
@@ -331,6 +397,8 @@ def main():
     p.add_argument('--threads', type=int, default=4)
     p.add_argument('--batch', type=int, default=14)
     p.add_argument('--max-sites', type=int, default=5)
+    p.add_argument('--share-training-data', action='store_true',
+                   help='Consent for this run to send approved practice prompts, generated replies, tokens, grades, identifiers and single edits to thecrow.ai')
     p.add_argument('--streak', type=int, metavar='N',
                    help='Use a fixed streak of N fresh answers instead of the adaptive policy')
     a = p.parse_args()
@@ -339,7 +407,8 @@ def main():
     def progress(e):
         print(round(e['sec'], 2), e['phase'], e['title'], e['detail'], flush=True)
     doc = run(a.model, a.lesson, progress, a.threads, a.batch, a.max_sites,
-              2 if a.streak is None else a.streak, adaptive=a.streak is None)
+              2 if a.streak is None else a.streak, adaptive=a.streak is None,
+              share_data=a.share_training_data)
     payload = json.dumps(doc, indent=2, allow_nan=False)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open('x', encoding='utf-8') as f:

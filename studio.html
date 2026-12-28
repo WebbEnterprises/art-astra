@@ -48,6 +48,11 @@ main{display:grid;gap:16px}
 #live .tool{gap:6px}
 #live .policy{flex:1.35;min-width:168px}
 #policyNote{width:100%;font-size:13px;color:var(--muted)}
+#live .share{flex:1 1 100%;border-top:1px solid #ede7ed;padding-top:14px;font-size:13px}
+#live .share label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#live .share input{width:17px;height:17px;min-height:0;accent-color:var(--ink)}
+.share p{color:var(--muted);margin:6px 0;line-height:1.5}
+#token-space{min-width:0}
 #warning{padding:13px 18px;color:#7f2618;background:var(--pale);overflow-wrap:anywhere;border-radius:12px}
 #replay{display:flex;gap:21px;align-items:center;padding:16px 22px}
 .tool{gap:5px}
@@ -190,7 +195,8 @@ nav button{font-size:13px;padding:7px 10px}
   .queue{grid-template-columns:1fr}
 }
 </style>
-<style>/*__ASTRA_WEIGHT_CSS__*/</style></head>
+<style>/*__ASTRA_WEIGHT_CSS__*/</style>
+<style>/*__ASTRA_TOKEN_CSS__*/</style></head>
 <body>
 <header>
 <div class="inline brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#29181d"/><path d="M20 4 C22 16 24 18 36 20 C24 22 22 24 20 36 C18 24 16 22 4 20 C16 18 18 16 20 4" fill="#ff9170"/><circle cx="30" cy="10" r="3" fill="#e8ddff"/></svg>ART Astra <span>v2</span></div>
@@ -217,7 +223,12 @@ nav button{font-size:13px;padding:7px 10px}
 <label>Weight limit per repair<input name="max_sites" type="number" required min="1" max="8" value="5"></label>
 <label class="policy">Practice rule<select name="adaptive" id="policy"><option value="1">Adaptive · 1 or 3</option><option value="0">Fixed · 2</option></select></label>
 <div class="tool"><button id="start" class="primary" disabled>Start lesson</button><button type="button" id="pause" disabled>Pause</button><button type="button" id="stop" disabled>Stop</button></div>
-<p id="policyNote"></p></form>
+<p id="policyNote"></p>
+<div class="share">
+<label><input type="checkbox" id="shareData" disabled autocomplete="off" aria-describedby="shareNote shareStatus">Share training data</label>
+<p id="shareNote">For this run, send exact practice prompts, both generated replies, token IDs and pieces, grades, edit coordinates and values, time, model folder name, run ID and fingerprints to thecrow.ai for authorized directory readers. Only share approved, non-sensitive lessons. Exclude private or sealed material. Protected and audit records stay local.</p>
+<strong id="shareStatus" role="status"></strong>
+</div></form>
 <p role="alert" id="warning" hidden></p>
 <section class="card" id="replay" aria-label="Replay timeline">
 <div class="tool"><button id="play" class="primary">▷ Play replay</button>
@@ -236,6 +247,7 @@ nav button{font-size:13px;padding:7px 10px}
 <div id="focus"></div><select id="jump" aria-label="Jump to an event"></select></section>
 </div>
 <section id="weight-space" aria-label="Weight coordinates" hidden></section>
+<div id="token-space" hidden></div>
 <section id="report" class="card">
 <nav aria-label="Lesson evidence"><button data-tab="Lesson" aria-pressed="true">Lesson</button><button data-tab="Checks">Checks</button><button data-tab="Audit">Audit</button><button data-tab="Timing">Timing</button></nav>
 <div id="sub"></div><div id="results"></div>
@@ -243,6 +255,7 @@ nav button{font-size:13px;padding:7px 10px}
 </main>
 <footer><span id="foot"></span><span>ART Astra · CPU research preview</span></footer>
 <script>/*__ASTRA_WEIGHT_JS__*/</script>
+<script>/*__ASTRA_TOKEN_JS__*/</script>
 <script>
 'use strict';
 const cfg=__ASTRA_DATA__;
@@ -265,6 +278,15 @@ $('policy').onchange=showRule;showRule();
 text('eyebrow',live?'Local lesson · CPU':cfg.model+'   ·   Recorded fixed-2 pilot');
 text('foot',live?'Weights stay in memory. Completed records are saved locally.':'Offline recording. Playback advances by event. Times show the measured run.');
 $('live').hidden=!live;$('demo').hidden=!live;$('live').elements.threads.value=cfg.threads;
+$('shareData').checked=false;
+function showSharing(status){
+ const note=!cfg.can_share?'Off · Set ASTRA_INGEST_TOKEN before starting Studio to enable sharing.':
+   $('shareData').checked?'Sharing enabled for the next run.': 'Off · Practice data stays local.';
+ text('shareStatus',status?[(status.enabled?'Sharing':'Sharing unavailable'),status.sent+' sent',
+   status.queued+' queued',status.failed+' failed'].join(' · '):note);
+}
+$('shareData').onchange=()=>showSharing();
+if(live)showSharing();
 function stats(){
  const touched=events.filter(e=>e.phase==='teach').reduce((s,e)=>s+e.patch.length,0);
  const scores=report?[[report.net_weights,follow?'Net across both':'Net weights changed'],[report.final_correct+'/'+report.final.length,'Presented questions'],[report.audit.length?report.audit_correct+'/'+report.audit.length:'—',follow?'New audit · strict':'Frozen audit'],[sec(report.seconds),follow?'This round':'Total time']]:
@@ -348,6 +370,39 @@ const wordHistory=window.AstraWeightMap.mountWords($('weight-space'),{
     selectBlock(points[start].b);$('weight-space').scrollIntoView({block:'center'});
   },onClear:()=>{if(report&&!clearingWords){const {shape,points}=visibleWeights();weightMap.update({...shape,points,block,focus:points.length-1,key:'reset'});if(points.length)selectBlock(points.at(-1).b)}}
 });
+let tokenRows=[], tokenKey='';
+const tokenMap=window.AstraTokenMap.mount($('token-space'),{
+  demo:true,query:q=>window.AstraTokenMap.lookup(tokenRows,q),
+  onPick:item=>{
+    halt();
+    const {shape,points}=visibleWeights();
+    const start=item.offset,p=points[start];
+    if(!p||p.kind!=='applied'||p.index!==item.patch[0].index||p.b!==item.patch[0].b)return;
+    p.observation={before:item.before,after:item.after,grade:item.grade,group:1,count:1};
+    weightMap.update({...shape,points,block:p.b,focus:start,key:'token-'+item.id});
+    selectBlock(p.b);$('weight-space').scrollIntoView({block:'center'});
+  }
+});
+const tokenRoot=tokenMap.root;
+tokenRoot.querySelector('.tm-source').textContent=live?'Local checks · This run':'Recorded checks through this event';
+if(live){
+ const inputs=tokenRoot.querySelectorAll('input');
+ inputs[0].placeholder='Earlier word';inputs[1].placeholder='New word';
+}
+function updateTokens(){
+ const through=events.slice(0,at+1),offsets=[];
+ let next=0;
+ for(const [i,e] of (follow?cfg.report.events:through).entries()){
+   if(e.phase!=='teach')continue;
+   if((follow?cfg.report.events:through)[i+1]?.phase==='proof')offsets.push(next);
+   next+=e.patch.length;
+ }
+ const rows=live?through.flatMap(e=>e.phase==='proof'?e.token_events||[]:[]):cfg.tokenExamples||[];
+ tokenRows=rows.filter(t=>offsets[t.group_index]!==undefined).map(t=>({...t,offset:offsets[t.group_index]}));
+ $('token-space').hidden=!tokenRows.length;
+ const key=[follow,tokenRows.length,tokenRows[0]?.run].join('/');
+ if(key!==tokenKey){tokenKey=key;tokenMap.reset()}
+}
 function selectBlock(id){
  block=id;
  const e=events[activeScan], v=e?.blocks.find(b=>b.block===id);
@@ -367,6 +422,7 @@ function selectBlock(id){
  text('blockNote',note);
 }
 function chart(){
+ updateTokens();
  const selected=scans.filter(i=>i<=at).pop()??-1;
  const e=events[selected];
  const session=[follow,at,!!report].join('/');
@@ -502,12 +558,14 @@ function controls(){
  $('pause').disabled=sending||!busy||job==='stopping';$('stop').disabled=$('pause').disabled;
  text('pause',job==='paused'||job==='pausing'?'Resume':'Pause');
  for(const input of $('live').querySelectorAll('input,select'))input.disabled=sending||busy;
+ $('shareData').disabled=sending||busy||!cfg.can_share;
 }
 function update(state){
  const changed=events.length!==state.events.length||!!report!==!!state.report||job!==state.status;
  job=state.status;elapsed=state.elapsed;events=state.events;report=state.report;
  error(state.error||report?.reason||'');
  if(changed){
+   if(live)showSharing(report?.sharing||events.at(-1)?.sharing);
    halt();at=events.length-1;
    scans=events.flatMap((e,i)=>e.blocks?[i]:[]);
    draw();evidence();
@@ -531,7 +589,9 @@ async function api(action,body={}){
 $('live').onsubmit=e=>{
  e.preventDefault();
  const opts=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,+v]));
- api('start',{...opts,adaptive:Boolean(opts.adaptive),streak:2});
+ const share_data=cfg.can_share===true&&$('shareData').checked;
+ $('shareData').checked=false;
+ api('start',{...opts,adaptive:Boolean(opts.adaptive),streak:2,share_data});
 };
 $('pause').onclick=()=>api(job==='paused'||job==='pausing'?'resume':'pause');
 $('stop').onclick=()=>api('stop');

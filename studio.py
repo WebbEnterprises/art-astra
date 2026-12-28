@@ -8,6 +8,7 @@ import secrets
 import tempfile
 import threading
 import time
+import share
 
 
 ROOT = Path(__file__).resolve().parent
@@ -29,8 +30,12 @@ def _render_studio(root, payload):
     template = (root / 'studio.html').read_text(encoding='utf-8')
     assets = [('/*__ASTRA_WEIGHT_CSS__*/', 'weight-map.css', 'style'),
               ('/*__ASTRA_WEIGHT_JS__*/', 'weight-map.js', 'script')]
-    if any(marker in template for marker, _, _ in assets):
-        for marker, filename, tag in assets:
+    tokens = [('/*__ASTRA_TOKEN_CSS__*/', 'token-map.css', 'style'),
+              ('/*__ASTRA_TOKEN_JS__*/', 'token-map.js', 'script')]
+    for bundle in (assets, tokens):
+        if not any(marker in template for marker, _, _ in bundle):
+            continue
+        for marker, filename, tag in bundle:
             if template.count(marker) != 1:
                 raise ValueError(f'Expected one placeholder for {filename}')
             source = (root / filename).read_text(encoding='utf-8')
@@ -215,9 +220,12 @@ class Handler(BaseHTTPRequestHandler):
             if type(body) is not dict:
                 raise ValueError
             if action == 'start':
-                if 'adaptive' in body and type(body['adaptive']) is not bool:
+                switches = {'adaptive', 'share_data'}
+                if any(type(body.get(k, False)) is not bool for k in switches):
                     raise ValueError
-                if body.keys() - {'adaptive'} != LIMITS.keys() or any(
+                if body.get('share_data') and not self.server.can_share:
+                    raise ValueError
+                if body.keys() - switches != LIMITS.keys() or any(
                         type(body[k]) is not int or not lo <= body[k] <= hi
                         for k, (lo, hi) in LIMITS.items()):
                     raise ValueError
@@ -238,11 +246,13 @@ def create_server(model, lesson, out, port=8765, *, root=ROOT, trainer=None):
     if not isinstance(title, str):
         raise ValueError('Lesson title must be text')
     token = secrets.token_urlsafe(32)
-    payload = dict(mode='live', token=token, title=title, threads=4)
+    payload = dict(mode='live', token=token, title=title, threads=4,
+                   can_share=share._credential() is not None)
     page = _render_studio(root, payload).encode()
     demo = root / 'ART-Astra-v2.html'
     demo_bytes = demo.read_bytes() if demo.is_file() else None
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
+    server.can_share = payload['can_share']
     server.job = Job(model, lesson, out, trainer)
     server.token, server.page, server.demo = token, page, demo_bytes
     return server

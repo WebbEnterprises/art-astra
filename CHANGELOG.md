@@ -1,5 +1,24 @@
 # ART Astra updates
 
+## 2026-12-28 · Astra 2.2 · Single-weight history and protection checks
+
+[Open the recorded example](https://thecrow.ai/art-astra/history/#example) after signing in, or open the offline replay and select **Word change history**. Try **Jejunum** → **Duodenum**, then add **stomach**. The recorded result opens block 20, row 121, column 3535. The complete word spans three tokens. The interface shows the word first and keeps the generated IDs under **Token details**.
+
+### What the tools measure
+
+- Each new entry needs two measured generations on the same question separated by one scalar edit. Missing before states and multi-weight groups stay outside this index. Historical reports without both streams cannot supply this evidence.
+- The [recorded example](results/token-example.json) uses three public practice replies from two repairs on the [pinned Qwen checkpoint](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). It is separate from contributed data. A new local CPU replay through the hosted capture code recovered all three transitions, with zero changed paths across 9 + 11 checks of earlier replies. Overlapping checks are counted twice.
+- The hosted trainer records candidate checks by starting model, tokenizer, tensor, position and direction. It includes trials that were never installed. Path changes, confirmed wrong answers and outstanding decisions are separate. Multiple exposures to the same question count as repeated measurements.
+- The local classroom keeps per-run observations. **Share training data** starts off. An ingest key plus explicit consent transfers eligible practice targets. Agents can also use the [restricted API](TOKEN-API.md). Search credentials are for trusted readers of the entire private history. Keep these separate from contributor credentials.
+
+### Hosted review and repair
+
+On the hosted trainer, Astra reuses previous verdicts and the lesson's approved wordings, finishes interrupted replies, then batches unresolved ones for review when the reviewer is configured and the call budget permits. If one or two losses are confirmed, it can test an additional weight in the same block or another block. It includes the exact prior accepted token path and favors preserving the newly won path. Unresolved checks still block installation. Reusing a cached protection check requires the identical verified single matrix. Fresh-wording practice and the optional story remain independent.
+
+In an isolated Qwen replay, an existing 13-weight change had disturbed three token paths. Two replies differed only by a leading space. The third lost the required meaning. Among 198 proposed scalar values, preserving the active target path moved one candidate from rank 47 to first. One additional change at block 12, row 392, column 1163 restored the earlier answer while retaining the new target and the other seven controls. This was a rescue on a modified model. It does not measure speedup, success on new lessons or generalization.
+
+The hosted review and database run on The Crow. This public repository provides the local classroom, opt-in sender, search client, fixtures and replay. To evaluate a future predictor, freeze the history before each new lesson and predict both path changes and confirmed misses. Compare against simple block and edit-size baselines on later runs. Keep pending decisions out of the negative class and keep overlapping prompts together. Always verify every proposed edit.
+
 ## 2026-12-28 · Interactive weight map and word history
 
 [Open the map on The Crow](https://thecrow.ai/art-astra/#weight-map) after signing in. For an offline tour, [download the ZIP](https://github.com/WebbEnterprises/art-astra/archive/refs/heads/main.zip), extract it and open `ART-Astra-v2.html`.

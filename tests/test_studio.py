@@ -85,7 +85,8 @@ class TestStudio(unittest.TestCase):
         _, page = self.request('/')
         self.assertEqual(page.count('</script>'), 1)
         cfg = json.loads(page.split('=', 1)[1].removesuffix('</script>'))
-        self.assertEqual(cfg, dict(mode='live', title=self.title, threads=4, token=self.server.token))
+        self.assertEqual(cfg, dict(mode='live', title=self.title, threads=4, token=self.server.token,
+                                   can_share=self.server.can_share))
         self.assertEqual(self.request('/demo'), (200, 'Demo'))
         self.assertEqual(self.request('/lesson.json')[0], 404)
         self.assertEqual(self.request('/api/state', Host='other.invalid')[0], 403)
@@ -117,6 +118,16 @@ class TestStudio(unittest.TestCase):
             self.assertEqual(self.request('/api/start', OPTIONS | change)[0], 400)
         self.assertEqual(self.request('/api/pause', {})[0], 409)
         self.assertFalse(self.out.exists())
+
+    def test_explicit_per_run_consent(self):
+        self.server.can_share = False
+        self.assertEqual(self.request('/api/start', OPTIONS | dict(share_data=True))[0], 400)
+        self.server.can_share = True
+        self.assertEqual(self.request('/api/start', OPTIONS | dict(share_data=1))[0], 400)
+        self.server.job.trainer = lambda *args, **kw: dict(shared=kw.get('share_data',False))
+        for settings in [dict(share_data=True), {}, dict(share_data=False)]:
+            self.assertEqual(self.request('/api/start', OPTIONS | settings)[0], 200)
+            self.assertIs(self.until('done')['report']['shared'], settings.get('share_data',False))
 
     def test_adaptive_and_fixed_requests(self):
         calls = []

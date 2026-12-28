@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from studio import _render_studio
 from train import digest
+import tokenlog
 
 ROOT = Path(__file__).resolve().parent
 
@@ -52,7 +53,28 @@ def build():
                         and 0 <= p['col'] < shape['cols']
                         and p['row'] * shape['cols'] + p['col'] == p['index']):
                     raise ValueError('A recorded weight does not fit the reference decoder')
-    data = dict(mode='recorded', title=report['title'], threads=report['threads'],
+    # Keep the recorded reports byte-for-byte reproducible on export. The
+    # separate piece table covers practice targets from the first round only.
+    examples = json.loads((ROOT/'results/token-example.json').read_text(encoding='utf8'))
+    expected = {(i,b['q']): (g['patch'],b,a)
+                for i,g in enumerate(report['groups']) if len(g['patch']) == 1
+                for b,a in zip(g['before'],g['after'],strict=True)
+                if b['cid'] in ('initial','practice','contrast') and b['tokens'] != a['tokens']}
+    for item in examples:
+        patch,b,a = expected.pop((item['group_index'],item['q']))
+        if (item['role'] != 'target' or item['patch'] != patch or
+                item['grade'] != ('pass' if a['right'] else 'miss') or
+                item['spans'] != tokenlog.spans(b['tokens'],a['tokens']) or
+                any(item[k] != v for k,v in shape.items()) or
+                any(row['q'] != item['q'] or row['text'] != item[key] or
+                    row['tokens'] != item[key+'_ids'] or row['stop'] != item[key+'_stop'] or
+                    len(row['tokens']) != len(item[key+'_pieces']) or
+                    ''.join(item[key+'_pieces']) != row['text']
+                    for key,row in [('before',b),('after',a)])):
+            raise ValueError('Inconsistent recorded token example')
+    if expected:
+        raise ValueError('Missing recorded token examples')
+    data = dict(mode='recorded', title=report['title'], threads=report['threads'], tokenExamples=examples,
                 model='Qwen3.5-0.8B', shape=shape, report=report, follow=follow)
     path = ROOT/'ART-Astra-v2.html'
     path.write_text(_render_studio(ROOT, data), encoding='utf8')

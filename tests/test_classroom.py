@@ -99,6 +99,66 @@ class TestClassroom(unittest.TestCase):
             self.assertEqual(exposure.n,1)
             build.assert_called_once_with(self.L,held)
 
+    def generated_ids(self):
+        decode = self.decode
+        def responses(*args, **kwargs):
+            replies = decode(*args, **kwargs)
+            for r in replies:
+                r['tokens'] = list(map(ord,r['text']))
+            return replies
+        self.decode = responses
+        self.L.tok = SimpleNamespace(decode=lambda ids: ''.join(map(chr,ids)))
+
+    def test_practice_tokens_stay_local_by_default(self):
+        self.generated_ids()
+        with patch.object(C.share, 'prepare') as prepare:
+            doc = self.lesson()
+            prepare.assert_not_called()
+        changes = [t for e in doc['events'] for t in e.get('token_events',[])]
+        self.assertEqual([t['q'] for t in changes], ['a','b'])
+        self.assertEqual(changes[0]['after_ids'], list(map(ord, 'TERM.')))
+        self.assertEqual(''.join(changes[0]['before_pieces']), 'Miss')
+        # The M is shared between “Miss” and “TERM.”.
+        self.assertEqual(changes[0]['spans'], [dict(i=0,j=0,k=0,l=3), dict(i=1,j=4,k=4,l=5)])
+        self.assertTrue(all(e['phase']=='proof' for e in doc['events'] if e.get('token_events')))
+
+    def test_only_opted_in_practice_targets_sent(self):
+        self.generated_ids()
+        with patch.object(C.share, '_credential', return_value=b'synthetic'), patch.object(
+                C.share, 'prepare') as prepare:
+            sender = prepare.return_value
+            sender.status.return_value = dict(enabled=True,queued=0,sent=2,failed=0)
+            doc = self.lesson(share_data=True)
+            sender.close.assert_called_once()
+            sent = [call.args[0] for call in sender.offer.call_args_list]
+        self.assertEqual([e['q'] for e in sent], ['a','b'])
+        self.assertTrue(all(set(e)==C.share._FIELDS and e['role']=='target' for e in sent))
+        self.assertEqual(doc['sharing']['sent'], 2)
+
+    def test_untrusted_practice_metadata_blocks_sharing(self):
+        self.raw['concepts'][0]['sealed'] = True
+        with patch.object(C.share, '_credential', return_value=b'synthetic'), patch.object(
+                C.share,'prepare') as prepare:
+            for v in ('yes', 1, True):
+                with self.assertRaises(ValueError):
+                    self.lesson(share_data=v)
+            prepare.assert_not_called()
+
+    def test_no_stale_or_multiweight_attribution(self):
+        self.generated_ids()
+        c = C.Classroom(self.L,dict(format='astra-classroom-v2', parent_sha256='mock'),None,0.)
+        c.observed = dict(guard=0, prior=0, stale=-1)
+        rows = [dict(q=q, cid='protect' if q=='guard' else 'practice', text='A',
+                     stop=True, tokens=[65]) for q in c.observed]
+        new = [dict(row,text='B',tokens=[66],right=False) for row in rows]
+        with patch.object(C.share,'prepare') as prepare:
+            c.sender = prepare.return_value
+            events = c.changes([],rows,new,[dict(b=0)])
+            self.assertEqual([(e['q'],e['role']) for e in events],[('prior','retention')])
+            self.assertEqual(c.doc['token_skipped'],1)
+            self.assertEqual(c.changes(rows,[],new,[{},{}]),[])
+            c.sender.offer.assert_not_called()
+
     def test_fixed_two_progression_and_frozen_audit(self):
         doc = self.lesson(adaptive=False, streak=2)
         maps = [e for e in self.events if e['phase'] in ('map', 'teach')]

@@ -6,6 +6,12 @@
 
 Astra is an experimental CPU trainer for short answers. It searches for small changes to individual model weights, checks earlier answers and asks fresh questions about the same concept. The [local trainer](#run-the-local-trainer) runs inference and collects new evidence. Edits stay in RAM. Only the JSON report is saved.
 
+## Search by word
+
+Open [Word history](https://thecrow.ai/art-astra/history/#example) on The Crow. Search by the old word, new word and surrounding question. Pick a match to see full outputs, changed pieces, grade and weight location. The chart separates changed answers from confirmed losses. The example uses [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17).
+
+[Agent API and sharing guide](TOKEN-API.md) · [Manage agent keys](https://thecrow.ai/art-astra/history/#keys). Local sharing starts off. Use an individual ingest key for each contributor and only share authorized practice material. A search key can read private questions and answers across the full directory.
+
 ## Explore the weight map
 
 Sign in to [The Crow](https://thecrow.ai/art-astra/#weight-map) or open the standalone replay from the ZIP above. In the recorded example, select block **20** and look for **row 121, column 3535**. The flat index within its matrix is `121 × 3584 + 3535 = 437199`.
