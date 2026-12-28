@@ -1,7 +1,7 @@
 """Build a self-contained, offline replay from the local lesson evidence."""
 import json
 from pathlib import Path
-from studio import _script_data
+from studio import _render_studio
 from train import digest
 
 ROOT = Path(__file__).resolve().parent
@@ -43,13 +43,19 @@ def build():
             [e['patch'] for e in follow['events'] if e['phase'] == 'teach'] !=
             [g['patch'] for g in follow['groups'] if g['patch']]):
         raise ValueError('Next-round evidence changed. Review the interpretation before publishing.')
-    template = (ROOT/'studio.html').read_text(encoding='utf8')
-    if template.count('__ASTRA_DATA__') != 1:
-        raise ValueError('Studio needs one data marker')
+    # Down-projection matrices in the pinned Qwen3.5-0.8B text decoder.
+    shape = dict(total=24, rows=1024, cols=3584)
+    for lesson in (report, follow):
+        for event in lesson['events']:
+            for p in event.get('patch', []):
+                if not (0 <= p['b'] < shape['total'] and 0 <= p['row'] < shape['rows']
+                        and 0 <= p['col'] < shape['cols']
+                        and p['row'] * shape['cols'] + p['col'] == p['index']):
+                    raise ValueError('A recorded weight does not fit the reference decoder')
     data = dict(mode='recorded', title=report['title'], threads=report['threads'],
-                model='Qwen3.5-0.8B', report=report, follow=follow)
+                model='Qwen3.5-0.8B', shape=shape, report=report, follow=follow)
     path = ROOT/'ART-Astra-v2.html'
-    path.write_text(template.replace('__ASTRA_DATA__', _script_data(data)), encoding='utf8')
+    path.write_text(_render_studio(ROOT, data), encoding='utf8')
     print(path.name, len(events), 'pilot events and', len(follow['events']), 'next-round events')
 
 

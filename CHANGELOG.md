@@ -1,5 +1,39 @@
 # ART Astra updates
 
+## 2026-12-28 · Interactive weight map and word history
+
+[Open the map on The Crow](https://thecrow.ai/art-astra/#weight-map) after signing in. For an offline tour, [download the ZIP](https://github.com/WebbEnterprises/art-astra/archive/refs/heads/main.zip), extract it and open `ART-Astra-v2.html`.
+
+- Rotate the **3D stack**, inspect one block in **Matrix**, zoom to a point and copy the exact block, row, column and flat index. Proposed and applied changes are labeled separately.
+- Select a point to see its BF16 values. When a reply has been checked, the comparison describes the whole edit. The recorded follow-up shows six writes at five distinct coordinates across both rounds.
+- Use **Find edits by word** to locate replies where the count of a word increased or decreased. The hosted map shows up to 32 recent writes. A separate search indexes the selected run’s recorded observations in bounded batches and shows up to 12 matches per page. Choose **Index more** when offered. A missing observation can leave a gap. The display cannot demonstrate that one particular weight caused a reply.
+
+### Measuring lesson time
+
+Open **Trainer diagnostics** on a hosted run to see which step is active and how time is divided between tracing, testing, checking earlier answers, review, reinforcement and saving. Question intervals begin when a main question starts and can include several follow-ups. Chapter counters start again when a new worker takes over. Search totals cover a bounded window. A candidate warning is separate from an earlier reply that still fails on the working model. The standalone replay contains no private job logs.
+
+Both trainers defer the activation sample until at least two legal changes fall within 10% of the smallest magnitude. When a partial step wins, the solver can reuse its target measurements only with the identical patch and target batch. Every candidate considered for acceptance still undergoes the retention check.
+
+A local two-repair CPU replay with protected answers took 13.40 and 15.64 seconds before deferral, then 9.81 and 6.29 seconds after. Both runs selected block 20 at rows 766 and 121, column 3535, and matched all 14 recorded final generations. The second repair skipped one sampling pass. Other stages also varied. These are two single runs, with no controlled estimate of the speedup across lessons.
+
+### Paired block comparison
+
+We used the same stock Qwen3.5-0.8B, two public wordings and eight previously correct everyday replies. The [probe](block_risk_probe.py) ranked both signed BF16 endpoints within a 0.08 cap on sites that passed the reach screen. It tested six unique, temporary single-weight changes, restoring the starting value after each. The table shows the three joint rankings and the two rankings for the second prompt alone. The first-prompt ranking in block 23 selected the same point as its joint ranking. The [full record](results/block-risk.json) also includes the distinct first-prompt result for block 20.
+
+| Ranking objective | Block / row / column | Weight change | Target replies correct | Weaker prior leads | Mean absolute lead change |
+|---|---|---:|---:|---:|---:|
+| Both questions | 23 / 903 / 66 | +0.079796 | 1/2 | 5/8 | 0.018834 |
+| Both questions | 20 / 945 / 3535 | −0.079926 | 2/2 | 3/8 | 0.001399 |
+| Both questions | 19 / 343 / 0 | −0.079559 | 2/2 | 4/8 | 0.036759 |
+| Second question | 23 / 919 / 66 | +0.079834 | 1/2 | 4/8 | 0.020749 |
+| Second question | 20 / 823 / 3535 | −0.079704 | 2/2 | 3/8 | 0.000639 |
+
+The lead is the smallest logit advantage along an earlier answer, including its stop. A decline greater than 0.00001 counts as weaker. The last column averages the absolute size of the changes over eight answers. **Individual generation found zero changed earlier replies and zero losses in all six previews.**
+
+Block 23 had 33 sites within reach and none predicted to meet both margins. Its joint row tests the strongest screened endpoint even though it missed that goal. For a comparison with equal success on one target, both second-question rows got that question right. The block 20 preview also corrected the first wording. This single-concept diagnostic compares selected coordinates at nearly equal movement. It establishes neither a universal block ranking nor the minimum possible edit.
+
+Repeat with `python -B block_risk_probe.py MODEL_DIR runs/block-risk.json` after [setting up the CPU environment](README.md#run-the-local-trainer).
+
 ## 2026-12-28 · Local speed experiment
 
 The live v2 baseline is unchanged. [Downloadable diagnostic](batch_probe.py) · [Machine-readable results](results/batch-probe.json)

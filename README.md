@@ -1,10 +1,20 @@
 # ART Astra v2
 
-[Try Astra on The Crow](https://thecrow.ai/art-astra/) · [Updates and testing guide](CHANGELOG.md) · [How the solver works](METHOD.md)
+[Open the weight map on The Crow](https://thecrow.ai/art-astra/#weight-map) · [Updates and testing guide](CHANGELOG.md) · [How the solver works](METHOD.md)
 
 **[Download the project ZIP](https://github.com/WebbEnterprises/art-astra/archive/refs/heads/main.zip)**, extract it, and open `ART-Astra-v2.html` in a browser. The offline replay follows two recorded CPU lessons. Switch rounds to see what happened when four missed questions became practice. The replay works without Python, model weights or an account.
 
 Astra is an experimental CPU trainer for short answers. It searches for small changes to individual model weights, checks earlier answers and asks fresh questions about the same concept. The [local trainer](#run-the-local-trainer) runs inference and collects new evidence. Edits stay in RAM. Only the JSON report is saved.
+
+## Explore the weight map
+
+Sign in to [The Crow](https://thecrow.ai/art-astra/#weight-map) or open the standalone replay from the ZIP above. In the recorded example, select block **20** and look for **row 121, column 3535**. The flat index within its matrix is `121 × 3584 + 3535 = 437199`.
+
+- **3D stack** shows one down-projection matrix per decoder block. The example has 24 blocks, 1,024 rows and 3,584 columns, all indexed from zero. The display scales each axis independently. Drag to rotate or use the arrow controls.
+- **Matrix** shows the selected block. Pick a marker or use the list, then choose **Zoom in** or **Copy coordinates**. A candidate is a proposal. An applied point records a write in RAM. Multiple writes can revisit one coordinate.
+- **Find edits by word** searches measured reply pairs. Try `duodenum` with **Added** or `jejunum` with **Removed**. Select a result to inspect its entire group of weights. The offline replay searches checks through the selected event.
+
+The hosted trainer keeps up to 32 recent writes on the live map. Inspecting a point holds the view while training continues. Choose **Return to latest** to follow it again. Word search covers the selected run’s recorded observations, with one word of up to 64 characters, 12 matches per page and **Index more** for longer histories. Missing observations and older runs can leave gaps. A match links an observed reply change to a repair group. It cannot establish which weight caused a word to appear.
 
 ## What happens after a miss
 
@@ -30,6 +40,12 @@ The experiments below address one concept on one starting model. The one-weight 
 **Did the second round improve understanding?** On the [same eight second-round questions](results/round-cold.json), strict scores rose from 3/8 on stock to 4/8 after the first lesson and 5/8 after reinforcement. By [manual review of meaning](REVIEW.md), both taught states scored 6/8. One answer improved and another regressed. The local grader requires a clean stop and a match after normalizing case, spacing and final punctuation. The manual review was separate and had one reader.
 
 These public questions are development examples. Use fresh material for independent evaluations. No whole-curriculum accuracy or end-to-end 10× speed gain has been established.
+
+### Comparing block 23 with earlier blocks
+
+In a [six-preview experiment](results/block-risk.json), both block 23 and block 20 repaired the same second question when ranked for that question alone. Each preview changed one weight by almost 0.08 in magnitude on the same starting model. Block 20 also repaired the first wording. Block 23 left it incorrect. **All eight earlier replies stayed unchanged in every preview.**
+
+The [comparison table](CHANGELOG.md#paired-block-comparison) shows how far the earlier answers moved toward or away from their nearest rivals even when their text stayed the same. One concept and eight checks cannot establish that any block is generally safer.
 
 ## Run the local trainer
 
@@ -60,6 +76,14 @@ python -B studio.py --model MODEL_DIR --lesson examples/lesson.json --port 8765
 Open [Studio on this computer](http://127.0.0.1:8765/). One job owns the model at a time. Pause and stop take effect at event boundaries. A new job reloads the starting model. Completed reports in `runs/` include questions, answers and edits. Keep private reports local.
 
 ## Reproduce the experiments
+
+To repeat the [block comparison](block_risk_probe.py), use the pinned parent from the setup instructions and a new output path. The script verifies the checkpoint, ranks candidates without using the eight earlier answers, generates both target replies and all eight checks individually, and restores the parent after each preview.
+
+```sh
+python -B block_risk_probe.py MODEL_DIR runs/block-risk.json
+```
+
+In the JSON, objective `[0, 1]` ranks for both questions and `[1]` ranks for the second alone. Compare generated replies and lead changes with the [saved result](results/block-risk.json). Timing varies by machine.
 
 Choose unused output paths outside the model folder. Start a fresh process for each command. The default rule is adaptive. The recorded continuation requires the earlier 14-question run with `--streak 2` and the same four missed questions.
 

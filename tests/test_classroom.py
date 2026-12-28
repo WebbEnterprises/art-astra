@@ -61,7 +61,8 @@ class TestClassroom(unittest.TestCase):
     def search(self, desk, items, rec, **kw):
         self.fits.append(([r['q'] for r in items], [r['q'] for r in desk.rows]))
         self.assertTrue(desk.reuse)
-        self.assertEqual(desk.exposure.n, len(desk.rows))
+        self.assertEqual(desk.exposure.n, 0)
+        self.assertEqual(desk.exposure.held, desk.rows)
         i = int(desk.L.weight.count_nonzero())
         p = C.split.make_entry(self.L, 0, i, 0., .03125)
         desk.notify('probe', kind='finish', patch=[p])
@@ -84,8 +85,29 @@ class TestClassroom(unittest.TestCase):
             json.dumps(doc, allow_nan=False)
             return doc
 
+    def test_tie_breaker_defers_until_a_competing_option_exists(self):
+        a,b,c = [dict(patch=dict(delta=n)) for n in (.03,.06,.031)]
+        held = [dict(q='guard')]
+        exposure=C.RankedExposure(self.L,held)
+        with patch.object(C,'Exposure') as build:
+            build.return_value.n=1
+            build.return_value.rank.return_value=[c,a,b]
+            self.assertEqual(exposure.rank([a,b]),[a,b])
+            build.assert_not_called()
+            self.assertEqual(exposure.rank([a,b,c]),[c,a,b])
+            exposure.rank([a,c])
+            self.assertEqual(exposure.n,1)
+            build.assert_called_once_with(self.L,held)
+
     def test_fixed_two_progression_and_frozen_audit(self):
         doc = self.lesson(adaptive=False, streak=2)
+        maps = [e for e in self.events if e['phase'] in ('map', 'teach')]
+        self.assertTrue(maps)
+        self.assertTrue(all(e['shape']==dict(total=1,rows=1,cols=4) for e in maps))
+        checks = [e for e in self.events if 'observation' in e]
+        self.assertTrue(all(e['phase']=='proof' for e in checks))
+        self.assertEqual(checks[0]['observation'],
+                         dict(before='Miss', after='TERM.', grade='pass', group=1, count=2))
         self.assertFalse(doc['adaptive'])
         self.assertEqual(doc['concepts'][0]['required'], 2)
         self.assertEqual(doc['status'], 'practice_passed')

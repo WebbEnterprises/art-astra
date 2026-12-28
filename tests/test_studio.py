@@ -93,6 +93,24 @@ class TestStudio(unittest.TestCase):
         self.assertEqual(self.request('/api/start', OPTIONS, **{'X-Astra-Token': 'wrong'})[0], 403)
         self.assertEqual(self.until('idle')['elapsed'], 0)
 
+    def test_inline_map_keeps_lesson_data_separate(self):
+        with tempfile.TemporaryDirectory() as loc:
+            root = Path(loc)
+            (root / 'studio.html').write_text(
+                '<style>/*__ASTRA_WEIGHT_CSS__*/</style><script>/*__ASTRA_WEIGHT_JS__*/</script>'
+                '<script>const data=__ASTRA_DATA__</script>')
+            (root / 'weight-map.css').write_text('.map{}')
+            (root / 'weight-map.js').write_text('window.AstraWeightMap={};')
+            title = self.title + '/*__ASTRA_WEIGHT_JS__*/'
+            page = studio._render_studio(root, dict(title=title))
+            self.assertIn('<style>.map{}</style>', page)
+            self.assertEqual(page.count('window.AstraWeightMap={}'), 1)
+            self.assertEqual(page.count('</script>'), 2)
+            self.assertEqual(json.loads(page.split('const data=')[1].removesuffix('</script>'))['title'],title)
+            (root / 'weight-map.js').write_text('</script>')
+            with self.assertRaises(ValueError):
+                studio._render_studio(root, {})
+
     def test_validate(self):
         for change in [dict(threads=True), dict(threads=65), dict(batch=33), dict(batch=0),
                        dict(streak=13), dict(adaptive=1), dict(max_sites=9), dict(max_sites=0), dict(model='other')]:

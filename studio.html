@@ -76,13 +76,14 @@ main{display:grid;gap:16px}
 #focus b{display:block;font-weight:740;margin-bottom:4px}
 #jump{width:100%;font-size:13px;min-width:0;background:#fff8;border-color:#d6cdee;text-overflow:ellipsis}
 #map .line{flex-wrap:wrap}
-#scans{display:flex;gap:4px;align-items:center}
+#scans{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 #scans button{min-height:31px;font-size:12px;padding:7px 12px;border-radius:9px}
 button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 .key{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--muted)}
 .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--lilac)}
 .key i.warm{background:var(--peach)}
-#blocks{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:7px 0 11px}
+#blocks{display:grid;grid-template-columns:repeat(var(--block-count,24),minmax(0,1fr));gap:3px;margin:7px 0 11px}
+#weight-space{min-width:0}
 .bar{display:grid;grid-template-rows:107px 20px;padding:2px 0 0;gap:6px;align-items:stretch;justify-content:stretch;border-radius:7px;font-size:11px;border:1px solid transparent;color:var(--muted);font-weight:550}
 .bar .well{position:relative;background:#f7f5f9;border-radius:4px;overflow:hidden}
 .bar i{position:absolute;bottom:0;left:0;width:100%;border-radius:3px;background:var(--lilac)}
@@ -146,7 +147,7 @@ main,.deck{gap:10px}
 .tool .icon{width:34px}
 .primary{min-width:108px}
 #scene{display:flex;align-items:stretch}
-#blocks{grid-template-columns:repeat(12,minmax(0,1fr))}
+#blocks{grid-template-columns:repeat(var(--compact-block-count,12),minmax(0,1fr))}
 .bar{grid-template-rows:55px 17px;gap:3px}
 #blockInfo{gap:5px}
 #blockInfo small{font-size:11px}
@@ -188,7 +189,8 @@ nav button{font-size:13px;padding:7px 10px}
   #scans button{font-size:11px;padding:7px 8px}
   .queue{grid-template-columns:1fr}
 }
-</style></head>
+</style>
+<style>/*__ASTRA_WEIGHT_CSS__*/</style></head>
 <body>
 <header>
 <div class="inline brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#29181d"/><path d="M20 4 C22 16 24 18 36 20 C24 22 22 24 20 36 C18 24 16 22 4 20 C16 18 18 16 20 4" fill="#ff9170"/><circle cx="30" cy="10" r="3" fill="#e8ddff"/></svg>ART Astra <span>v2</span></div>
@@ -233,12 +235,14 @@ nav button{font-size:13px;padding:7px 10px}
 <div><h2 id="sceneTitle"></h2><p id="sceneText"></p></div>
 <div id="focus"></div><select id="jump" aria-label="Jump to an event"></select></section>
 </div>
+<section id="weight-space" aria-label="Weight coordinates" hidden></section>
 <section id="report" class="card">
 <nav aria-label="Lesson evidence"><button data-tab="Lesson" aria-pressed="true">Lesson</button><button data-tab="Checks">Checks</button><button data-tab="Audit">Audit</button><button data-tab="Timing">Timing</button></nav>
 <div id="sub"></div><div id="results"></div>
 </section>
 </main>
 <footer><span id="foot"></span><span>ART Astra · CPU research preview</span></footer>
+<script>/*__ASTRA_WEIGHT_JS__*/</script>
 <script>
 'use strict';
 const cfg=__ASTRA_DATA__;
@@ -248,6 +252,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>Number(v).toLocaleString('en-US'), sec=n=>Number(n||0).toFixed(2)+' s';
 const buttons=()=>[...document.querySelectorAll('[data-tab]')];
 let follow=false,events=[],report=null,at=-1,timer=null,tab='Lesson',scans=[],activeScan=-1,block=null;
+const weightMap=window.AstraWeightMap.mount($('weight-space'), {onBlock: b=>selectBlock(b)});
 let job='idle',elapsed=0,sending=false,polling=false,request=0;
 const titles={ask:'Ask',probe:'Trial',map:'Scan',hold:'Retention',teach:'Edit',proof:'Check',exam:'Audit',review:'Review',done:'Complete'};
 $('rings').innerHTML=Array.from({length:14},(_,i)=>'<ellipse cx="153" cy="103" rx="117" ry="'+(15+i*4)+'" transform="rotate('+(-38+i*3)+' 153 103)" stroke="#30160e" stroke-width="1.25" fill="none"/>').join('');
@@ -267,6 +272,82 @@ function stats(){
  $('stats').innerHTML=scores.map(([v,l])=>'<div class="stat"><b>'+esc(v)+'</b><span>'+l+'</span></div>').join('');
  $('save').hidden=!report;if(live)$('demo').hidden=!!report;
 }
+function recordedObservation(g,patch){
+ // A paired repair has one measured outcome for the full patch.
+ // Show the first prompt, retaining the number of prompts in the group.
+ const before=g?.before?.[0], after=g?.after?.[0];
+ if(!after||!before||before.q!==after.q||g.patch.length!==patch.length||
+    !g.patch.every((p,i)=>['b','index','before','value'].every(k=>p[k]===patch[i][k])))return;
+ return {before:before.text.trim(),after:after.text.trim(),
+         grade:after.right===true?'pass':after.right===false?'miss':'pending',
+         group:patch.length,count:g.after.length};
+}
+function visibleWeights(){
+ // Only a teach event records an applied edit. Preserve multiple touches at one site.
+ const points=[];
+ const round=follow?2:1;
+ let shape=cfg.shape, n=0;
+ for(const [i,patch] of (report?.prior_chain||[]).entries()){
+   const observation=recordedObservation(cfg.report?.groups?.[i],patch);
+   for(const p of patch)points.push({...p,kind:'applied',observation,label:'Round 1 · Edit '+(++n)});
+ }
+ n=0;
+ const groups=report?.groups?.filter(g=>g.patch.length)||[];
+ let groupIndex=0;
+ for(let i=0;i<=at;i++){
+   const e=events[i];
+   if(e.shape)shape=e.shape;
+   if(e.phase==='teach'){
+     const group=groups[groupIndex++];
+     const proof=i<at&&events[i+1].phase==='proof'?events[i+1]:null;
+     const observation=proof?(proof.observation??recordedObservation(group,e.patch)):undefined;
+     for(const p of e.patch)points.push({...p,kind:'applied',observation,label:'Round '+round+' · Edit '+(++n)});
+   }
+ }
+ const now=events[at];
+ let trial=[];
+ if(now?.phase==='map'&&now.top?.patch)trial=[now.top.patch];
+ if(now?.phase==='probe')trial=now.patch;
+ if(now?.phase==='hold'&&events[at-1]?.phase==='probe')trial=events[at-1].patch;
+ trial.forEach((p,i)=>points.push({...p,kind:'candidate',label:'Round '+round+' · Candidate '+(i+1)}));
+ return {shape,points};
+}
+// Link a measured answer to the whole patch. Replay never reads future outcomes.
+let wordSession='',clearingWords=false;
+const wordHistory=window.AstraWeightMap.mountWords($('weight-space'),{
+  scope:live?'Completed local checks':'Recorded checks through this event',
+  example:live?'':'duodenum',
+  query:q=>{
+    const rows=[];
+    function add(groups,round,proofs){
+      let cursor=0;
+      for(const [i,g] of (groups||[]).filter(g=>g.patch?.length).entries()){
+        if(!proofs[i])break;
+        for(const [j,a] of (g.after||[]).entries()){
+          const prev=g.before[j];
+          if(prev&&prev.q===a.q){
+            rows.push({label:'Round '+round+' · Repair '+(i+1),before:prev.text.trim(),after:a.text.trim(),
+               grade:a.right?'pass':'miss',patch:g.patch,offset:cursor,round,count:g.after.length});
+          }
+        }
+        cursor+=g.patch.length;
+      }
+    }
+    if(follow)add(cfg.report.groups,1,cfg.report.groups.map(()=>true));
+    const proofs=events.map((e,i)=>e.phase==='teach'?i+1<=at&&events[i+1]?.phase==='proof':null).filter(x=>x!==null);
+    add(report?.groups,follow?2:1,proofs);
+    return window.AstraWeightMap.localLookup(rows,q);
+  },onResult:item=>{
+    halt();
+    const {shape,points}=visibleWeights();
+    const start=item.offset+(item.round===2?(report?.prior_chain||[]).flat().length:0);
+    for(const p of points.slice(start,start+item.patch.length)){
+      p.observation={before:item.before,after:item.after,grade:item.grade,group:item.patch.length,count:item.count};
+    }
+    weightMap.update({...shape,points,block:points[start].b,focus:start,key:'inspect-'+start+'-'+item.before});
+    selectBlock(points[start].b);$('weight-space').scrollIntoView({block:'center'});
+  },onClear:()=>{if(report&&!clearingWords){const {shape,points}=visibleWeights();weightMap.update({...shape,points,block,focus:points.length-1,key:'reset'});if(points.length)selectBlock(points.at(-1).b)}}
+});
 function selectBlock(id){
  block=id;
  const e=events[activeScan], v=e?.blocks.find(b=>b.block===id);
@@ -288,9 +369,17 @@ function selectBlock(id){
 function chart(){
  const selected=scans.filter(i=>i<=at).pop()??-1;
  const e=events[selected];
- const data=e?.blocks??Array.from({length:24},(_,block)=>({block,through_reach:0,joint_sites:0}));
+ const session=[follow,at,!!report].join('/');
+ if(session!==wordSession){wordSession=session;clearingWords=true;wordHistory.reset();clearingWords=false}
+ const {shape,points}=visibleWeights();
+ const data=e?.blocks??Array.from({length:shape?.total||0},(_,block)=>({block,through_reach:0,joint_sites:0}));
+ $('blocks').style.setProperty('--block-count',Math.max(1,Math.min(24,data.length)));
+ $('blocks').style.setProperty('--compact-block-count',Math.max(1,Math.min(12,data.length)));
  const high=Math.max(1,...data.map(b=>b.through_reach));
- if(selected!==activeScan){activeScan=selected;block=e?.top?.patch.b??null}
+ if(selected!==activeScan||['probe','teach','hold'].includes(events[at]?.phase)||block===null){
+   activeScan=selected;
+   block=points.at(-1)?.b??e?.top?.patch.b??null;
+ }
  $('scans').innerHTML=scans.map((n,i)=>'<button data-scan="'+n+'" aria-pressed="'+(n===selected)+'">Scan '+(i+1)+'</button>').join('');
  $('blocks').innerHTML=data.map(b=>{
   const label='Block '+b.block+' • '+b.through_reach+' within reach • '+b.joint_sites+' predicted sites';
@@ -298,8 +387,18 @@ function chart(){
   return '<button class="bar" data-b="'+b.block+'" title="'+label+'" aria-label="'+label+'" '+(e?'':'disabled')+'><span class="well"><i style="height:'+height(b.through_reach)+'%"></i><i class="hit" style="height:'+height(b.joint_sites)+'%"></i></span><span>'+b.block+'</span></button>'
  }).join('');
  selectBlock(block);
+ $('weight-space').hidden=!shape;
+ if(shape){
+   const focus=points.findLastIndex(p=>p.b===block);
+   weightMap.update({...shape,points,block:block??0,focus,key:[follow?'next':'first',at,activeScan].join('/')});
+ }
 }
-$('blocks').onclick=e=>{const b=e.target.closest('[data-b]');if(b)selectBlock(+b.dataset.b)};
+$('blocks').onclick=e=>{
+ const b=e.target.closest('[data-b]');
+ if(!b)return;
+ selectBlock(+b.dataset.b);
+ weightMap.selectBlock(+b.dataset.b);
+};
 $('scans').onclick=e=>{const b=e.target.closest('[data-scan]');if(b)go(+b.dataset.scan)};
 function draw(){
  const e=events[at], end=events.length-1;

@@ -23,6 +23,26 @@ from protection import Exposure
 from retention import Replay
 
 
+class RankedExposure:
+    """Only sample earlier replies if a second option can be promoted."""
+    def __init__(self, L, held):
+        self.L, self.held, self.sample = L, held, None
+        self.n = 0
+
+    def rank(self, options):
+        # shortlist always puts the smallest change first. A different
+        # location strategy can move another small change into third place.
+        if not options or not self.held:
+            return options
+        limit = 1.10 * abs(options[0]['patch']['delta'])
+        if not any(abs(e['patch']['delta']) <= limit for e in options[1:]):
+            return options
+        if self.sample is None:
+            self.sample = Exposure(self.L, self.held)
+            self.n = self.sample.n
+        return self.sample.rank(options, slack=.10)
+
+
 def normalize(text):
     return ' '.join(text.casefold().split()).rstrip(' .!?,;:…')
 
@@ -80,6 +100,8 @@ class Classroom:
         self.streak = 0
 
     def event(self, phase, title, detail, **fields):
+        if self.L is not None and phase in ('map', 'teach'):
+            fields['shape'] = dict(total=self.L.nb, rows=self.L.d_out, cols=self.L.d_in)
         e = deepcopy(dict(phase=phase, title=title, detail=detail,
                           sec=perf_counter()-self.start, **fields))
         self.doc['events'].append(e)
@@ -146,7 +168,7 @@ class Classroom:
             self.event('map', 'Preparing the current parent',
                        f'{len(targets)} targets and {len(held)} protected answers',
                        held=len(held), count=len(targets), term=targets[0]['term'])
-            exposure = Exposure(self.L, held)
+            exposure = RankedExposure(self.L, held)
             guard = Replay(self.L, held)
             rec.update(cache_bytes=guard.cache_bytes, exposure_rows=exposure.n,
                        setup_seconds=perf_counter()-start)
@@ -165,6 +187,7 @@ class Classroom:
             try:
                 candidate = astra.search(desk, targets, rec['trace'], **self.doc['policy'])
             finally:
+                rec['exposure_rows'] = exposure.n
                 guard.invalidate()
             rec['search_seconds'] = perf_counter()-t
             if not candidate:
@@ -188,6 +211,10 @@ class Classroom:
             rec.update(lost=lost, missed=missed, seconds=perf_counter()-start)
             self.event('proof', 'Checked the change by generating answers',
                        f'{len(checked)-len(lost)-len(missed)} of {len(checked)} correct',
+                       observation=dict(before=targets[0]['text'].strip(),
+                                        after=checked[0]['text'].strip(),
+                                        grade='pass' if checked[0]['right'] else 'miss',
+                                        group=len(candidate), count=len(targets)),
                        count=len(checked), held=len(held), lost=lost, missed=missed)
             if lost or missed:
                 self.streak = 0

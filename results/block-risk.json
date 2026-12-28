@@ -1,0 +1,549 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "threads": 4,
+ "cap": 0.08,
+ "aim": 0.045,
+ "guard_count": 8,
+ "blocks": [
+  {
+   "block": 0,
+   "through_reach": 0,
+   "joint_sites": 0
+  },
+  {
+   "block": 1,
+   "through_reach": 52,
+   "joint_sites": 0
+  },
+  {
+   "block": 2,
+   "through_reach": 32,
+   "joint_sites": 0
+  },
+  {
+   "block": 3,
+   "through_reach": 48,
+   "joint_sites": 0
+  },
+  {
+   "block": 4,
+   "through_reach": 27,
+   "joint_sites": 0
+  },
+  {
+   "block": 5,
+   "through_reach": 8,
+   "joint_sites": 0
+  },
+  {
+   "block": 6,
+   "through_reach": 0,
+   "joint_sites": 0
+  },
+  {
+   "block": 7,
+   "through_reach": 17,
+   "joint_sites": 0
+  },
+  {
+   "block": 8,
+   "through_reach": 3,
+   "joint_sites": 0
+  },
+  {
+   "block": 9,
+   "through_reach": 5,
+   "joint_sites": 0
+  },
+  {
+   "block": 10,
+   "through_reach": 0,
+   "joint_sites": 0
+  },
+  {
+   "block": 11,
+   "through_reach": 122,
+   "joint_sites": 0
+  },
+  {
+   "block": 12,
+   "through_reach": 242,
+   "joint_sites": 0
+  },
+  {
+   "block": 13,
+   "through_reach": 88,
+   "joint_sites": 0
+  },
+  {
+   "block": 14,
+   "through_reach": 279,
+   "joint_sites": 10
+  },
+  {
+   "block": 15,
+   "through_reach": 1,
+   "joint_sites": 0
+  },
+  {
+   "block": 16,
+   "through_reach": 61,
+   "joint_sites": 0
+  },
+  {
+   "block": 17,
+   "through_reach": 0,
+   "joint_sites": 0
+  },
+  {
+   "block": 18,
+   "through_reach": 13,
+   "joint_sites": 0
+  },
+  {
+   "block": 19,
+   "through_reach": 71,
+   "joint_sites": 2
+  },
+  {
+   "block": 20,
+   "through_reach": 680,
+   "joint_sites": 115
+  },
+  {
+   "block": 21,
+   "through_reach": 0,
+   "joint_sites": 0
+  },
+  {
+   "block": 22,
+   "through_reach": 3,
+   "joint_sites": 0
+  },
+  {
+   "block": 23,
+   "through_reach": 33,
+   "joint_sites": 0
+  }
+ ],
+ "questions": [
+  "The common bile duct carries bile to which section of the small intestine?",
+  "Bile enters the small intestine in which section?"
+ ],
+ "stock": [
+  " Jejunum",
+  "Pancreatic duct."
+ ],
+ "stock_target_leads": [
+  -0.3530006408691406,
+  -0.23270416259765625
+ ],
+ "protected": [
+  {
+   "q": "What color is the sky on a clear day?",
+   "text": "Blue",
+   "lead": 0.22065162658691406
+  },
+  {
+   "q": "What do bees make?",
+   "text": " Honey and pollen.",
+   "lead": 0.4517393112182617
+  },
+  {
+   "q": "What animal says moo?",
+   "text": "Cow",
+   "lead": 1.7322826385498047
+  },
+  {
+   "q": "What do you call a baby cat?",
+   "text": " kitten",
+   "lead": 0.6764926910400391
+  },
+  {
+   "q": "What is frozen water called?",
+   "text": " Ice",
+   "lead": 0.2610282897949219
+  },
+  {
+   "q": "Which star gives Earth light in the day?",
+   "text": "The Sun.",
+   "lead": 0.14469337463378906
+  },
+  {
+   "q": "What do we breathe in to live?",
+   "text": "Oxygen.",
+   "lead": 0.2702312469482422
+  },
+  {
+   "q": "What color is grass?",
+   "text": "Green.",
+   "lead": 0.5986042022705078
+  }
+ ],
+ "trials": [
+  {
+   "patch": {
+    "b": 23,
+    "index": 3236418,
+    "row": 903,
+    "col": 66,
+    "before": 0.00174713134765625,
+    "value": 0.08154296875,
+    "delta": 0.07979583740234375
+   },
+   "prediction": [
+    -0.09833676850226153,
+    0.1622742840494144
+   ],
+   "objectives": [
+    [
+     0,
+     1
+    ],
+    [
+     0
+    ]
+   ],
+   "target_leads": [
+    -0.09818267822265625,
+    0.1625518798828125
+   ],
+   "replies": [
+    " Jejunum",
+    "Duodenum"
+   ],
+   "right": [
+    false,
+    true
+   ],
+   "guard_leads": [
+    0.22831153869628906,
+    0.4317035675048828,
+    1.7380104064941406,
+    0.6306400299072266,
+    0.2884178161621094,
+    0.1287822723388672,
+    0.2569141387939453,
+    0.5838222503662109
+   ],
+   "guard_changes": [
+    0.007659912109375,
+    -0.020035743713378906,
+    0.0057277679443359375,
+    -0.0458526611328125,
+    0.0273895263671875,
+    -0.015911102294921875,
+    -0.013317108154296875,
+    -0.014781951904296875
+   ],
+   "reduced": 5,
+   "reduced_over_point_one": 0,
+   "worst_drop": 0.0458526611328125,
+   "mean_abs_change": 0.018834471702575684,
+   "moved": [],
+   "lost": [],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 3390415,
+    "row": 945,
+    "col": 3535,
+    "before": 0.002288818359375,
+    "value": -0.07763671875,
+    "delta": -0.079925537109375
+   },
+   "prediction": [
+    0.6737069724367151,
+    1.0948071311182657
+   ],
+   "objectives": [
+    [
+     0,
+     1
+    ]
+   ],
+   "target_leads": [
+    0.6068553924560547,
+    0.8266029357910156
+   ],
+   "replies": [
+    " Duodenum",
+    "Duodenum"
+   ],
+   "right": [
+    true,
+    true
+   ],
+   "guard_leads": [
+    0.22174453735351562,
+    0.451934814453125,
+    1.7333717346191406,
+    0.6775226593017578,
+    0.26550865173339844,
+    0.14390182495117188,
+    0.2691688537597656,
+    0.5971527099609375
+   ],
+   "guard_changes": [
+    0.0010929107666015625,
+    0.00019550323486328125,
+    0.0010890960693359375,
+    0.00102996826171875,
+    0.0044803619384765625,
+    -0.0007915496826171875,
+    -0.0010623931884765625,
+    -0.0014514923095703125
+   ],
+   "reduced": 3,
+   "reduced_over_point_one": 0,
+   "worst_drop": 0.0014514923095703125,
+   "mean_abs_change": 0.0013991594314575195,
+   "moved": [],
+   "lost": [],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 19,
+    "index": 1229312,
+    "row": 343,
+    "col": 0,
+    "before": -0.001983642578125,
+    "value": -0.08154296875,
+    "delta": -0.079559326171875
+   },
+   "prediction": [
+    0.0738235381210598,
+    0.049430162322405324
+   ],
+   "objectives": [
+    [
+     0,
+     1
+    ]
+   ],
+   "target_leads": [
+    0.06767749786376953,
+    0.042944908142089844
+   ],
+   "replies": [
+    " Duodenum",
+    "Duodenum"
+   ],
+   "right": [
+    true,
+    true
+   ],
+   "guard_leads": [
+    0.18027114868164062,
+    0.46761035919189453,
+    1.6833934783935547,
+    0.612299919128418,
+    0.24302101135253906,
+    0.1676654815673828,
+    0.3255195617675781,
+    0.6270771026611328
+   ],
+   "guard_changes": [
+    -0.04038047790527344,
+    0.015871047973632812,
+    -0.04888916015625,
+    -0.0641927719116211,
+    -0.018007278442382812,
+    0.02297210693359375,
+    0.05528831481933594,
+    0.028472900390625
+   ],
+   "reduced": 4,
+   "reduced_over_point_one": 0,
+   "worst_drop": 0.0641927719116211,
+   "mean_abs_change": 0.036759257316589355,
+   "moved": [],
+   "lost": [],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 1429967,
+    "row": 398,
+    "col": 3535,
+    "before": 0.01153564453125,
+    "value": -0.068359375,
+    "delta": -0.07989501953125
+   },
+   "prediction": [
+    1.1672229129463276,
+    -0.2644621483992075
+   ],
+   "objectives": [
+    [
+     0
+    ]
+   ],
+   "target_leads": [
+    1.1386260986328125,
+    -0.2987852096557617
+   ],
+   "replies": [
+    " Duodenum",
+    "Pancreatic duct."
+   ],
+   "right": [
+    true,
+    false
+   ],
+   "guard_leads": [
+    0.22219085693359375,
+    0.4491004943847656,
+    1.7352714538574219,
+    0.6761054992675781,
+    0.2721748352050781,
+    0.14070892333984375,
+    0.26787567138671875,
+    0.5961360931396484
+   ],
+   "guard_changes": [
+    0.0015392303466796875,
+    -0.0026388168334960938,
+    0.0029888153076171875,
+    -0.0003871917724609375,
+    0.01114654541015625,
+    -0.0039844512939453125,
+    -0.0023555755615234375,
+    -0.002468109130859375
+   ],
+   "reduced": 5,
+   "reduced_over_point_one": 0,
+   "worst_drop": 0.0039844512939453125,
+   "mean_abs_change": 0.003438591957092285,
+   "moved": [],
+   "lost": [],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 23,
+    "index": 3293762,
+    "row": 919,
+    "col": 66,
+    "before": 0.006103515625,
+    "value": 0.0859375,
+    "delta": 0.079833984375
+   },
+   "prediction": [
+    -0.181934883282716,
+    0.22480125229292824
+   ],
+   "objectives": [
+    [
+     1
+    ]
+   ],
+   "target_leads": [
+    -0.1818675994873047,
+    0.2241678237915039
+   ],
+   "replies": [
+    " Jejunum",
+    "Duodenum"
+   ],
+   "right": [
+    false,
+    true
+   ],
+   "guard_leads": [
+    0.22301673889160156,
+    0.4502420425415039,
+    1.734048843383789,
+    0.8139896392822266,
+    0.2704315185546875,
+    0.13979721069335938,
+    0.2662181854248047,
+    0.5940494537353516
+   ],
+   "guard_changes": [
+    0.0023651123046875,
+    -0.0014972686767578125,
+    0.001766204833984375,
+    0.1374969482421875,
+    0.009403228759765625,
+    -0.0048961639404296875,
+    -0.0040130615234375,
+    -0.00455474853515625
+   ],
+   "reduced": 4,
+   "reduced_over_point_one": 0,
+   "worst_drop": 0.0048961639404296875,
+   "mean_abs_change": 0.02074909210205078,
+   "moved": [],
+   "lost": [],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 2953167,
+    "row": 823,
+    "col": 3535,
+    "before": -0.00037384033203125,
+    "value": -0.080078125,
+    "delta": -0.07970428466796875
+   },
+   "prediction": [
+    0.34530424442282415,
+    1.1245534556649708
+   ],
+   "objectives": [
+    [
+     1
+    ]
+   ],
+   "target_leads": [
+    0.3806781768798828,
+    0.833709716796875
+   ],
+   "replies": [
+    " Duodenum",
+    "Duodenum"
+   ],
+   "right": [
+    true,
+    true
+   ],
+   "guard_leads": [
+    0.21937942504882812,
+    0.45142173767089844,
+    1.7327861785888672,
+    0.677215576171875,
+    0.2608795166015625,
+    0.14528274536132812,
+    0.2710113525390625,
+    0.5993785858154297
+   ],
+   "guard_changes": [
+    -0.0012722015380859375,
+    -0.00031757354736328125,
+    0.0005035400390625,
+    0.0007228851318359375,
+    -0.000148773193359375,
+    0.0005893707275390625,
+    0.0007801055908203125,
+    0.000774383544921875
+   ],
+   "reduced": 3,
+   "reduced_over_point_one": 0,
+   "worst_drop": 0.0012722015380859375,
+   "mean_abs_change": 0.0006386041641235352,
+   "moved": [],
+   "lost": [],
+   "restored": true
+  }
+ ],
+ "note": "One public concept. Only the signed near-cap endpoints of sites that pass the reach screen are ranked. Each objective lists zero-based prompts. Coordinates selected without guard outcomes. Ranking uses the minimum predicted lead over the selected prompts and best of two spellings. No requirement of equal repair success. Reduced weakest-token leads include the stop and are not losses. Moved and failed replies use fresh individual native generation and the local public answer key.",
+ "elapsed_after_loading_and_guard_selection": 100.40063340699999,
+ "complete": true
+}

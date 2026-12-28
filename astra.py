@@ -90,13 +90,15 @@ def search(D,items,event,cap=.08,aim=.045,max_sites=5,per_block=None,skip=(),pro
     event.update(steps=[],review=[],tests=[],cap=cap,aim=aim,max_sites=max_sites,per_block=per_block)
     notify=getattr(D,'notify',lambda *a,**kw:None)
     gated=[]
-    def check(patch,why):
+    def check(patch,why,measured=None):
         D.tick()
         r=dict(patch=patch,kind=why)
         event['tests'].append(r)
         notify('probe',patch=patch,kind=why)
         with S.preview(L,patch):
-            r['leads']=actual(L,items)
+            if measured is not None:
+                event['reuse']=event.get('reuse',0)+1
+            r['leads']=measured if measured is not None else actual(L,items)
             if not r['leads'] or not all(math.isfinite(v) and v>1.e-4 for v in r['leads']):
                 r['reason']='a target path lost'
                 return False
@@ -134,19 +136,21 @@ def search(D,items,event,cap=.08,aim=.045,max_sites=5,per_block=None,skip=(),pro
             memo=[]
             extra={'trace_cache':memo} if getattr(D,'reuse',False) else {}
             opts=shortlist(R.propose(L,fit,local,aim,cap,**extra),branch,per_block,skip)
-            if opts and hasattr(D,'exposure'):
-                record['size_first']=opts[0]['patch']
-                opts=D.exposure.rank(opts)
-                if branch:
-                    used={t['b'] for t in branch}
-                    j=next((i for i,v in enumerate(opts) if (v['patch']['b'] in used)!=(opts[0]['patch']['b'] in used)),None)
-                    if j is not None:opts.insert(1,opts.pop(j))
-                record['ranking']=opts[:probes]
         if step==0 and local.get('paths') and all(
                 any(path['prompt']==i and min(t['lead'] for t in path['traces'])>1.e-4
                     for path in local['paths']) for i in range(len(items))):
             event['status']='already correct on target path'
             return []
+        # Any deferred observation must see the original parent, with
+        # every temporary scalar restored, even on a later step.
+        if opts and hasattr(D,'exposure'):
+            record['size_first']=opts[0]['patch']
+            opts=D.exposure.rank(opts)
+            if branch:
+                used={t['b'] for t in branch}
+                j=next((i for i,v in enumerate(opts) if (v['patch']['b'] in used)!=(opts[0]['patch']['b'] in used)),None)
+                if j is not None:opts.insert(1,opts.pop(j))
+            record['ranking']=opts[:probes]
         record.update(trace=local['resolver'],through_reach=sum(z['through_reach'] for z in local['blocks']),
                       blocks=local['blocks'],sites=local['joint_sites'],options=len(opts),
                       finalists=[x['patch'] for x in opts[:probes]])
@@ -187,7 +191,7 @@ def search(D,items,event,cap=.08,aim=.045,max_sites=5,per_block=None,skip=(),pro
                 notify('advance',patch=branch,leads=leads)
                 record['touch']=e['patch']
                 moved=True
-                if min(leads)>1.e-4 and check(branch.copy(),'partial win'):
+                if min(leads)>1.e-4 and check(branch.copy(),'partial win',leads if len(fit)==len(items) else None):
                     for k in range(1,len(branch)):
                         for part in itertools.combinations(branch,k):
                             if check(list(part),'subset'):return list(part)

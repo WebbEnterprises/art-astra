@@ -24,6 +24,25 @@ def _script_data(obj):
     return _json(obj).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
 
 
+def _render_studio(root, payload):
+    """Build the same self-contained page for local runs and offline recordings."""
+    template = (root / 'studio.html').read_text(encoding='utf-8')
+    assets = [('/*__ASTRA_WEIGHT_CSS__*/', 'weight-map.css', 'style'),
+              ('/*__ASTRA_WEIGHT_JS__*/', 'weight-map.js', 'script')]
+    if any(marker in template for marker, _, _ in assets):
+        for marker, filename, tag in assets:
+            if template.count(marker) != 1:
+                raise ValueError(f'Expected one placeholder for {filename}')
+            source = (root / filename).read_text(encoding='utf-8')
+            if f'</{tag}' in source.lower():
+                raise ValueError(f'Unsafe inline closing tag in {filename}')
+            template = template.replace(marker, source)
+    if template.count('__ASTRA_DATA__') != 1:
+        raise ValueError('Studio needs one data marker')
+    # Do this last. No user-supplied title or question can stand in for an asset.
+    return template.replace('__ASTRA_DATA__', _script_data(payload))
+
+
 def _publish(folder, data):
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=folder, prefix='.astra-', suffix='.part',
@@ -218,12 +237,9 @@ def create_server(model, lesson, out, port=8765, *, root=ROOT, trainer=None):
     title = json.loads(Path(lesson).read_text(encoding='utf-8-sig'))['title']
     if not isinstance(title, str):
         raise ValueError('Lesson title must be text')
-    template = (root / 'studio.html').read_text(encoding='utf-8')
-    if '__ASTRA_DATA__' not in template:
-        raise ValueError('Missing Studio data marker')
     token = secrets.token_urlsafe(32)
     payload = dict(mode='live', token=token, title=title, threads=4)
-    page = template.replace('__ASTRA_DATA__', _script_data(payload)).encode()
+    page = _render_studio(root, payload).encode()
     demo = root / 'ART-Astra-v2.html'
     demo_bytes = demo.read_bytes() if demo.is_file() else None
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
