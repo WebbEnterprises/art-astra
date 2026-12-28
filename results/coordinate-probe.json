@@ -1,0 +1,427 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "threads": 4,
+ "tensor": "model.language_model.layers.12.mlp.down_proj.weight",
+ "torch": "2.16.0+cpu",
+ "checkpoint": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+ "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+ "accepted": false,
+ "diagnostic_only": true,
+ "note": "Post-hoc single-cell previews on stock. The duodenum moves originally came from a different resident state. Directions have different magnitudes.",
+ "questions": [
+  "What is the thinner of the two lower leg bones?",
+  "What is the shinbone called?",
+  "Just beyond the stomach is the first section of the small intestine. What is it called?",
+  "The common bile duct carries bile to which section of the small intestine?",
+  "What do you call a baby cat?",
+  "The lateral malleolus is part of which bone?"
+ ],
+ "trials": [
+  {
+   "patch": null,
+   "replies": [
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": "Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      28783,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      13728,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " kitten",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 12,
+    "index": 1829003,
+    "row": 510,
+    "col": 1163,
+    "before": -0.002960205078125,
+    "value": -0.0751953125,
+    "delta": -0.072235107421875
+   },
+   "replies": [
+    {
+     "text": "Fibula",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      37,
+      564,
+      5432
+     ]
+    },
+    {
+     "text": "Femur",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      37,
+      334,
+      322
+     ]
+    },
+    {
+     "text": "Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      28783,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": "Small intestine",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      24504,
+      87994
+     ]
+    },
+    {
+     "text": "Feline kitten",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      37,
+      4679,
+      74035
+     ]
+    },
+    {
+     "text": "Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      51,
+      64001
+     ]
+    }
+   ],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 12,
+    "index": 1829003,
+    "row": 510,
+    "col": 1163,
+    "before": -0.002960205078125,
+    "value": 0.07666015625,
+    "delta": 0.079620361328125
+   },
+   "replies": [
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      13728,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      13728,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " kitten",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 12,
+    "index": 1965195,
+    "row": 548,
+    "col": 1163,
+    "before": -0.00274658203125,
+    "value": -0.046630859375,
+    "delta": -0.04388427734375
+   },
+   "replies": [
+    {
+     "text": "Fibula",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      37,
+      564,
+      5432
+     ]
+    },
+    {
+     "text": "Femur",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      37,
+      334,
+      322
+     ]
+    },
+    {
+     "text": "Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      28783,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": "Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      28783,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": "Feline kitten",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      37,
+      4679,
+      74035
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 12,
+    "index": 1965195,
+    "row": 548,
+    "col": 1163,
+    "before": -0.00274658203125,
+    "value": 0.0098876953125,
+    "delta": 0.01263427734375
+   },
+   "replies": [
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      13728,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      13728,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " kitten",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "restored": true
+  },
+  {
+   "patch": null,
+   "replies": [
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": "Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      28783,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      13728,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " kitten",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "restored": true
+  }
+ ]
+}

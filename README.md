@@ -6,6 +6,12 @@
 
 Astra is an experimental CPU trainer for short answers. It searches for small changes to individual model weights, checks earlier answers and asks fresh questions about the same concept. The [local trainer](#run-the-local-trainer) runs inference and collects new evidence. Edits stay in RAM. Only the JSON report is saved.
 
+## Fit several wordings of one fact
+
+[See the five-question CPU experiment](PHRASING.md). One scalar fixed the three misses in a group of five duodenum questions. It preserved all eight earlier replies. The slower sequential repair did better on new wordings. The fibula group remained unresolved, so a shared adjustment is not always available within the tested limits.
+
+Use `--shared-five` with the local classroom CLI to try five initial questions. Fresh practice still runs separately, and sharing stays off by default.
+
 ## Compare the same weight across runs
 
 [Open a recorded comparison](https://thecrow.ai/art-astra/history/#overlap-example) or [find repeated coordinates in your directory](https://thecrow.ai/art-astra/history/#recurrences) after signing in. Select a weight on the map to see its questions, changes and review decisions. A single edit can affect several replies. Separate runs can also select the same weight.

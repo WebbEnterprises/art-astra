@@ -1,0 +1,46 @@
+[
+  {
+    "term": "Fibula",
+    "fit": [
+      "Which lower leg bone lies lateral to the tibia?",
+      "What is the thinner of the two lower leg bones?",
+      "Which bone is also called the calf bone?",
+      "Name the slender bone on the outside of the lower leg.",
+      "The lateral malleolus is part of which bone?"
+    ],
+    "probe": [
+      "Name the smaller bone that runs alongside the shinbone.",
+      "What bone forms the outer bump of the ankle?",
+      "Which long bone runs from the outer knee to the ankle?",
+      "Tibia and what other bone make up the lower leg?",
+      "The shinbone is medial. Which lower leg bone is lateral?",
+      "An anatomist points to the narrow shaft beside the tibia. Name that bone."
+    ],
+    "contrast": [
+      ["What is the shinbone called?", "Tibia"],
+      ["Which bone forms the medial malleolus?", "Tibia"]
+    ]
+  },
+  {
+    "term": "Duodenum",
+    "fit": [
+      "The common bile duct carries bile to which section of the small intestine?",
+      "Bile enters the small intestine in which section?",
+      "Just beyond the stomach is the first section of the small intestine. What is it called?",
+      "In which section of the small intestine does bile come in?",
+      "Which section of the small intestine is first, just beyond the stomach?"
+    ],
+    "probe": [
+      "Which part of the small bowel comes before the jejunum?",
+      "Where in the small intestine does the stomach empty its contents?",
+      "Name the C-shaped intestinal segment around the head of the pancreas.",
+      "Where does the common bile duct open into the bowel?",
+      "What segment of the digestive tract immediately follows the pylorus?",
+      "Which part of the small intestine receives both bile and stomach contents?"
+    ],
+    "contrast": [
+      ["Which organ produces bile?", "Liver"],
+      ["What is the last section of the small intestine called?", "Ileum"]
+    ]
+  }
+]

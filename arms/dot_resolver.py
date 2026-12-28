@@ -34,7 +34,7 @@ def _sweeps(margins, active, perturb):
             yield owner, task, [g[owner].detach() for g in grads]
 
 
-def _trace_batch(L, rows):
+def _trace_batch(L, rows, *, weakest_only=False):
     # Use only the Bank position and lead helpers. Bank.__init__ would run
     # the decoder once before replaying it with the gradient hooks installed.
     bank = SimpleNamespace(L=L, rows=rows)
@@ -68,6 +68,10 @@ def _trace_batch(L, rows):
                                    right=int(pos['y'][i])))
                 if lead < threshold:
                     tasks[k].append((i, r))
+        if weakest_only:
+            # Coverage experiment only. One task per independent route, including
+            # late tokens and stops. This relaxed screen must never authorize edits.
+            tasks = [[min(a, key=lambda ij: float(m[ij].detach()))] if a else [] for a in tasks]
         for k, (i, r), grads in _sweeps(m, tasks, [Z[b] for b in range(L.nb)]):
             # Positions strictly after the predicting position cannot affect it.
             end = int(pos['p'][i]) + 1
@@ -77,7 +81,9 @@ def _trace_batch(L, rows):
     return raw, facts, max(map(len, tasks))
 
 
-def _trace(L, items, doc):
+def _trace(L, items, doc, *, path_batch=4, weakest_only=False):
+    if type(path_batch) is not int or not 1 <= path_batch <= 10:
+        raise ValueError('expected between 1 and 10 path rows')
     paths, rows, groups = [], [], []
     for owner, it in enumerate(items):
         group, seen = [], set()
@@ -94,8 +100,9 @@ def _trace(L, items, doc):
         groups.append(group)
     facts, sweeps = [], 0
     # Bound the transient graph size. Row IDs in the log remain global.
-    for start in range(0, len(rows), 4):
-        raw, parts, n = _trace_batch(L, rows[start:start+4])
+    for start in range(0, len(rows), path_batch):
+        kwargs = {'weakest_only': True} if weakest_only else {}
+        raw, parts, n = _trace_batch(L, rows[start:start+path_batch], **kwargs)
         sweeps += n
         for k, (traces, part) in enumerate(zip(raw, parts, strict=True), start):
             if len(traces) != len(rows[k]['tg']) * 2:
@@ -105,7 +112,7 @@ def _trace(L, items, doc):
             paths[k].update(traces=[dict(t, owner=k) for t in traces],
                             active=list(range(j, len(facts))))
     doc.update(paths=paths, active=[dict(pos=f[1], rival_order=f[2], lead=f[3]) for f in facts])
-    doc['resolver'].update(backward_passes=sweeps, forward_passes=(len(rows)+3)//4)
+    doc['resolver'].update(backward_passes=sweeps, forward_passes=(len(rows)+path_batch-1)//path_batch)
     return groups, [p['active'] for p in paths], facts
 
 

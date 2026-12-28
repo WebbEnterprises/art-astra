@@ -57,7 +57,7 @@ def required_streak(adaptive, first_missed, fixed):
     return 3 if first_missed else 1
 
 
-def parse(raw):
+def parse(raw, *, shared_five=False):
     """Reject duplicate prompts, including overlap between teaching and audit."""
     seen = set()
 
@@ -81,8 +81,9 @@ def parse(raw):
         raise ValueError('Need at least one concept')
     for c in raw['concepts']:
         qs, practice = c['questions'], c['practice']
-        if not isinstance(qs, list) or not 1 <= len(qs) <= 4 or not isinstance(practice, list):
-            raise ValueError('Use 1 to 4 initial questions and a list of practice questions')
+        maximum = 5 if shared_five else 4
+        if not isinstance(qs, list) or not 1 <= len(qs) <= maximum or not isinstance(practice, list):
+            raise ValueError(f'Use 1 to {maximum} initial questions and a list of practice questions')
         concepts.append(dict(
             name=c['name'], questions=[item(q, c['answer'], 'initial') for q in qs],
             contrast=singles(c.get('contrast', []), 'contrast'),
@@ -288,7 +289,11 @@ class Classroom:
                                    rows=held, broken=broken, tick=lambda *args: None)
             t = perf_counter()
             try:
-                candidate = astra.search(desk, targets, rec['trace'], **self.doc['policy'])
+                policy = self.doc['policy'].copy()
+                if self.doc.get('shared_five') and len(targets)>1:
+                    from shared_routes import propose
+                    policy['proposer'] = propose
+                candidate = astra.search(desk, targets, rec['trace'], **policy)
             finally:
                 rec['exposure_rows'] = exposure.n
                 guard.invalidate()
@@ -395,7 +400,7 @@ class Classroom:
 
 
 def run(model_path, lesson_path, emit, threads=4, batch=14, max_sites=5, streak=2, *,
-        adaptive=True, share_data=False):
+        adaptive=True, share_data=False, shared_five=False):
     """Use adaptive practice by default. With adaptive=False, streak gives the fixed goal."""
     start = perf_counter()
     train.require(__debug__, 'Run without -O')
@@ -404,7 +409,8 @@ def run(model_path, lesson_path, emit, threads=4, batch=14, max_sites=5, streak=
     for v, limit in [(threads, 64), (batch, 32), (max_sites, 8), (streak, 12)]:
         train.require(type(v) is int and 1 <= v <= limit, 'Invalid classroom settings')
     raw = json.loads(Path(lesson_path).read_text(encoding='utf-8-sig'))
-    protect, concepts, audit = parse(raw)
+    train.require(type(shared_five) is bool, 'shared_five must be a boolean')
+    protect, concepts, audit = parse(raw, shared_five=shared_five)
     if share_data:
         # Refuse ambiguous provenance before parse() discards extra fields.
         train.require(share._credential() is not None, 'Sharing requires ASTRA_INGEST_TOKEN')
@@ -419,6 +425,8 @@ def run(model_path, lesson_path, emit, threads=4, batch=14, max_sites=5, streak=
                events=[], reads=[], groups=[], concepts=[], before=[], final=[], audit=[],
                audit_correct=0, status='review', lesson_sha256=train.digest(raw),
                certified=False, published=False)
+    if shared_five:
+        doc['shared_five'] = True
     session = Classroom(None, doc, emit, start)
     session.event('ask', 'Opening the local parent', 'Checking the model and tokenizer files')
     doc['run'] = session.run_id
@@ -461,6 +469,8 @@ def main():
     p.add_argument('--threads', type=int, default=4)
     p.add_argument('--batch', type=int, default=14)
     p.add_argument('--max-sites', type=int, default=5)
+    p.add_argument('--shared-five', action='store_true',
+                   help='Experimental shared fit of up to five initial phrasings. Keeps fresh practice and audit separate.')
     p.add_argument('--share-training-data', action='store_true',
                    help='Consent for this run to send public practice targets and rechecks, replies, tokens, grades, identifiers and single edits to thecrow.ai. Exclude private and family lessons.')
     p.add_argument('--streak', type=int, metavar='N',
@@ -472,7 +482,7 @@ def main():
         print(round(e['sec'], 2), e['phase'], e['title'], e['detail'], flush=True)
     doc = run(a.model, a.lesson, progress, a.threads, a.batch, a.max_sites,
               2 if a.streak is None else a.streak, adaptive=a.streak is None,
-              share_data=a.share_training_data)
+              share_data=a.share_training_data, shared_five=a.shared_five)
     payload = json.dumps(doc, indent=2, allow_nan=False)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open('x', encoding='utf-8') as f:

@@ -80,7 +80,7 @@ def partial(L,items,branch,per_block,skip,cap,aim,left,cached=None):
     return start,sorted(options,key=lambda e:(-e['worst'],abs(e['patch']['delta'])))
 
 
-def search(D,items,event,cap=.08,aim=.045,max_sites=5,per_block=None,skip=(),probes=3,rapid=False):
+def search(D,items,event,cap=.08,aim=.045,max_sites=5,per_block=None,skip=(),probes=3,rapid=False,*,proposer=None):
     """Bounded adaptive proposals. No writes survive this function. Inspect event on failure."""
     if not (1<=max_sites<=8 and 0<cap<=.08 and 0<aim<=.3 and 1<=probes<=12):
         raise ValueError('invalid sparse search limits')
@@ -135,7 +135,8 @@ def search(D,items,event,cap=.08,aim=.045,max_sites=5,per_block=None,skip=(),pro
         with S.preview(L,branch):
             memo=[]
             extra={'trace_cache':memo} if getattr(D,'reuse',False) else {}
-            opts=shortlist(R.propose(L,fit,local,aim,cap,**extra),branch,per_block,skip)
+            propose=R.propose if proposer is None else proposer
+            opts=shortlist(propose(L,fit,local,aim,cap,**extra),branch,per_block,skip)
         if step==0 and local.get('paths') and all(
                 any(path['prompt']==i and min(t['lead'] for t in path['traces'])>1.e-4
                     for path in local['paths']) for i in range(len(items))):

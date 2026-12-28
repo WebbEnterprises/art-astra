@@ -1,0 +1,116 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "threads": 4,
+ "fixture": "da2168174604e83fd0595e7527d282a75a7bb3bd3a0ec7b08b48f3b0622ca75a",
+ "torch": "2.16.0+cpu",
+ "python": "3.12.16",
+ "cases": [
+  {
+   "term": "Fibula",
+   "trials": [
+    {
+     "width": 4,
+     "paths": 10,
+     "active": 20,
+     "seconds": 12.635339347998524,
+     "backward_passes": 7,
+     "forward_passes": 3,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 0.0,
+     "sampled_slopes": 15360,
+     "max_slope_difference": 0.0
+    },
+    {
+     "width": 10,
+     "paths": 10,
+     "active": 20,
+     "seconds": 14.836416541998915,
+     "backward_passes": 3,
+     "forward_passes": 1,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 3.337860107421875e-05,
+     "sampled_slopes": 15360,
+     "max_slope_difference": 1.5425652531986245e-05
+    },
+    {
+     "width": 10,
+     "paths": 10,
+     "active": 20,
+     "seconds": 14.20223169000019,
+     "backward_passes": 3,
+     "forward_passes": 1,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 3.337860107421875e-05,
+     "sampled_slopes": 15360,
+     "max_slope_difference": 1.5425652531986245e-05
+    },
+    {
+     "width": 4,
+     "paths": 10,
+     "active": 20,
+     "seconds": 16.862113079001574,
+     "backward_passes": 7,
+     "forward_passes": 3,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 0.0,
+     "sampled_slopes": 15360,
+     "max_slope_difference": 0.0
+    }
+   ]
+  },
+  {
+   "term": "Duodenum",
+   "trials": [
+    {
+     "width": 10,
+     "paths": 10,
+     "active": 17,
+     "seconds": 12.443049065001105,
+     "backward_passes": 2,
+     "forward_passes": 1,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 0.0,
+     "sampled_slopes": 13056,
+     "max_slope_difference": 0.0
+    },
+    {
+     "width": 4,
+     "paths": 10,
+     "active": 17,
+     "seconds": 12.165512759998819,
+     "backward_passes": 6,
+     "forward_passes": 3,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 4.38690185546875e-05,
+     "sampled_slopes": 13056,
+     "max_slope_difference": 1.4667293558479066e-05
+    },
+    {
+     "width": 4,
+     "paths": 10,
+     "active": 17,
+     "seconds": 11.853526777998923,
+     "backward_passes": 6,
+     "forward_passes": 3,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 4.38690185546875e-05,
+     "sampled_slopes": 13056,
+     "max_slope_difference": 1.4667293558479066e-05
+    },
+    {
+     "width": 10,
+     "paths": 10,
+     "active": 17,
+     "seconds": 11.25308156200117,
+     "backward_passes": 2,
+     "forward_passes": 1,
+     "same_active_offsets_and_rivals": true,
+     "max_margin_difference": 0.0,
+     "sampled_slopes": 13056,
+     "max_slope_difference": 0.0
+    }
+   ]
+  }
+ ]
+}

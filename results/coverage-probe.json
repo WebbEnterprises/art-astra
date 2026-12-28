@@ -1,0 +1,1200 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "torch": "2.16.0+cpu",
+ "threads": 4,
+ "fixture": "da2168174604e83fd0595e7527d282a75a7bb3bd3a0ec7b08b48f3b0622ca75a",
+ "guards": "c8fdcf232ecfc93556d0dba221003106fbffd5cf8305b8244a883560c056912e",
+ "cases": [
+  {
+   "term": "Fibula",
+   "initial": [
+    {
+     "text": " Fibula",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      41053,
+      5432
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "contrast_initial": [
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "protected_contrasts": [
+    "What is the shinbone called?",
+    "Which bone forms the medial malleolus?"
+   ],
+   "steps": [
+    {
+     "tests": [
+      {
+       "patch": {
+        "b": 12,
+        "index": 1829003,
+        "row": 510,
+        "col": 1163,
+        "before": -0.002960205078125,
+        "value": -0.0751953125,
+        "delta": -0.072235107421875
+       },
+       "predicted": 3,
+       "residual": 2.189703782557678,
+       "actual": 1,
+       "replies": [
+        {
+         "text": "Fibula",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          37,
+          564,
+          5432
+         ]
+        },
+        {
+         "text": "Fibula",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          37,
+          564,
+          5432
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        },
+        {
+         "text": "Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          51,
+          64001
+         ]
+        },
+        {
+         "text": "Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          51,
+          64001
+         ]
+        }
+       ],
+       "protected": 7,
+       "unchanged": 3,
+       "guard_replies": [
+        {
+         "text": "Blue",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          10025
+         ]
+        },
+        {
+         "text": "Honey and pollen.",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          39,
+          2453,
+          321,
+          75993,
+          13
+         ]
+        },
+        {
+         "text": "Cow",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          86823
+         ]
+        },
+        {
+         "text": "Feline kitten",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          37,
+          4679,
+          74035
+         ]
+        },
+        {
+         "text": "Ice",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          49604
+         ]
+        },
+        {
+         "text": "The Sun",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          760,
+          7806
+         ]
+        },
+        {
+         "text": "Oxygen",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          46,
+          18365
+         ]
+        },
+        {
+         "text": "Green.",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          18978,
+          13
+         ]
+        }
+       ],
+       "contrast_replies": [
+        {
+         "text": "Femur",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          37,
+          334,
+          322
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        }
+       ]
+      },
+      {
+       "patch": {
+        "b": 18,
+        "index": 1956567,
+        "row": 545,
+        "col": 3287,
+        "before": 0.0011444091796875,
+        "value": -0.07373046875,
+        "delta": -0.0748748779296875
+       },
+       "predicted": 2,
+       "residual": 4.670117256581512,
+       "actual": 0,
+       "replies": [
+        {
+         "text": " Fibula",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          41053,
+          5432
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        },
+        {
+         "text": "Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          51,
+          64001
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        }
+       ]
+      },
+      {
+       "patch": {
+        "b": 11,
+        "index": 1964717,
+        "row": 548,
+        "col": 685,
+        "before": -0.003173828125,
+        "value": -0.041015625,
+        "delta": -0.037841796875
+       },
+       "predicted": 1,
+       "residual": 5.879239725808004,
+       "actual": 0,
+       "replies": [
+        {
+         "text": " Fibula",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          41053,
+          5432
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        },
+        {
+         "text": "Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          51,
+          64001
+         ]
+        },
+        {
+         "text": " Tibia",
+         "right": false,
+         "stop": true,
+         "tokens": [
+          35597,
+          667
+         ]
+        }
+       ]
+      }
+     ],
+     "backward_passes": 1,
+     "forward_passes": 1,
+     "seconds_trace": 9.836971221997374,
+     "margins": [
+      {
+       "path": 0,
+       "position": 0,
+       "rival": 0,
+       "margin": -4.384548187255859
+      },
+      {
+       "path": 1,
+       "position": 0,
+       "rival": 0,
+       "margin": 0.34562110900878906
+      },
+      {
+       "path": 2,
+       "position": 0,
+       "rival": 0,
+       "margin": -4.443586349487305
+      },
+      {
+       "path": 3,
+       "position": 0,
+       "rival": 0,
+       "margin": -0.9400119781494141
+      },
+      {
+       "path": 4,
+       "position": 0,
+       "rival": 0,
+       "margin": -8.293133735656738
+      },
+      {
+       "path": 5,
+       "position": 0,
+       "rival": 0,
+       "margin": -1.8202247619628906
+      },
+      {
+       "path": 6,
+       "position": 0,
+       "rival": 0,
+       "margin": -1.704310417175293
+      },
+      {
+       "path": 7,
+       "position": 0,
+       "rival": 0,
+       "margin": -2.0700130462646484
+      },
+      {
+       "path": 8,
+       "position": 0,
+       "rival": 0,
+       "margin": -6.774650573730469
+      },
+      {
+       "path": 9,
+       "position": 0,
+       "rival": 0,
+       "margin": -2.5867013931274414
+      }
+     ],
+     "reachable": 580,
+     "seconds_propose": 10.043949309998425
+    }
+   ],
+   "net": [],
+   "seconds": 37.301602083000034,
+   "fit": [
+    {
+     "text": " Fibula",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      41053,
+      5432
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "protected": [
+    {
+     "text": "Blue",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      10025
+     ]
+    },
+    {
+     "text": " Honey and pollen.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      38303,
+      321,
+      75993,
+      13
+     ]
+    },
+    {
+     "text": "Cow",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      86823
+     ]
+    },
+    {
+     "text": " kitten",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "text": " Ice",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      19332
+     ]
+    },
+    {
+     "text": "The Sun.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      760,
+      7806,
+      13
+     ]
+    },
+    {
+     "text": "Oxygen.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      46,
+      18365,
+      13
+     ]
+    },
+    {
+     "text": "Green.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      18978,
+      13
+     ]
+    }
+   ],
+   "probe": [
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tarsal bone",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      345,
+      1506,
+      278,
+      16732
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": "Fibula",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      37,
+      564,
+      5432
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "contrast": [
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    },
+    {
+     "text": " Tibia",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      35597,
+      667
+     ]
+    }
+   ],
+   "score": {
+    "fit": 1,
+    "protected": 8,
+    "probe": 1,
+    "contrast": 2
+   },
+   "restored": true,
+   "complete": false
+  },
+  {
+   "term": "Duodenum",
+   "initial": [
+    {
+     "text": " Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      13728,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": "Pancreatic duct.",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      34513,
+      811,
+      749,
+      42769,
+      13
+     ]
+    },
+    {
+     "text": "Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      28783,
+      55747,
+      367
+     ]
+    },
+    {
+     "text": " Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "text": " Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "contrast_initial": [
+    {
+     "text": " Liver",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      21187
+     ]
+    },
+    {
+     "text": "Jejunum",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      28783,
+      55747,
+      367
+     ]
+    }
+   ],
+   "protected_contrasts": [
+    "Which organ produces bile?"
+   ],
+   "steps": [
+    {
+     "tests": [
+      {
+       "patch": {
+        "b": 20,
+        "index": 2189775,
+        "row": 610,
+        "col": 3535,
+        "before": 0.0023040771484375,
+        "value": 0.07080078125,
+        "delta": 0.0684967041015625
+       },
+       "predicted": 3,
+       "residual": 0.0,
+       "actual": 3,
+       "replies": [
+        {
+         "text": " Duodenum",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          15226,
+          342,
+          8746
+         ]
+        },
+        {
+         "text": "Duodenum",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          40682,
+          342,
+          8746
+         ]
+        },
+        {
+         "text": " Duodenum",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          15226,
+          342,
+          8746
+         ]
+        },
+        {
+         "text": " Duodenum",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          15226,
+          342,
+          8746
+         ]
+        },
+        {
+         "text": " Duodenum",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          15226,
+          342,
+          8746
+         ]
+        }
+       ],
+       "protected": 8,
+       "unchanged": 8,
+       "guard_replies": [
+        {
+         "text": "Blue",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          10025
+         ]
+        },
+        {
+         "text": " Honey and pollen.",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          38303,
+          321,
+          75993,
+          13
+         ]
+        },
+        {
+         "text": "Cow",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          86823
+         ]
+        },
+        {
+         "text": " kitten",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          74035
+         ]
+        },
+        {
+         "text": " Ice",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          19332
+         ]
+        },
+        {
+         "text": "The Sun.",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          760,
+          7806,
+          13
+         ]
+        },
+        {
+         "text": "Oxygen.",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          46,
+          18365,
+          13
+         ]
+        },
+        {
+         "text": "Green.",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          18978,
+          13
+         ]
+        }
+       ],
+       "contrast_replies": [
+        {
+         "text": " Liver",
+         "right": true,
+         "stop": true,
+         "tokens": [
+          21187
+         ]
+        }
+       ],
+       "accepted": true
+      }
+     ],
+     "backward_passes": 1,
+     "forward_passes": 1,
+     "seconds_trace": 8.306727767998382,
+     "margins": [
+      {
+       "path": 0,
+       "position": 0,
+       "rival": 0,
+       "margin": -1.5033998489379883
+      },
+      {
+       "path": 1,
+       "position": 0,
+       "rival": 0,
+       "margin": -0.3530006408691406
+      },
+      {
+       "path": 2,
+       "position": 0,
+       "rival": 0,
+       "margin": -0.23270416259765625
+      },
+      {
+       "path": 3,
+       "position": 0,
+       "rival": 0,
+       "margin": -1.8488149642944336
+      },
+      {
+       "path": 4,
+       "position": 0,
+       "rival": 0,
+       "margin": -1.9058780670166016
+      },
+      {
+       "path": 5,
+       "position": 0,
+       "rival": 0,
+       "margin": -1.8310785293579102
+      },
+      {
+       "path": 6,
+       "position": 0,
+       "rival": 0,
+       "margin": -1.791860580444336
+      },
+      {
+       "path": 8,
+       "position": 0,
+       "rival": 0,
+       "margin": -2.8226566314697266
+      },
+      {
+       "path": 9,
+       "position": 0,
+       "rival": 0,
+       "margin": 0.6019220352172852
+      }
+     ],
+     "reachable": 1137,
+     "seconds_propose": 8.486680442998477
+    }
+   ],
+   "net": [
+    {
+     "b": 20,
+     "index": 2189775,
+     "row": 610,
+     "col": 3535,
+     "before": 0.0023040771484375,
+     "value": 0.07080078125,
+     "delta": 0.0684967041015625
+    }
+   ],
+   "seconds": 21.219743305999145,
+   "fit": [
+    {
+     "text": " Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "text": "Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      40682,
+      342,
+      8746
+     ]
+    },
+    {
+     "text": " Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "text": " Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    },
+    {
+     "text": " Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "protected": [
+    {
+     "text": "Blue",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      10025
+     ]
+    },
+    {
+     "text": " Honey and pollen.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      38303,
+      321,
+      75993,
+      13
+     ]
+    },
+    {
+     "text": "Cow",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      86823
+     ]
+    },
+    {
+     "text": " kitten",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      74035
+     ]
+    },
+    {
+     "text": " Ice",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      19332
+     ]
+    },
+    {
+     "text": "The Sun.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      760,
+      7806,
+      13
+     ]
+    },
+    {
+     "text": "Oxygen.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      46,
+      18365,
+      13
+     ]
+    },
+    {
+     "text": "Green.",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      18978,
+      13
+     ]
+    }
+   ],
+   "probe": [
+    {
+     "text": " Stomach",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      769,
+      315,
+      595
+     ]
+    },
+    {
+     "text": "Stomach empties into the duodenum.",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      608,
+      315,
+      595,
+      51287,
+      536,
+      1083,
+      279,
+      3717,
+      342,
+      8746,
+      13
+     ]
+    },
+    {
+     "text": "Head of the pancreas",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      11993,
+      314,
+      279,
+      59105,
+      299
+     ]
+    },
+    {
+     "text": "Common bile duct opens into the duodenum.",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      10522,
+      69838,
+      42769,
+      15417,
+      1083,
+      279,
+      3717,
+      342,
+      8746,
+      13
+     ]
+    },
+    {
+     "text": " Stomach",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      769,
+      315,
+      595
+     ]
+    },
+    {
+     "text": " Duodenum",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      15226,
+      342,
+      8746
+     ]
+    }
+   ],
+   "contrast": [
+    {
+     "text": " Liver",
+     "right": true,
+     "stop": true,
+     "tokens": [
+      21187
+     ]
+    },
+    {
+     "text": "Small intestine ends at the ileum.",
+     "right": false,
+     "stop": true,
+     "tokens": [
+      24504,
+      87994,
+      10029,
+      506,
+      279,
+      29798,
+      367,
+      13
+     ]
+    }
+   ],
+   "score": {
+    "fit": 5,
+    "protected": 8,
+    "probe": 1,
+    "contrast": 1
+   },
+   "restored": true,
+   "complete": true
+  }
+ ]
+}

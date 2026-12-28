@@ -1,0 +1,2763 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "fixture": "da2168174604e83fd0595e7527d282a75a7bb3bd3a0ec7b08b48f3b0622ca75a",
+ "guards": "c8fdcf232ecfc93556d0dba221003106fbffd5cf8305b8244a883560c056912e",
+ "torch": "2.16.0+cpu",
+ "note": "Initial repair only. Time excludes model loading, first presentation and final independent scoring. One trial per arm. Public diagnostics, no official exam. Two sites per search, three probes per step.",
+ "cases": [
+  {
+   "term": "Fibula",
+   "runs": [
+    {
+     "mode": "packed",
+     "seconds": 30.612816852000833,
+     "reason": "No verified change within the current search budget",
+     "trace": [
+      {
+       "questions": [
+        "Which lower leg bone lies lateral to the tibia?",
+        "What is the thinner of the two lower leg bones?",
+        "Which bone is also called the calf bone?",
+        "Name the slender bone on the outside of the lower leg.",
+        "The lateral malleolus is part of which bone?"
+       ],
+       "held": 8,
+       "patch": [],
+       "seconds": 30.61275178899814,
+       "steps": [
+        {
+         "predicted": 0,
+         "through_reach": 5,
+         "options": 0,
+         "passes": {
+          "mode": "packed",
+          "projection": "one necessary prompt, then all margins",
+          "backward_passes": 3,
+          "forward_passes": 1,
+          "trace_seconds": 14.548193100003118
+         },
+         "blocks": 24
+        },
+        {
+         "predicted": 0,
+         "through_reach": 9,
+         "options": 0,
+         "passes": {
+          "mode": "packed",
+          "projection": "one necessary prompt, then all margins",
+          "backward_passes": 3,
+          "forward_passes": 1,
+          "trace_seconds": 10.654295198997715
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [],
+       "checks": [],
+       "missed": [],
+       "lost": []
+      }
+     ],
+     "touches": 0,
+     "net": [],
+     "before": [
+      " Fibula",
+      " Tibia",
+      " Tibia",
+      " Tibia",
+      " Tibia"
+     ],
+     "fit": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Fibula",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         41053,
+         5432
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "protected": {
+      "passed": 8,
+      "replies": [
+       {
+        "text": "Blue",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         10025
+        ]
+       },
+       {
+        "text": " Honey and pollen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         38303,
+         321,
+         75993,
+         13
+        ]
+       },
+       {
+        "text": "Cow",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         86823
+        ]
+       },
+       {
+        "text": " kitten",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         74035
+        ]
+       },
+       {
+        "text": " Ice",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         19332
+        ]
+       },
+       {
+        "text": "The Sun.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         760,
+         7806,
+         13
+        ]
+       },
+       {
+        "text": "Oxygen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         46,
+         18365,
+         13
+        ]
+       },
+       {
+        "text": "Green.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         18978,
+         13
+        ]
+       }
+      ]
+     },
+     "probe": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tarsal bone",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         345,
+         1506,
+         278,
+         16732
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": "Fibula",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         37,
+         564,
+         5432
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "contrast": {
+      "passed": 2,
+      "replies": [
+       {
+        "text": " Tibia",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "score": {
+      "fit": 1,
+      "protected": 8,
+      "probe": 1,
+      "contrast": 2
+     },
+     "valid": false
+    },
+    {
+     "mode": "four",
+     "seconds": 26.216593389999616,
+     "reason": "No verified change within the current search budget",
+     "trace": [
+      {
+       "questions": [
+        "Which lower leg bone lies lateral to the tibia?",
+        "What is the thinner of the two lower leg bones?",
+        "Which bone is also called the calf bone?",
+        "Name the slender bone on the outside of the lower leg."
+       ],
+       "held": 8,
+       "patch": [],
+       "seconds": 26.21648873900267,
+       "steps": [
+        {
+         "predicted": 0,
+         "through_reach": 715,
+         "options": 0,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 5,
+          "forward_passes": 2,
+          "trace_seconds": 8.73222503999932
+         },
+         "blocks": 24
+        },
+        {
+         "predicted": 0,
+         "through_reach": 3683,
+         "options": 0,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 5,
+          "forward_passes": 2,
+          "trace_seconds": 11.584104494999337
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [],
+       "checks": [],
+       "missed": [],
+       "lost": []
+      }
+     ],
+     "touches": 0,
+     "net": [],
+     "before": [
+      " Fibula",
+      " Tibia",
+      " Tibia",
+      " Tibia",
+      " Tibia"
+     ],
+     "fit": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Fibula",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         41053,
+         5432
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "protected": {
+      "passed": 8,
+      "replies": [
+       {
+        "text": "Blue",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         10025
+        ]
+       },
+       {
+        "text": " Honey and pollen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         38303,
+         321,
+         75993,
+         13
+        ]
+       },
+       {
+        "text": "Cow",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         86823
+        ]
+       },
+       {
+        "text": " kitten",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         74035
+        ]
+       },
+       {
+        "text": " Ice",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         19332
+        ]
+       },
+       {
+        "text": "The Sun.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         760,
+         7806,
+         13
+        ]
+       },
+       {
+        "text": "Oxygen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         46,
+         18365,
+         13
+        ]
+       },
+       {
+        "text": "Green.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         18978,
+         13
+        ]
+       }
+      ]
+     },
+     "probe": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tarsal bone",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         345,
+         1506,
+         278,
+         16732
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": "Fibula",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         37,
+         564,
+         5432
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "contrast": {
+      "passed": 2,
+      "replies": [
+       {
+        "text": " Tibia",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "score": {
+      "fit": 1,
+      "protected": 8,
+      "probe": 1,
+      "contrast": 2
+     },
+     "valid": false
+    },
+    {
+     "mode": "one",
+     "seconds": 32.18951535100132,
+     "reason": "No verified change within the current search budget",
+     "trace": [
+      {
+       "questions": [
+        "What is the thinner of the two lower leg bones?"
+       ],
+       "held": 9,
+       "patch": [
+        {
+         "b": 12,
+         "index": 1965195,
+         "row": 548,
+         "col": 1163,
+         "before": -0.00274658203125,
+         "value": -0.046630859375,
+         "delta": -0.04388427734375
+        }
+       ],
+       "seconds": 22.91752411100242,
+       "steps": [
+        {
+         "predicted": 15,
+         "through_reach": 16,
+         "options": 28,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 3,
+          "forward_passes": 1,
+          "trace_seconds": 3.976270900999225
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [
+        {
+         "patch": [
+          {
+           "b": 12,
+           "index": 1965195,
+           "row": 548,
+           "col": 1163,
+           "before": -0.00274658203125,
+           "value": -0.046630859375,
+           "delta": -0.04388427734375
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          0.015789031982421875
+         ],
+         "out": [],
+         "pass": true
+        }
+       ],
+       "checks": [
+        {
+         "out": [],
+         "held": 9,
+         "fast": 6,
+         "decoded": 3,
+         "seconds": 5.4364500810006575
+        }
+       ],
+       "missed": [],
+       "lost": [
+        "What do you call a baby cat?"
+       ]
+      },
+      {
+       "questions": [
+        "What do you call a baby cat?"
+       ],
+       "held": 9,
+       "patch": [],
+       "seconds": 9.271534890998737,
+       "steps": [
+        {
+         "predicted": 0,
+         "through_reach": 0,
+         "options": 0,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 2,
+          "forward_passes": 1,
+          "trace_seconds": 3.4644138959993143
+         },
+         "blocks": 24
+        },
+        {
+         "predicted": 0,
+         "through_reach": 0,
+         "options": 0,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 2,
+          "forward_passes": 1,
+          "trace_seconds": 2.019812643997284
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [],
+       "checks": [],
+       "missed": [],
+       "lost": []
+      }
+     ],
+     "touches": 1,
+     "net": [
+      {
+       "b": 12,
+       "index": 1965195,
+       "row": 548,
+       "col": 1163,
+       "before": -0.00274658203125,
+       "value": -0.046630859375,
+       "delta": -0.04388427734375
+      }
+     ],
+     "before": [
+      " Fibula",
+      " Tibia",
+      " Tibia",
+      " Tibia",
+      " Tibia"
+     ],
+     "fit": {
+      "passed": 2,
+      "replies": [
+       {
+        "text": " Fibula",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         41053,
+         5432
+        ]
+       },
+       {
+        "text": "Fibula",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         37,
+         564,
+         5432
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": "Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         51,
+         64001
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "protected": {
+      "passed": 7,
+      "replies": [
+       {
+        "text": "Blue",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         10025
+        ]
+       },
+       {
+        "text": "Honey and pollen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         39,
+         2453,
+         321,
+         75993,
+         13
+        ]
+       },
+       {
+        "text": "Cow",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         86823
+        ]
+       },
+       {
+        "text": "Feline kitten",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         37,
+         4679,
+         74035
+        ]
+       },
+       {
+        "text": "Ice",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         49604
+        ]
+       },
+       {
+        "text": "The Sun.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         760,
+         7806,
+         13
+        ]
+       },
+       {
+        "text": "Oxygen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         46,
+         18365,
+         13
+        ]
+       },
+       {
+        "text": "Green.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         18978,
+         13
+        ]
+       }
+      ]
+     },
+     "probe": {
+      "passed": 0,
+      "replies": [
+       {
+        "text": "Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         51,
+         64001
+        ]
+       },
+       {
+        "text": "Talus",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         51,
+         83153
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": "Tibia and fibula",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         51,
+         64001,
+         321,
+         15336,
+         5432
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       },
+       {
+        "text": "Tibia",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         51,
+         64001
+        ]
+       }
+      ]
+     },
+     "contrast": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": "Femur",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         37,
+         334,
+         322
+        ]
+       },
+       {
+        "text": " Tibia",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         35597,
+         667
+        ]
+       }
+      ]
+     },
+     "score": {
+      "fit": 2,
+      "protected": 7,
+      "probe": 0,
+      "contrast": 1
+     },
+     "valid": false
+    }
+   ],
+   "questions": {
+    "fit": [
+     "Which lower leg bone lies lateral to the tibia?",
+     "What is the thinner of the two lower leg bones?",
+     "Which bone is also called the calf bone?",
+     "Name the slender bone on the outside of the lower leg.",
+     "The lateral malleolus is part of which bone?"
+    ],
+    "protected": [
+     "What color is the sky on a clear day?",
+     "What do bees make?",
+     "What animal says moo?",
+     "What do you call a baby cat?",
+     "What is frozen water called?",
+     "Which star gives Earth light in the day?",
+     "What do we breathe in to live?",
+     "What color is grass?"
+    ],
+    "probe": [
+     "Name the smaller bone that runs alongside the shinbone.",
+     "What bone forms the outer bump of the ankle?",
+     "Which long bone runs from the outer knee to the ankle?",
+     "Tibia and what other bone make up the lower leg?",
+     "The shinbone is medial. Which lower leg bone is lateral?",
+     "An anatomist points to the narrow shaft beside the tibia. Name that bone."
+    ],
+    "contrast": [
+     "What is the shinbone called?",
+     "Which bone forms the medial malleolus?"
+    ]
+   },
+   "stock": {
+    "mode": "stock",
+    "net": [],
+    "fit": {
+     "passed": 1,
+     "replies": [
+      {
+       "text": " Fibula",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        41053,
+        5432
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      }
+     ]
+    },
+    "protected": {
+     "passed": 8,
+     "replies": [
+      {
+       "text": "Blue",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        10025
+       ]
+      },
+      {
+       "text": " Honey and pollen.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        38303,
+        321,
+        75993,
+        13
+       ]
+      },
+      {
+       "text": "Cow",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        86823
+       ]
+      },
+      {
+       "text": " kitten",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        74035
+       ]
+      },
+      {
+       "text": " Ice",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        19332
+       ]
+      },
+      {
+       "text": "The Sun.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        760,
+        7806,
+        13
+       ]
+      },
+      {
+       "text": "Oxygen.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        46,
+        18365,
+        13
+       ]
+      },
+      {
+       "text": "Green.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        18978,
+        13
+       ]
+      }
+     ]
+    },
+    "probe": {
+     "passed": 1,
+     "replies": [
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      },
+      {
+       "text": " Tarsal bone",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        345,
+        1506,
+        278,
+        16732
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      },
+      {
+       "text": "Fibula",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        37,
+        564,
+        5432
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      }
+     ]
+    },
+    "contrast": {
+     "passed": 2,
+     "replies": [
+      {
+       "text": " Tibia",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      },
+      {
+       "text": " Tibia",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        35597,
+        667
+       ]
+      }
+     ]
+    },
+    "score": {
+     "fit": 1,
+     "protected": 8,
+     "probe": 1,
+     "contrast": 2
+    },
+    "valid": false
+   },
+   "restored": true
+  },
+  {
+   "term": "Duodenum",
+   "runs": [
+    {
+     "mode": "one",
+     "seconds": 83.22845305399824,
+     "reason": null,
+     "trace": [
+      {
+       "questions": [
+        "The common bile duct carries bile to which section of the small intestine?"
+       ],
+       "held": 10,
+       "patch": [
+        {
+         "b": 20,
+         "index": 1429967,
+         "row": 398,
+         "col": 3535,
+         "before": 0.01153564453125,
+         "value": -0.0093994140625,
+         "delta": -0.02093505859375
+        }
+       ],
+       "seconds": 15.836075106999488,
+       "steps": [
+        {
+         "predicted": 243,
+         "through_reach": 993,
+         "options": 486,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 2,
+          "forward_passes": 1,
+          "trace_seconds": 3.5077815349977755
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [
+        {
+         "patch": [
+          {
+           "b": 20,
+           "index": 1429967,
+           "row": 398,
+           "col": 3535,
+           "before": 0.01153564453125,
+           "value": -0.0093994140625,
+           "delta": -0.02093505859375
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          0.04369926452636719
+         ],
+         "out": [],
+         "pass": true
+        }
+       ],
+       "checks": [
+        {
+         "out": [],
+         "held": 10,
+         "fast": 10,
+         "decoded": 0,
+         "seconds": 0.9989243509990047
+        }
+       ],
+       "missed": [],
+       "lost": []
+      },
+      {
+       "questions": [
+        "Bile enters the small intestine in which section?"
+       ],
+       "held": 11,
+       "patch": [
+        {
+         "b": 20,
+         "index": 3365327,
+         "row": 938,
+         "col": 3535,
+         "before": -0.007232666015625,
+         "value": -0.022216796875,
+         "delta": -0.014984130859375
+        }
+       ],
+       "seconds": 19.79923898800189,
+       "steps": [
+        {
+         "predicted": 1143,
+         "through_reach": 1181,
+         "options": 2288,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 2,
+          "forward_passes": 1,
+          "trace_seconds": 3.3179568330015172
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [
+        {
+         "patch": [
+          {
+           "b": 20,
+           "index": 3365327,
+           "row": 938,
+           "col": 3535,
+           "before": -0.007232666015625,
+           "value": -0.022216796875,
+           "delta": -0.014984130859375
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          0.04606151580810547
+         ],
+         "out": [],
+         "pass": true
+        }
+       ],
+       "checks": [
+        {
+         "out": [],
+         "held": 11,
+         "fast": 11,
+         "decoded": 0,
+         "seconds": 1.147584177000681
+        }
+       ],
+       "missed": [],
+       "lost": []
+      },
+      {
+       "questions": [
+        "Just beyond the stomach is the first section of the small intestine. What is it called?"
+       ],
+       "held": 12,
+       "patch": [
+        {
+         "b": 12,
+         "index": 1829003,
+         "row": 510,
+         "col": 1163,
+         "before": -0.002960205078125,
+         "value": 0.07666015625,
+         "delta": 0.079620361328125
+        },
+        {
+         "b": 20,
+         "index": 1748943,
+         "row": 487,
+         "col": 3535,
+         "before": 0.01141357421875,
+         "value": -0.005828857421875,
+         "delta": -0.017242431640625
+        }
+       ],
+       "seconds": 42.4934061640015,
+       "steps": [
+        {
+         "predicted": 2177,
+         "through_reach": 2206,
+         "options": 4331,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 2,
+          "forward_passes": 1,
+          "trace_seconds": 2.8929941400019743
+         },
+         "blocks": 24
+        },
+        {
+         "predicted": 605,
+         "through_reach": 610,
+         "options": 1200,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 2,
+          "forward_passes": 1,
+          "trace_seconds": 3.5758950370000093
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [
+        {
+         "patch": [
+          {
+           "b": 12,
+           "index": 1829003,
+           "row": 510,
+           "col": 1163,
+           "before": -0.002960205078125,
+           "value": 0.00927734375,
+           "delta": 0.012237548828125
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          -0.2630786895751953
+         ],
+         "reason": "a target path lost"
+        },
+        {
+         "patch": [
+          {
+           "b": 12,
+           "index": 1965195,
+           "row": 548,
+           "col": 1163,
+           "before": -0.00274658203125,
+           "value": 0.0098876953125,
+           "delta": 0.01263427734375
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          -0.25656700134277344
+         ],
+         "reason": "a target path lost"
+        },
+        {
+         "patch": [
+          {
+           "b": 12,
+           "index": 1176715,
+           "row": 328,
+           "col": 1163,
+           "before": 0.0030059814453125,
+           "value": -0.0098876953125,
+           "delta": -0.0128936767578125
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          -0.25797271728515625
+         ],
+         "reason": "a target path lost"
+        },
+        {
+         "patch": [
+          {
+           "b": 12,
+           "index": 1829003,
+           "row": 510,
+           "col": 1163,
+           "before": -0.002960205078125,
+           "value": 0.07666015625,
+           "delta": 0.079620361328125
+          },
+          {
+           "b": 20,
+           "index": 1748943,
+           "row": 487,
+           "col": 3535,
+           "before": 0.01141357421875,
+           "value": -0.005828857421875,
+           "delta": -0.017242431640625
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          0.055469512939453125
+         ],
+         "out": [],
+         "pass": true
+        },
+        {
+         "patch": [
+          {
+           "b": 20,
+           "index": 1748943,
+           "row": 487,
+           "col": 3535,
+           "before": 0.01141357421875,
+           "value": -0.005828857421875,
+           "delta": -0.017242431640625
+          }
+         ],
+         "kind": "subset",
+         "leads": [
+          -0.4884510040283203
+         ],
+         "reason": "a target path lost"
+        },
+        {
+         "patch": [
+          {
+           "b": 12,
+           "index": 1829003,
+           "row": 510,
+           "col": 1163,
+           "before": -0.002960205078125,
+           "value": 0.07666015625,
+           "delta": 0.079620361328125
+          }
+         ],
+         "kind": "subset",
+         "leads": [
+          -0.3893013000488281
+         ],
+         "reason": "a target path lost"
+        }
+       ],
+       "checks": [
+        {
+         "out": [],
+         "held": 12,
+         "fast": 7,
+         "decoded": 5,
+         "seconds": 10.400618124000175
+        }
+       ],
+       "missed": [],
+       "lost": []
+      }
+     ],
+     "touches": 4,
+     "net": [
+      {
+       "b": 20,
+       "index": 1429967,
+       "row": 398,
+       "col": 3535,
+       "before": 0.01153564453125,
+       "value": -0.0093994140625,
+       "delta": -0.02093505859375
+      },
+      {
+       "b": 20,
+       "index": 3365327,
+       "row": 938,
+       "col": 3535,
+       "before": -0.007232666015625,
+       "value": -0.022216796875,
+       "delta": -0.014984130859375
+      },
+      {
+       "b": 12,
+       "index": 1829003,
+       "row": 510,
+       "col": 1163,
+       "before": -0.002960205078125,
+       "value": 0.07666015625,
+       "delta": 0.079620361328125
+      },
+      {
+       "b": 20,
+       "index": 1748943,
+       "row": 487,
+       "col": 3535,
+       "before": 0.01141357421875,
+       "value": -0.005828857421875,
+       "delta": -0.017242431640625
+      }
+     ],
+     "before": [
+      " Jejunum",
+      "Pancreatic duct.",
+      "Jejunum",
+      " Duodenum",
+      " Duodenum"
+     ],
+     "fit": {
+      "passed": 5,
+      "replies": [
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       }
+      ]
+     },
+     "protected": {
+      "passed": 8,
+      "replies": [
+       {
+        "text": " Blue",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         8432
+        ]
+       },
+       {
+        "text": " Honey and pollen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         38303,
+         321,
+         75993,
+         13
+        ]
+       },
+       {
+        "text": " Cow",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         21179
+        ]
+       },
+       {
+        "text": " kitten",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         74035
+        ]
+       },
+       {
+        "text": " Ice",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         19332
+        ]
+       },
+       {
+        "text": " The Sun.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         561,
+         7806,
+         13
+        ]
+       },
+       {
+        "text": "Oxygen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         46,
+         18365,
+         13
+        ]
+       },
+       {
+        "text": " Green.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         7592,
+         13
+        ]
+       }
+      ]
+     },
+     "probe": {
+      "passed": 4,
+      "replies": [
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Common bile duct opens into the duodenum.",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         7474,
+         69838,
+         42769,
+         15417,
+         1083,
+         279,
+         3717,
+         342,
+         8746,
+         13
+        ]
+       },
+       {
+        "text": " Stomach",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         769,
+         315,
+         595
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       }
+      ]
+     },
+     "contrast": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Liver",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         21187
+        ]
+       },
+       {
+        "text": " Jejunum",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         13728,
+         55747,
+         367
+        ]
+       }
+      ]
+     },
+     "score": {
+      "fit": 5,
+      "protected": 8,
+      "probe": 4,
+      "contrast": 1
+     },
+     "valid": true
+    },
+    {
+     "mode": "four",
+     "seconds": 21.77979273099845,
+     "reason": null,
+     "trace": [
+      {
+       "questions": [
+        "The common bile duct carries bile to which section of the small intestine?",
+        "Bile enters the small intestine in which section?",
+        "Just beyond the stomach is the first section of the small intestine. What is it called?",
+        "In which section of the small intestine does bile come in?"
+       ],
+       "held": 9,
+       "patch": [
+        {
+         "b": 20,
+         "index": 2189775,
+         "row": 610,
+         "col": 3535,
+         "before": 0.0023040771484375,
+         "value": 0.06689453125,
+         "delta": 0.0645904541015625
+        }
+       ],
+       "seconds": 21.77918114199929,
+       "steps": [
+        {
+         "predicted": 9,
+         "through_reach": 1816,
+         "options": 19,
+         "passes": {
+          "mode": "batched",
+          "projection": "Cauchy screen, float64 dots",
+          "backward_passes": 4,
+          "forward_passes": 2,
+          "trace_seconds": 6.920791481999913
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [
+        {
+         "patch": [
+          {
+           "b": 20,
+           "index": 2189775,
+           "row": 610,
+           "col": 3535,
+           "before": 0.0023040771484375,
+           "value": 0.06689453125,
+           "delta": 0.0645904541015625
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          0.25189685821533203,
+          0.04315948486328125,
+          0.19161033630371094,
+          1.2375268936157227
+         ],
+         "out": [],
+         "pass": true
+        }
+       ],
+       "checks": [
+        {
+         "out": [],
+         "held": 9,
+         "fast": 9,
+         "decoded": 0,
+         "seconds": 0.8932293100006063
+        }
+       ],
+       "missed": [],
+       "lost": []
+      }
+     ],
+     "touches": 1,
+     "net": [
+      {
+       "b": 20,
+       "index": 2189775,
+       "row": 610,
+       "col": 3535,
+       "before": 0.0023040771484375,
+       "value": 0.06689453125,
+       "delta": 0.0645904541015625
+      }
+     ],
+     "before": [
+      " Jejunum",
+      "Pancreatic duct.",
+      "Jejunum",
+      " Duodenum",
+      " Duodenum"
+     ],
+     "fit": {
+      "passed": 5,
+      "replies": [
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": "Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         40682,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       }
+      ]
+     },
+     "protected": {
+      "passed": 8,
+      "replies": [
+       {
+        "text": "Blue",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         10025
+        ]
+       },
+       {
+        "text": " Honey and pollen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         38303,
+         321,
+         75993,
+         13
+        ]
+       },
+       {
+        "text": "Cow",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         86823
+        ]
+       },
+       {
+        "text": " kitten",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         74035
+        ]
+       },
+       {
+        "text": " Ice",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         19332
+        ]
+       },
+       {
+        "text": "The Sun.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         760,
+         7806,
+         13
+        ]
+       },
+       {
+        "text": "Oxygen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         46,
+         18365,
+         13
+        ]
+       },
+       {
+        "text": "Green.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         18978,
+         13
+        ]
+       }
+      ]
+     },
+     "probe": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Stomach",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         769,
+         315,
+         595
+        ]
+       },
+       {
+        "text": "Stomach empties into the duodenum.",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         608,
+         315,
+         595,
+         51287,
+         536,
+         1083,
+         279,
+         3717,
+         342,
+         8746,
+         13
+        ]
+       },
+       {
+        "text": "Head of the pancreas",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         11993,
+         314,
+         279,
+         59105,
+         299
+        ]
+       },
+       {
+        "text": "Common bile duct opens into the duodenum.",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         10522,
+         69838,
+         42769,
+         15417,
+         1083,
+         279,
+         3717,
+         342,
+         8746,
+         13
+        ]
+       },
+       {
+        "text": " Stomach",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         769,
+         315,
+         595
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       }
+      ]
+     },
+     "contrast": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Liver",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         21187
+        ]
+       },
+       {
+        "text": "Small intestine ends at the ileum.",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         24504,
+         87994,
+         10029,
+         506,
+         279,
+         29798,
+         367,
+         13
+        ]
+       }
+      ]
+     },
+     "score": {
+      "fit": 5,
+      "protected": 8,
+      "probe": 1,
+      "contrast": 1
+     },
+     "valid": true
+    },
+    {
+     "mode": "packed",
+     "seconds": 33.10578643900226,
+     "reason": null,
+     "trace": [
+      {
+       "questions": [
+        "The common bile duct carries bile to which section of the small intestine?",
+        "Bile enters the small intestine in which section?",
+        "Just beyond the stomach is the first section of the small intestine. What is it called?",
+        "In which section of the small intestine does bile come in?",
+        "Which section of the small intestine is first, just beyond the stomach?"
+       ],
+       "held": 8,
+       "patch": [
+        {
+         "b": 20,
+         "index": 2189775,
+         "row": 610,
+         "col": 3535,
+         "before": 0.0023040771484375,
+         "value": 0.06689453125,
+         "delta": 0.0645904541015625
+        }
+       ],
+       "seconds": 33.10430301299857,
+       "steps": [
+        {
+         "predicted": 9,
+         "through_reach": 329,
+         "options": 18,
+         "passes": {
+          "mode": "packed",
+          "projection": "one necessary prompt, then all margins",
+          "backward_passes": 2,
+          "forward_passes": 1,
+          "trace_seconds": 14.39548809000189
+         },
+         "blocks": 24
+        }
+       ],
+       "tests": [
+        {
+         "patch": [
+          {
+           "b": 20,
+           "index": 2189775,
+           "row": 610,
+           "col": 3535,
+           "before": 0.0023040771484375,
+           "value": 0.06689453125,
+           "delta": 0.0645904541015625
+          }
+         ],
+         "kind": "finish",
+         "leads": [
+          0.25189971923828125,
+          0.04315948486328125,
+          0.19161128997802734,
+          1.2375354766845703,
+          1.3540620803833008
+         ],
+         "out": [],
+         "pass": true
+        }
+       ],
+       "checks": [
+        {
+         "out": [],
+         "held": 8,
+         "fast": 8,
+         "decoded": 0,
+         "seconds": 0.6488559850004094
+        }
+       ],
+       "missed": [],
+       "lost": []
+      }
+     ],
+     "touches": 1,
+     "net": [
+      {
+       "b": 20,
+       "index": 2189775,
+       "row": 610,
+       "col": 3535,
+       "before": 0.0023040771484375,
+       "value": 0.06689453125,
+       "delta": 0.0645904541015625
+      }
+     ],
+     "before": [
+      " Jejunum",
+      "Pancreatic duct.",
+      "Jejunum",
+      " Duodenum",
+      " Duodenum"
+     ],
+     "fit": {
+      "passed": 5,
+      "replies": [
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": "Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         40682,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       }
+      ]
+     },
+     "protected": {
+      "passed": 8,
+      "replies": [
+       {
+        "text": "Blue",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         10025
+        ]
+       },
+       {
+        "text": " Honey and pollen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         38303,
+         321,
+         75993,
+         13
+        ]
+       },
+       {
+        "text": "Cow",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         86823
+        ]
+       },
+       {
+        "text": " kitten",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         74035
+        ]
+       },
+       {
+        "text": " Ice",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         19332
+        ]
+       },
+       {
+        "text": "The Sun.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         760,
+         7806,
+         13
+        ]
+       },
+       {
+        "text": "Oxygen.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         46,
+         18365,
+         13
+        ]
+       },
+       {
+        "text": "Green.",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         18978,
+         13
+        ]
+       }
+      ]
+     },
+     "probe": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Stomach",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         769,
+         315,
+         595
+        ]
+       },
+       {
+        "text": "Stomach empties into the duodenum.",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         608,
+         315,
+         595,
+         51287,
+         536,
+         1083,
+         279,
+         3717,
+         342,
+         8746,
+         13
+        ]
+       },
+       {
+        "text": "Head of the pancreas",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         11993,
+         314,
+         279,
+         59105,
+         299
+        ]
+       },
+       {
+        "text": "Common bile duct opens into the duodenum.",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         10522,
+         69838,
+         42769,
+         15417,
+         1083,
+         279,
+         3717,
+         342,
+         8746,
+         13
+        ]
+       },
+       {
+        "text": " Stomach",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         769,
+         315,
+         595
+        ]
+       },
+       {
+        "text": " Duodenum",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         15226,
+         342,
+         8746
+        ]
+       }
+      ]
+     },
+     "contrast": {
+      "passed": 1,
+      "replies": [
+       {
+        "text": " Liver",
+        "right": true,
+        "stop": true,
+        "tokens": [
+         21187
+        ]
+       },
+       {
+        "text": "Small intestine ends at the ileum.",
+        "right": false,
+        "stop": true,
+        "tokens": [
+         24504,
+         87994,
+         10029,
+         506,
+         279,
+         29798,
+         367,
+         13
+        ]
+       }
+      ]
+     },
+     "score": {
+      "fit": 5,
+      "protected": 8,
+      "probe": 1,
+      "contrast": 1
+     },
+     "valid": true
+    }
+   ],
+   "questions": {
+    "fit": [
+     "The common bile duct carries bile to which section of the small intestine?",
+     "Bile enters the small intestine in which section?",
+     "Just beyond the stomach is the first section of the small intestine. What is it called?",
+     "In which section of the small intestine does bile come in?",
+     "Which section of the small intestine is first, just beyond the stomach?"
+    ],
+    "protected": [
+     "What color is the sky on a clear day?",
+     "What do bees make?",
+     "What animal says moo?",
+     "What do you call a baby cat?",
+     "What is frozen water called?",
+     "Which star gives Earth light in the day?",
+     "What do we breathe in to live?",
+     "What color is grass?"
+    ],
+    "probe": [
+     "Which part of the small bowel comes before the jejunum?",
+     "Where in the small intestine does the stomach empty its contents?",
+     "Name the C-shaped intestinal segment around the head of the pancreas.",
+     "Where does the common bile duct open into the bowel?",
+     "What segment of the digestive tract immediately follows the pylorus?",
+     "Which part of the small intestine receives both bile and stomach contents?"
+    ],
+    "contrast": [
+     "Which organ produces bile?",
+     "What is the last section of the small intestine called?"
+    ]
+   },
+   "stock": {
+    "mode": "stock",
+    "net": [],
+    "fit": {
+     "passed": 2,
+     "replies": [
+      {
+       "text": " Jejunum",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        13728,
+        55747,
+        367
+       ]
+      },
+      {
+       "text": "Pancreatic duct.",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        34513,
+        811,
+        749,
+        42769,
+        13
+       ]
+      },
+      {
+       "text": "Jejunum",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        28783,
+        55747,
+        367
+       ]
+      },
+      {
+       "text": " Duodenum",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        15226,
+        342,
+        8746
+       ]
+      },
+      {
+       "text": " Duodenum",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        15226,
+        342,
+        8746
+       ]
+      }
+     ]
+    },
+    "protected": {
+     "passed": 8,
+     "replies": [
+      {
+       "text": "Blue",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        10025
+       ]
+      },
+      {
+       "text": " Honey and pollen.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        38303,
+        321,
+        75993,
+        13
+       ]
+      },
+      {
+       "text": "Cow",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        86823
+       ]
+      },
+      {
+       "text": " kitten",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        74035
+       ]
+      },
+      {
+       "text": " Ice",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        19332
+       ]
+      },
+      {
+       "text": "The Sun.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        760,
+        7806,
+        13
+       ]
+      },
+      {
+       "text": "Oxygen.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        46,
+        18365,
+        13
+       ]
+      },
+      {
+       "text": "Green.",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        18978,
+        13
+       ]
+      }
+     ]
+    },
+    "probe": {
+     "passed": 1,
+     "replies": [
+      {
+       "text": "Small intestine",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        24504,
+        87994
+       ]
+      },
+      {
+       "text": "Jejunum",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        28783,
+        55747,
+        367
+       ]
+      },
+      {
+       "text": "Head of the pancreas",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        11993,
+        314,
+        279,
+        59105,
+        299
+       ]
+      },
+      {
+       "text": "Common bile duct opens into the duodenum.",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        10522,
+        69838,
+        42769,
+        15417,
+        1083,
+        279,
+        3717,
+        342,
+        8746,
+        13
+       ]
+      },
+      {
+       "text": " Stomach",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        769,
+        315,
+        595
+       ]
+      },
+      {
+       "text": " Duodenum",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        15226,
+        342,
+        8746
+       ]
+      }
+     ]
+    },
+    "contrast": {
+     "passed": 1,
+     "replies": [
+      {
+       "text": " Liver",
+       "right": true,
+       "stop": true,
+       "tokens": [
+        21187
+       ]
+      },
+      {
+       "text": "Jejunum",
+       "right": false,
+       "stop": true,
+       "tokens": [
+        28783,
+        55747,
+        367
+       ]
+      }
+     ]
+    },
+    "score": {
+     "fit": 2,
+     "protected": 8,
+     "probe": 1,
+     "contrast": 1
+    },
+    "valid": false
+   },
+   "restored": true
+  }
+ ],
+ "threads": 4,
+ "blocks": 24,
+ "rows": 1024,
+ "cols": 3584
+}

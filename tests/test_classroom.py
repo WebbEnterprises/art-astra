@@ -93,6 +93,29 @@ class TestClassroom(unittest.TestCase):
             json.dumps(doc, allow_nan=False)
             return doc
 
+    def test_shared_five_is_opt_in_and_keeps_fresh_and_audit_separate(self):
+        five=['a','b','aa','ab','bb']
+        self.raw['concepts'][0]['questions']=five
+        with self.assertRaises(ValueError):
+            C.parse(self.raw)
+        self.correct=lambda q,n: q in ('guard','c') or n>=1 and q in five or n>=2
+        self.generated_ids()
+        fits=[]
+        original=self.search
+        def observe(*args, **kw):
+            fits.append(kw.get('proposer'))
+            return original(*args, **kw)
+        self.search=observe
+        doc=self.lesson(shared_five=True)
+        from shared_routes import propose
+        self.assertEqual(fits,[propose,None])
+        self.assertEqual([x[0] for x in self.fits],[five,['p1']])
+        self.assertEqual(doc['concepts'][0]['streak'],3)
+        self.assertEqual(doc['concepts'][0]['fresh'],4)
+        self.assertEqual(doc['audit_correct'],1)
+        self.assertEqual(self.calls[-1],['audit'])
+        self.assertNotIn('sharing',doc)
+
     def test_tie_breaker_defers_until_a_competing_option_exists(self):
         a,b,c = [dict(patch=dict(delta=n)) for n in (.03,.06,.031)]
         held = [dict(q='guard')]

@@ -50,6 +50,14 @@ class TestResolver(unittest.TestCase):
                 dict(ids=[3, 4, 3], tg=[1, 6])]
         raw, parts, sweeps = R._trace_batch(L, rows)
         self.assertEqual(sweeps, 6)
+        weak_raw, weak, n = R._trace_batch(L, rows, weakest_only=True)
+        self.assertEqual(n, 1)
+        self.assertEqual(weak_raw, raw)
+        for subset, complete in zip(weak, parts):
+            self.assertEqual(len(subset), 1)
+            expect=min(complete,key=lambda f:f[3])
+            self.assertEqual(subset[0][:4], expect[:4])
+            torch.testing.assert_close(subset[0][4][0],expect[4][0])
         self.assertFalse(layer._forward_hooks)
         for k, row in enumerate(rows):
             other, solo, _ = R._trace_batch(L, [row])

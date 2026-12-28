@@ -1,5 +1,13 @@
 # ART Astra updates
 
+## 2026-12-28 · Five-wording CPU experiment
+
+[Read the measured comparison and rerun it](PHRASING.md). This opt-in local experiment leaves the online trainer and default classroom settings intact.
+
+- Added `classroom.py --shared-five` to trace ten answer paths at once and combine per-question BF16 ranges without enumerating their Cartesian product. The existing protection, reinforcement and audit stages remain in place.
+- Added a separate one-backward-sweep experiment that verifies partial gains, protects previously correct contrast questions and recalculates after a touch. In the duodenum case the screen found the same location and verified it in 21.22 seconds overall. In the fibula case it predicted three gains, saw one, and detected a loss on a related question.
+- On one duodenum set, fitting the first four and rechecking the fifth used one weight in 21.78 seconds. Fitting all five selected the same weight in 33.11 seconds. Sequential repair used four in 83.23 seconds and answered more fresh questions correctly. Neither full-group search solved the fibula set in two touches. Wider gradient batches alone saved about 1.5% across four comparisons, within timing variation.
+
 ## 2026-12-28 · Astra 2.3 · Coordinate history
 
 [Compare two recorded runs](https://thecrow.ai/art-astra/history/#overlap-example) · [Find repeated coordinates](https://thecrow.ai/art-astra/history/#recurrences) · [Connect another trainer](TOKEN-API.md#grouped-edits-for-dottie-and-other-trainers)
