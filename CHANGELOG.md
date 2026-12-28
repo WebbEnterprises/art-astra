@@ -16,6 +16,23 @@ Both trainers defer the activation sample until at least two legal changes fall 
 
 A local two-repair CPU replay with protected answers took 13.40 and 15.64 seconds before deferral, then 9.81 and 6.29 seconds after. Both runs selected block 20 at rows 766 and 121, column 3535, and matched all 14 recorded final generations. The second repair skipped one sampling pass. Other stages also varied. These are two single runs, with no controlled estimate of the speedup across lessons.
 
+### When a different block ranks far behind
+
+The [rank probe](rank_probe.py) independently previews four single weights on the same stock parent. The first 23 of 255 proposals came from block 20. The first proposal from a different block ranked 24th. Each row starts from the unchanged parent. All eight earlier replies stayed identical in every row.
+
+| Rank | Block / row / column | Target replies correct | Predicted exposure | Mean absolute lead change |
+|---:|---|---:|---:|---:|
+| 1 | 20 / 766 / 3535 | 2/2 | 0.003687 | 0.000968 |
+| 2 | 20 / 879 / 3535 | 2/2 | 0.003799 | 0.000924 |
+| 3 | 20 / 343 / 3535 | 2/2 | 0.003805 | 0.001218 |
+| 24 | 14 / 469 / 46 | 0/2 | 0.570142 | 0.150859 |
+
+Exposure equals the absolute weight change times the root mean square activation of the input column on protected examples. Rank 24 had 154.6 times the exposure and 155.9 times the observed mean absolute lead movement of rank 1. The lead for “Blue” fell from 0.22067 to 0.00352. A correct response can have little margin left.
+
+The ratios are from a single comparison with eight controls. The experiment cannot calibrate exposure as a predictor, and no prior answer actually failed. Ranks 1 and 2 even switched order under measured movement. The normal search would stop after the first verified success. The experiment asks what would have happened at the other sites. It gives no reason to force a different block. The hosted log now records the position of the first alternative without running an extra preview.
+
+[Recorded trials](results/rank-probe.json) · Run `python -B rank_probe.py MODEL_DIR runs/rank-probe.json` to repeat the experiment.
+
 ### Paired block comparison
 
 We used the same stock Qwen3.5-0.8B, two public wordings and eight previously correct everyday replies. The [probe](block_risk_probe.py) ranked both signed BF16 endpoints within a 0.08 cap on sites that passed the reach screen. It tested six unique, temporary single-weight changes, restoring the starting value after each. The table shows the three joint rankings and the two rankings for the second prompt alone. The first-prompt ranking in block 23 selected the same point as its joint ranking. The [full record](results/block-risk.json) also includes the distinct first-prompt result for block 20.
