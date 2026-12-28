@@ -31,6 +31,10 @@ The hosted trainer keeps up to 32 recent writes on the live map. Inspecting a po
 5. **Ask a fresh question.** An unaided success on the first new wording completes practice. If it misses, teach that wording and require three consecutive successes on different fresh questions. A miss resets the streak. A correction earns no streak credit.
 6. **Freeze and score.** Recheck every presented question before opening the audit for scoring. The continuation demo retires missed audit questions before teaching them and uses a separate next audit.
 
+## Forecast a change before touching a weight
+
+[Two reproducible CPU experiments](FORECAST.md) separated changes to the generated text from changes that lost the answer. In 64 everyday checks the rule identified 10 changes, all harmless. In 40 checks partially reversing previously taught edits it identified 12 changes, all graded wrong. These are repeated questions on deliberately selected sites. The rule uses the current model’s gradients. The contribution of historical data remains untested.
+
 ## Evidence on Qwen3.5-0.8B
 
 The experiments below address one concept on one starting model. The one-weight search and the full teaching rounds have different goals.

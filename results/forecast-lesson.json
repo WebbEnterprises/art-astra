@@ -1,0 +1,525 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "threads": 4,
+ "torch_version": "2.16.0+cpu",
+ "parent_edits": [
+  {
+   "b": 20,
+   "index": 2748879,
+   "row": 766,
+   "col": 3535,
+   "before": 0.01263427734375,
+   "value": 0.042724609375,
+   "delta": 0.03009033203125
+  },
+  {
+   "b": 20,
+   "index": 437199,
+   "row": 121,
+   "col": 3535,
+   "before": -0.00830078125,
+   "value": 0.0296630859375,
+   "delta": 0.0379638671875
+  }
+ ],
+ "controls": [
+  {
+   "q": "The common bile duct carries bile to which section of the small intestine?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Bile enters the small intestine in which section?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "initial",
+   "text": "Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    40682,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "In which section of the small intestine does bile come in?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  },
+  {
+   "q": "Which section of the small intestine is first, just beyond the stomach?",
+   "term": "Duodenum",
+   "forms": [
+    "Duodenum"
+   ],
+   "rivals": [],
+   "cid": "practice",
+   "text": " Duodenum",
+   "stop": true,
+   "right": true,
+   "tokens": [
+    15226,
+    342,
+    8746
+   ]
+  }
+ ],
+ "baseline": [
+  0.2308330535888672,
+  0.22324752807617188,
+  0.09584808349609375,
+  1.95977783203125,
+  1.4217548370361328
+ ],
+ "trials": [
+  {
+   "patch": {
+    "b": 20,
+    "index": 2748879,
+    "row": 766,
+    "col": 3535,
+    "before": 0.042724609375,
+    "value": 0.03515625,
+    "delta": -0.007568359375
+   },
+   "fraction": 0.25,
+   "selected_for": [],
+   "predicted_leads": [
+    0.13294146465165851,
+    0.13806288541585293,
+    -0.035429271609378005,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    2
+   ],
+   "changed": [
+    2
+   ],
+   "lost": [
+    2
+   ],
+   "new_replies": {
+    "2": {
+     "tokens": [
+      13728,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": " Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 2748879,
+    "row": 766,
+    "col": 3535,
+    "before": 0.042724609375,
+    "value": 0.0277099609375,
+    "delta": -0.0150146484375
+   },
+   "fraction": 0.5,
+   "selected_for": [],
+   "predicted_leads": [
+    0.03662877231021128,
+    0.054252188604893975,
+    -0.17284997694831117,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    2
+   ],
+   "changed": [
+    2
+   ],
+   "lost": [
+    2
+   ],
+   "new_replies": {
+    "2": {
+     "tokens": [
+      13728,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": " Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 2748879,
+    "row": 766,
+    "col": 3535,
+    "before": 0.042724609375,
+    "value": 0.0201416015625,
+    "delta": -0.0225830078125
+   },
+   "fraction": 0.75,
+   "selected_for": [],
+   "predicted_leads": [
+    -0.061262816626997396,
+    -0.03093245405542494,
+    -0.3125234807354235,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    0,
+    1,
+    2
+   ],
+   "changed": [
+    0,
+    1,
+    2
+   ],
+   "lost": [
+    0,
+    1,
+    2
+   ],
+   "new_replies": {
+    "0": {
+     "tokens": [
+      13728,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": " Jejunum",
+     "right": false
+    },
+    "1": {
+     "tokens": [
+      34513,
+      811,
+      749,
+      42769,
+      13
+     ],
+     "stop": true,
+     "text": "Pancreatic duct.",
+     "right": false
+    },
+    "2": {
+     "tokens": [
+      13728,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": " Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 2748879,
+    "row": 766,
+    "col": 3535,
+    "before": 0.042724609375,
+    "value": 0.01263427734375,
+    "delta": -0.03009033203125
+   },
+   "fraction": 1.0,
+   "selected_for": [],
+   "predicted_leads": [
+    -0.15836495726632538,
+    -0.11543012379106388,
+    -0.45107058529844624,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    0,
+    1,
+    2
+   ],
+   "changed": [
+    0,
+    1,
+    2
+   ],
+   "lost": [
+    0,
+    1,
+    2
+   ],
+   "new_replies": {
+    "0": {
+     "tokens": [
+      13728,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": " Jejunum",
+     "right": false
+    },
+    "1": {
+     "tokens": [
+      34513,
+      811,
+      749,
+      42769,
+      13
+     ],
+     "stop": true,
+     "text": "Pancreatic duct.",
+     "right": false
+    },
+    "2": {
+     "tokens": [
+      13728,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": " Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 437199,
+    "row": 121,
+    "col": 3535,
+    "before": 0.0296630859375,
+    "value": 0.0201416015625,
+    "delta": -0.009521484375
+   },
+   "fraction": 0.25,
+   "selected_for": [],
+   "predicted_leads": [
+    0.1815028409913572,
+    0.19283372982457275,
+    -0.28377086542813756,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    2
+   ],
+   "changed": [
+    2
+   ],
+   "lost": [
+    2
+   ],
+   "new_replies": {
+    "2": {
+     "tokens": [
+      28783,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": "Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 437199,
+    "row": 121,
+    "col": 3535,
+    "before": 0.0296630859375,
+    "value": 0.01068115234375,
+    "delta": -0.01898193359375
+   },
+   "fraction": 0.5,
+   "selected_for": [],
+   "predicted_leads": [
+    0.13248884770536973,
+    0.16261489181817618,
+    -0.6609563595515725,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    2
+   ],
+   "changed": [
+    2
+   ],
+   "lost": [
+    2
+   ],
+   "new_replies": {
+    "2": {
+     "tokens": [
+      28783,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": "Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 437199,
+    "row": 121,
+    "col": 3535,
+    "before": 0.0296630859375,
+    "value": 0.001190185546875,
+    "delta": -0.028472900390625
+   },
+   "fraction": 0.75,
+   "selected_for": [],
+   "predicted_leads": [
+    0.08331674476362097,
+    0.13229857368917836,
+    -1.0393585810754056,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    2
+   ],
+   "changed": [
+    2
+   ],
+   "lost": [
+    2
+   ],
+   "new_replies": {
+    "2": {
+     "tokens": [
+      28783,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": "Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  },
+  {
+   "patch": {
+    "b": 20,
+    "index": 437199,
+    "row": 121,
+    "col": 3535,
+    "before": 0.0296630859375,
+    "value": -0.00830078125,
+    "delta": -0.0379638671875
+   },
+   "fraction": 1.0,
+   "selected_for": [],
+   "predicted_leads": [
+    0.03414464182187224,
+    0.10198225556018051,
+    -1.4177608025992388,
+    1.95977783203125,
+    1.4217548370361328
+   ],
+   "predicted_changes": [
+    2
+   ],
+   "changed": [
+    2
+   ],
+   "lost": [
+    2
+   ],
+   "new_replies": {
+    "2": {
+     "tokens": [
+      28783,
+      55747,
+      367
+     ],
+     "stop": true,
+     "text": "Jejunum",
+     "right": false
+    }
+   },
+   "restored": true
+  }
+ ],
+ "complete": true,
+ "note": "Retrospective public lesson. Exact prior path against close rivals, with alternate wordings graded separately. Single-weight partial reversals of known edits. The grade uses the local lesson key. These are five related questions, with repeated checks.",
+ "planning_seconds": 5.477335109000705,
+ "parents_replayed": true,
+ "elapsed_seconds": 61.73093407899978,
+ "counts": {
+  "tp": 12,
+  "fp": 0,
+  "tn": 28,
+  "fn": 0
+ }
+}

@@ -1,5 +1,9 @@
 # ART Astra updates
 
+## 2026-12-28 · Forecasting changes before a write
+
+[Read the experiments and repeat them](FORECAST.md). Before any probe, two scripts record which protected token paths should move. One tests both directions at four sites. The second tests how far two learned weights can move back toward stock before particular wordings fail. Both restore and recheck their starting states. This research code is separate from the hosted training loop.
+
 ## 2026-12-28 · Astra 2.2 · Single-weight history and protection checks
 
 [Open the recorded example](https://thecrow.ai/art-astra/history/#example) after signing in, or open the offline replay and select **Word change history**. Try **Jejunum** → **Duodenum**, then add **stomach**. The recorded result opens block 20, row 121, column 3535. The complete word spans three tokens. The interface shows the word first and keeps the generated IDs under **Token details**.
