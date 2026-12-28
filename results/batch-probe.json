@@ -1,0 +1,171 @@
+{
+ "model": "Qwen/Qwen3.5-0.8B",
+ "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+ "threads": 4,
+ "torch": "2.16.0+cpu",
+ "ordinary": 8,
+ "change_detectors": 2,
+ "note": "Only decoding is timed. The last two rows track former model replies. This is a short public diagnostic. No hosted data or sealed exams.",
+ "trials": [
+  {
+   "name": "stock",
+   "order": [
+    "solo",
+    "same_length",
+    "right_padded"
+   ],
+   "seconds": {
+    "solo": 16.088416,
+    "same_length": 10.859167,
+    "right_padded": 12.383923
+   },
+   "differences_from_solo": {
+    "solo": [],
+    "same_length": [],
+    "right_padded": []
+   },
+   "failed_indices": {
+    "solo": [],
+    "same_length": [],
+    "right_padded": []
+   },
+   "reply_sha256": {
+    "solo": "d6219c126dc863e1fbe2cb23393c405fc3ad574567918f83bdb69114aae15fe6",
+    "same_length": "d6219c126dc863e1fbe2cb23393c405fc3ad574567918f83bdb69114aae15fe6",
+    "right_padded": "d6219c126dc863e1fbe2cb23393c405fc3ad574567918f83bdb69114aae15fe6"
+   },
+   "restored": true,
+   "output_tokens": 24
+  },
+  {
+   "name": "duodenum_one",
+   "order": [
+    "same_length",
+    "right_padded",
+    "solo"
+   ],
+   "seconds": {
+    "same_length": 9.662927,
+    "right_padded": 11.90046,
+    "solo": 11.459066
+   },
+   "differences_from_solo": {
+    "same_length": [],
+    "right_padded": [],
+    "solo": []
+   },
+   "failed_indices": {
+    "same_length": [
+     8,
+     9
+    ],
+    "right_padded": [
+     8,
+     9
+    ],
+    "solo": [
+     8,
+     9
+    ]
+   },
+   "reply_sha256": {
+    "same_length": "d1a13dddac9662f65f16b50ccfd868b2a2f485ace7c6dc9131e013bd5c50b5d8",
+    "right_padded": "d1a13dddac9662f65f16b50ccfd868b2a2f485ace7c6dc9131e013bd5c50b5d8",
+    "solo": "d1a13dddac9662f65f16b50ccfd868b2a2f485ace7c6dc9131e013bd5c50b5d8"
+   },
+   "restored": true,
+   "output_tokens": 22
+  },
+  {
+   "name": "duodenum_joint",
+   "order": [
+    "right_padded",
+    "solo",
+    "same_length"
+   ],
+   "seconds": {
+    "right_padded": 13.294882,
+    "solo": 14.801282,
+    "same_length": 11.201767
+   },
+   "differences_from_solo": {
+    "right_padded": [],
+    "solo": [],
+    "same_length": []
+   },
+   "failed_indices": {
+    "right_padded": [
+     8,
+     9
+    ],
+    "solo": [
+     8,
+     9
+    ],
+    "same_length": [
+     8,
+     9
+    ]
+   },
+   "reply_sha256": {
+    "right_padded": "d1a13dddac9662f65f16b50ccfd868b2a2f485ace7c6dc9131e013bd5c50b5d8",
+    "solo": "d1a13dddac9662f65f16b50ccfd868b2a2f485ace7c6dc9131e013bd5c50b5d8",
+    "same_length": "d1a13dddac9662f65f16b50ccfd868b2a2f485ace7c6dc9131e013bd5c50b5d8"
+   },
+   "restored": true,
+   "output_tokens": 22
+  },
+  {
+   "name": "gallbladder_canary",
+   "order": [
+    "solo",
+    "same_length",
+    "right_padded"
+   ],
+   "seconds": {
+    "solo": 16.682064,
+    "same_length": 12.335351,
+    "right_padded": 14.253331
+   },
+   "differences_from_solo": {
+    "solo": [],
+    "same_length": [],
+    "right_padded": []
+   },
+   "failed_indices": {
+    "solo": [
+     3,
+     8,
+     9
+    ],
+    "same_length": [
+     3,
+     8,
+     9
+    ],
+    "right_padded": [
+     3,
+     8,
+     9
+    ]
+   },
+   "reply_sha256": {
+    "solo": "2dba07adc707f0dbaef0b6c08537f73cfb4c62231ae6f5647dc164f705749709",
+    "same_length": "2dba07adc707f0dbaef0b6c08537f73cfb4c62231ae6f5647dc164f705749709",
+    "right_padded": "2dba07adc707f0dbaef0b6c08537f73cfb4c62231ae6f5647dc164f705749709"
+   },
+   "restored": true,
+   "output_tokens": 26
+  }
+ ],
+ "seconds": {
+  "solo": 59.030828,
+  "same_length": 44.059212,
+  "right_padded": 51.832596
+ },
+ "parity": {
+  "solo": true,
+  "same_length": true,
+  "right_padded": true
+ }
+}

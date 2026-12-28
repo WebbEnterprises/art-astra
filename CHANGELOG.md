@@ -1,5 +1,25 @@
 # ART Astra updates
 
+## 2026-12-28 · Local speed experiment
+
+The live v2 baseline is unchanged. [Downloadable diagnostic](batch_probe.py) · [Machine-readable results](results/batch-probe.json)
+
+We generated ten replies from each of four states of the same public Qwen3.5-0.8B parent. Eight questions check everyday knowledge. Two others track whether an earlier output changes, regardless of its correctness. The last trial includes a known interference case. Each trial restores the parent. No answer key enters generation.
+
+All 40 generated replies in each of the two batch modes matched the individual replies in text, token IDs and stop decisions. Equal-length batching had the shortest combined time in this run, with 1.34× the throughput of solo decoding. The comparison is limited to decoding in this fixture.
+
+| Model state | Individual, s | Equal lengths, s | Right padded, s |
+|---|---:|---:|---:|
+| Stock | 16.09 | 10.86 | 12.38 |
+| One edit | 11.46 | 9.66 | 11.90 |
+| Two edits | 14.80 | 11.20 | 13.29 |
+| Interference control | 16.68 | 12.34 | 14.25 |
+| Total | 59.03 | 44.06 | 51.83 |
+
+Equal-length groups use the learner’s existing generation cache. The mixed-length alternative pads on the right, reads each row at its last real token and removes finished rows. It recomputes active prefixes every step. This compares two implementations, so the difference cannot be attributed solely to padding. The experiment used four CPU threads, rotated execution order and one timing per combination. It includes tokenization and excludes setup, grading, model edits, reviewer time and final reload.
+
+Run `python -B batch_probe.py MODEL_DIR runs/batch-probe.json` from the project root in the [reference environment](README.md#run-the-local-trainer). The script checks the parent and exits with an error on a mismatch. Compare actual hosted question lengths, close token margins and cold reloads before changing the live settings.
+
 ## 2026-12-28 · v2 baseline
 
 [Open ART Astra on The Crow](https://thecrow.ai/art-astra/) with your normal member access. This repository provides a standalone CPU trainer and reproducible experiments. The hosted version connects the solver to The Crow’s lesson bank, model library, grading roles, queue and saved runs. Service infrastructure and account data stay on the host.
