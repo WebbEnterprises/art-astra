@@ -1,5 +1,14 @@
 # ART Astra updates
 
+## 2026-12-28 · Astra 2.4 · Shared repairs on The Crow
+
+[Try Astra](https://thecrow.ai/art-astra/) · [Read the paired test](HOSTED-2.4.md)
+
+- Short, Strategic lessons now try one weight for two to four compatible practice misses. The search respects correct answers and relevant contrasts. When the cheap interval check rules out the more expensive linear search, the trainer moves straight to individual repairs.
+- A candidate that narrowly misses or moves a protected answer can get a finer check at the same location. Two extra sizes are allowed across the search. Every preview has to pass the target and protection checks. Each accepted edit gets a separate unaided grade per question.
+- The live panel shows confirmed fixes, additional sizes tested, previously seen coordinates and a link to the weight history. Rejected proposals earn no research observation. Adaptive reinforcement, stories, reviewer decisions and independent exams remain separate.
+- In a local test of the hosted solver, a shared weight took 5.78 seconds versus four weights in 21.19 seconds for sequential repair. Fresh questions scored 3/6 versus 5/6. On a second concept the shared search made no change. The speed result covers one repair example only.
+
 ## 2026-12-28 · Five-wording CPU experiment
 
 [Read the measured comparison and rerun it](PHRASING.md). This opt-in local experiment leaves the online trainer and default classroom settings intact.

@@ -6,6 +6,12 @@
 
 Astra is an experimental CPU trainer for short answers. It searches for small changes to individual model weights, checks earlier answers and asks fresh questions about the same concept. The [local trainer](#run-the-local-trainer) runs inference and collects new evidence. Edits stay in RAM. Only the JSON report is saved.
 
+## Try shared repairs online
+
+Open [ART Astra 2.4](https://thecrow.ai/art-astra/), sign in and choose **Short** and **Strategic**. Keep **Adapt practice after each repair** on for fresh wording checks. When two or more eligible openings for the same idea miss, **Latest shared repair** shows what one weight did. Select **Weight history** to inspect the paired replies. A return to individual repair means no shared change cleared the checks.
+
+In one local comparison of the hosted repair code, one weight corrected three misses. Search and installation took 5.78 seconds, compared with 21.19 seconds for sequential repairs. Fresh wording scores were lower for the shared edit. [See the matched results, limits and test procedure](HOSTED-2.4.md).
+
 ## Fit several wordings of one fact
 
 [See the five-question CPU experiment](PHRASING.md). One scalar fixed the three misses in a group of five duodenum questions. It preserved all eight earlier replies. The slower sequential repair did better on new wordings. The fibula group remained unresolved, so a shared adjustment is not always available within the tested limits.
