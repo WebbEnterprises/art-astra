@@ -1,0 +1,523 @@
+{
+  "scope": "Isolated local practice. Each question starts from stock. Second sweeps replayed the first sweep on the same stock checkpoint. No lesson agents or sealed exams.",
+  "checkpoint": "2fc06364715b967f1860aea9cf38778875588b17",
+  "weights_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "controls": "examples/lesson.json#protect",
+  "prompts": "examples/phrasing.json#fit",
+  "cpu_threads": 4,
+  "cap": 0.08,
+  "cases": [
+    {
+      "prompt": "The common bile duct carries bile to which section of the small intestine?",
+      "target": "Duodenum",
+      "before": " Jejunum",
+      "passes": [
+        {
+          "attempt": 1,
+          "answer": " Duodenum",
+          "correct": true,
+          "protected_held": 8,
+          "search": {
+            "attempt": 1,
+            "scans": 1,
+            "tested": 1,
+            "blocks": [
+              20
+            ],
+            "depth": 1,
+            "subsets": 0,
+            "selected": [
+              20
+            ]
+          },
+          "changes": [
+            {
+              "block": 20,
+              "row": 398,
+              "column": 3535,
+              "before": 0.01153564453125,
+              "after": -0.0093994140625,
+              "delta": -0.02093505859375
+            }
+          ],
+          "solver_seconds": 4.85
+        }
+      ],
+      "clean_subsets": []
+    },
+    {
+      "prompt": "Bile enters the small intestine in which section?",
+      "target": "Duodenum",
+      "before": "Pancreatic duct.",
+      "passes": [
+        {
+          "attempt": 1,
+          "answer": "Duodenum",
+          "correct": true,
+          "protected_held": 8,
+          "search": {
+            "attempt": 1,
+            "scans": 1,
+            "tested": 1,
+            "blocks": [
+              20
+            ],
+            "depth": 1,
+            "subsets": 0,
+            "selected": [
+              20
+            ]
+          },
+          "changes": [
+            {
+              "block": 20,
+              "row": 482,
+              "column": 3535,
+              "before": -0.003997802734375,
+              "after": 0.0101318359375,
+              "delta": 0.014129638671875
+            }
+          ],
+          "solver_seconds": 3.229
+        }
+      ],
+      "clean_subsets": []
+    },
+    {
+      "prompt": "Just beyond the stomach is the first section of the small intestine. What is it called?",
+      "target": "Duodenum",
+      "before": "Jejunum",
+      "passes": [
+        {
+          "attempt": 1,
+          "answer": " Duodenum",
+          "correct": true,
+          "protected_held": 8,
+          "search": {
+            "attempt": 1,
+            "scans": 1,
+            "tested": 1,
+            "blocks": [
+              20
+            ],
+            "depth": 1,
+            "subsets": 0,
+            "selected": [
+              20
+            ]
+          },
+          "changes": [
+            {
+              "block": 20,
+              "row": 398,
+              "column": 3535,
+              "before": 0.01153564453125,
+              "after": -0.05029296875,
+              "delta": -0.06182861328125
+            }
+          ],
+          "solver_seconds": 3.114
+        }
+      ],
+      "clean_subsets": []
+    },
+    {
+      "prompt": "What is the thinner of the two lower leg bones?",
+      "target": "Fibula",
+      "before": " Tibia",
+      "passes": [
+        {
+          "attempt": 1,
+          "answer": "Fibula",
+          "correct": true,
+          "protected_held": 8,
+          "search": {
+            "attempt": 1,
+            "scans": 2,
+            "tested": 8,
+            "blocks": [
+              12,
+              14,
+              18
+            ],
+            "depth": 2,
+            "subsets": 1,
+            "reused": 1,
+            "selected": [
+              18,
+              12
+            ]
+          },
+          "changes": [
+            {
+              "block": 12,
+              "row": 548,
+              "column": 1163,
+              "before": -0.00274658203125,
+              "after": -0.006561279296875,
+              "delta": -0.003814697265625
+            },
+            {
+              "block": 18,
+              "row": 545,
+              "column": 3287,
+              "before": 0.0011444091796875,
+              "after": -0.07177734375,
+              "delta": -0.0729217529296875
+            }
+          ],
+          "solver_seconds": 18.963
+        }
+      ],
+      "clean_subsets": [
+        {
+          "blocks": [
+            12
+          ],
+          "text": " Tibia",
+          "hit": false,
+          "held": 8
+        },
+        {
+          "blocks": [
+            18
+          ],
+          "text": " Tibia",
+          "hit": false,
+          "held": 8
+        }
+      ]
+    },
+    {
+      "prompt": "Which bone is also called the calf bone?",
+      "target": "Fibula",
+      "before": " Tibia",
+      "passes": [
+        {
+          "attempt": 1,
+          "answer": " Tibia",
+          "correct": false,
+          "protected_held": 8,
+          "search": {
+            "attempt": 1,
+            "scans": 3,
+            "tested": 6,
+            "blocks": [
+              14,
+              18,
+              21
+            ],
+            "depth": 3,
+            "subsets": 0
+          },
+          "changes": [],
+          "solver_seconds": 6.574
+        },
+        {
+          "attempt": 2,
+          "answer": " Fibula",
+          "correct": true,
+          "protected_held": 8,
+          "search": {
+            "attempt": 2,
+            "scans": 4,
+            "tested": 12,
+            "blocks": [
+              14,
+              16,
+              18,
+              20,
+              21
+            ],
+            "depth": 3,
+            "subsets": 4,
+            "reused": 2,
+            "selected": [
+              21,
+              18,
+              20
+            ]
+          },
+          "changes": [
+            {
+              "block": 18,
+              "row": 581,
+              "column": 3287,
+              "before": -0.005401611328125,
+              "after": -0.078125,
+              "delta": -0.072723388671875
+            },
+            {
+              "block": 20,
+              "row": 459,
+              "column": 2286,
+              "before": 0.006561279296875,
+              "after": -0.0478515625,
+              "delta": -0.054412841796875
+            },
+            {
+              "block": 21,
+              "row": 634,
+              "column": 3241,
+              "before": 0.016357421875,
+              "after": -0.0634765625,
+              "delta": -0.079833984375
+            }
+          ]
+        }
+      ],
+      "clean_subsets": []
+    },
+    {
+      "prompt": "Name the slender bone on the outside of the lower leg.",
+      "target": "Fibula",
+      "before": " Tibia",
+      "passes": [
+        {
+          "attempt": 1,
+          "answer": "Fibula",
+          "correct": true,
+          "protected_held": 8,
+          "search": {
+            "attempt": 1,
+            "scans": 4,
+            "tested": 12,
+            "blocks": [
+              11,
+              12,
+              14,
+              18,
+              21
+            ],
+            "depth": 3,
+            "subsets": 4,
+            "reused": 2,
+            "selected": [
+              11,
+              18,
+              21
+            ]
+          },
+          "changes": [
+            {
+              "block": 11,
+              "row": 510,
+              "column": 685,
+              "before": -0.000415802001953125,
+              "after": -0.01287841796875,
+              "delta": -0.012462615966796875
+            },
+            {
+              "block": 18,
+              "row": 813,
+              "column": 3287,
+              "before": -0.00408935546875,
+              "after": 0.039306640625,
+              "delta": 0.04339599609375
+            },
+            {
+              "block": 21,
+              "row": 952,
+              "column": 3241,
+              "before": -0.00665283203125,
+              "after": 0.056396484375,
+              "delta": 0.06304931640625
+            }
+          ],
+          "solver_seconds": 12.248
+        }
+      ],
+      "clean_subsets": [
+        {
+          "blocks": [
+            11
+          ],
+          "text": " Tibia",
+          "hit": false,
+          "held": 8
+        },
+        {
+          "blocks": [
+            18
+          ],
+          "text": " Tibia",
+          "hit": false,
+          "held": 8
+        },
+        {
+          "blocks": [
+            21
+          ],
+          "text": " Tibia",
+          "hit": false,
+          "held": 8
+        },
+        {
+          "blocks": [
+            11,
+            18
+          ],
+          "text": "Tibia",
+          "hit": false,
+          "held": 8
+        },
+        {
+          "blocks": [
+            11,
+            21
+          ],
+          "text": "Tibia",
+          "hit": false,
+          "held": 8
+        },
+        {
+          "blocks": [
+            18,
+            21
+          ],
+          "text": " Tibia",
+          "hit": false,
+          "held": 8
+        }
+      ]
+    },
+    {
+      "prompt": "The lateral malleolus is part of which bone?",
+      "target": "Fibula",
+      "before": " Tibia",
+      "passes": [
+        {
+          "attempt": 1,
+          "answer": " Tibia",
+          "correct": false,
+          "protected_held": 8,
+          "search": {
+            "attempt": 1,
+            "scans": 5,
+            "tested": 18,
+            "blocks": [
+              12,
+              14,
+              17,
+              21
+            ],
+            "depth": 3,
+            "subsets": 0
+          },
+          "changes": [],
+          "solver_seconds": 31.657
+        },
+        {
+          "attempt": 2,
+          "answer": " Tibia",
+          "correct": false,
+          "protected_held": 8,
+          "search": {
+            "attempt": 2,
+            "scans": 5,
+            "tested": 18,
+            "blocks": [
+              3,
+              12,
+              14,
+              16,
+              18,
+              21
+            ],
+            "depth": 3,
+            "subsets": 0
+          },
+          "changes": []
+        }
+      ],
+      "clean_subsets": []
+    }
+  ],
+  "review_control": {
+    "prompt": "The lateral malleolus is part of which bone?",
+    "condition": "New run from stock. Pre-approved only the protected question and exact normalized alternative below. No reviewer service or change to the deployed answer key.",
+    "question": "What do you call a baby cat?",
+    "approved_reply": "Feline kitten",
+    "measured": {
+      "text": "Fibula",
+      "hit": true,
+      "held": 8,
+      "all_replies": [
+        {
+          "text": "Blue",
+          "hit": true,
+          "stop": true
+        },
+        {
+          "text": "Honey and pollen.",
+          "hit": true,
+          "stop": true
+        },
+        {
+          "text": "Cow",
+          "hit": true,
+          "stop": true
+        },
+        {
+          "text": "Feline kitten",
+          "hit": true,
+          "stop": true
+        },
+        {
+          "text": "Ice",
+          "hit": true,
+          "stop": true
+        },
+        {
+          "text": "The Sun",
+          "hit": true,
+          "stop": true
+        },
+        {
+          "text": "Oxygen",
+          "hit": true,
+          "stop": true
+        },
+        {
+          "text": "Green.",
+          "hit": true,
+          "stop": true
+        }
+      ]
+    },
+    "search": {
+      "attempt": 1,
+      "scans": 2,
+      "tested": 8,
+      "blocks": [
+        12,
+        21
+      ],
+      "depth": 2,
+      "subsets": 1,
+      "reused": 1,
+      "selected": [
+        12,
+        21
+      ]
+    },
+    "changes": [
+      {
+        "block": 12,
+        "row": 510,
+        "column": 1163,
+        "before": -0.002960205078125,
+        "after": -0.07421875,
+        "delta": -0.071258544921875
+      },
+      {
+        "block": 21,
+        "row": 952,
+        "column": 3241,
+        "before": -0.00665283203125,
+        "after": 0.064453125,
+        "delta": 0.07110595703125
+      }
+    ]
+  }
+}

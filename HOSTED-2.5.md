@@ -18,6 +18,44 @@ Green means right and dark green means repaired. The outline tracks the current 
 
 An isolated startup test used only the practice fields and answer metadata from 57 bundled chapters. All 57 reached the first supplied question with model responses stubbed and no live teacher calls. This tests the order of operations. Measure time to the first real answer, retention and sealed scores separately. Compare the actual number of supplied and generated questions in each run before attributing timing changes to the solver.
 
+## Focused retries
+
+Choose **Short**, one question at a time and **Strategic**. The new search runs automatically. It keeps the existing shared repair and ordinary attempts. If these leave the answer wrong, Astra asks the same question again. A pass needs no further edit. If the grade is pending, it waits for review. A confirmed repeat miss triggers the following steps.
+
+1. Trace the target tokens, stop and alternative spellings against their rivals. For each candidate weight, estimate how a signed movement changes each token margin. Intersect the allowed intervals along a path and allow any approved path to win. Snap candidate values to BF16 inside the interval. The per-cell movement cap is 0.08.
+2. Scan each unused block. On very broad screens, shortlist up to 4,096 locations per block per goal by absolute sensitivity to the limiting rivals. Keep up to 12 options per block. Prefer small movements, use prior-answer exposure to break close ties and test different blocks when available. Up to four full single-weight candidates and two partial moves start a sweep.
+3. Try a full correction or a fraction of the remaining margin gap. Start by dividing the shortfall to a 0.045 margin over the remaining steps. On later sweeps try other fractions. Measure the actual result after each provisional change. Recompute the competing tokens and gradients on the changed model. Carry up to two promising paths to the next depth. Each path has at most one weight per block and three blocks in total. These limits apply to the focused search. Earlier repair strategies retain their own limits.
+4. Recheck previously held answers starting at the earliest changed block. A changed wording can still pass on meaning. Up to two confirmed losses can guide another touch. Pending reviews block acceptance. Check smaller subsets at their recorded values, reusing known failures. Near the time limit Astra can keep a verified combination and record that reduction was deferred. The host then asks the question without help.
+5. If needed, teach simpler questions and return to the original. A changed model or remaining alternatives can trigger one more focused sweep in this turn. If no verified repair emerges, save the question and pause before the exam. **Resume** rechecks that question first and favors untried values from the last 128 recorded single-weight probes. Unsupported prompts return to the ordinary review process. A finite search can miss a solution.
+
+The repair panel shows the search number, tested blocks, longest path, trials and the selected blocks in order. The score strip records a reinforcement recheck on its own row. On older jobs, a duplicate red lesson entry for a reinforcement-only question needs a later recorded pass and a matching held reply before cleanup. Uncertain records stay visible.
+
+### Isolated practice results
+
+The [measurements](results/focus-25.json) use the [pinned Qwen3.5-0.8B model](model-lock.json) on four CPU threads. The test took the seven initially wrong answers from the ten public fit questions in [phrasing.json](examples/phrasing.json). The stock model was restored for each question. The focused solver ran directly, with optional prefix reuse enabled and local scoring. Each completed attempt was decoded again with the eight [control questions](examples/lesson.json). The two unresolved prompts were rerun from stock with a second sweep. The live teaching loop can also change the model between searches through simpler practice.
+
+| Public practice prompt | First sweep | Second sweep if needed | Held after test |
+|---|---|---|---|
+| Three duodenum misses tested independently | One cell in block 20 for each | — | 8/8 each |
+| Thinner lower leg bone | 18 → 12 | — | 8/8 |
+| Calf bone | Unresolved | 21 → 18 → 20 | 8/8 |
+| Slender outside bone | 11 → 18 → 21 | — | 8/8 |
+| Lateral malleolus | Unresolved | Unresolved | 8/8 |
+
+For the two first-sweep combinations, a clean model with each proper nonempty subset still said “Tibia.” At the recorded values, the full pair and full triple each produced “Fibula.” Other coordinates or step sizes could work too. A sequence of weights is joint evidence. The results measure direct repair of practice prompts. They do not estimate transfer to unseen questions, chapter accuracy or a speedup.
+
+Run the following from the repository root to check the recorded coordinate bounds, BF16 values, subset coverage and counts. It reads the evidence without loading the model or executing the private trainer.
+
+```sh
+python -m unittest discover -s tests -p 'test_focused_25.py'
+```
+
+### Separate meaning check
+
+One candidate for “The lateral malleolus is part of which bone?” changed the answer to “What do you call a baby cat?” from “kitten” to “Feline kitten.” The offline run had no reviewer to approve this alternative. On a separate stock reset, I added one exact question-and-reply approval to the local verdict cache. Astra selected blocks 12 → 21 and answered “Fibula.” The other seven control answers passed the original local check and the kitten answer matched the approved meaning. This test leaves the six-of-seven comparison above unchanged. The live trainer has no special case for this wording. Its reviewer has to judge changes in context.
+
+The same coordinate in block 21, row 952, column 3241 appeared in the slender-bone repair and this separate ankle check. Both started at −0.00665283203125. The respective final values were 0.056396484375 and 0.064453125. Both changes belonged to combinations. This is a repeat observation on one checkpoint, with no evidence that this coordinate alone represents the concept.
+
 ## Two independent controls
 
 Choose **Short** answers and **Strategic** repairs. Keep **Adapt practice after each repair** enabled. Story settings are separate.
@@ -81,7 +119,7 @@ The first case used block 20, row 610, column 3535. The first probe worked, so r
 
 - A confirmed miss after an interrupted review now starts the three-fresh-success rule. A successful retry of the original wording cannot earn new wording credit. A scripted test reproduced a premature pass on 2.4.
 - A perfect in-memory exam still needs its clean reload. Reusing that proof at the end of the chapter requires matching protected coverage, judgments, live matrix bytes and saved block contents in the same worker. Swapping two scalar values preserves the old sums but invalidates this check. Ambiguity calls for another reload. The starting model folder is assumed read-only during a run.
-- The private trainer passed 119 existing tests and 25 release tests locally. These include synthetic proof checks. The complete 57-chapter comparison remains open.
+- The private trainer passed 119 existing tests and 65 release tests locally. These include synthetic proof checks. The complete 57-chapter comparison remains open.
 
 Run the public numerical check from this branch with NumPy and SciPy installed.
 

@@ -1,5 +1,14 @@
 # ART Astra updates
 
+## 2026-12-28 · Astra 2.5 · Focused retries across blocks
+
+- A repeated miss in a short, strategic, one-at-a-time lesson gets a focused search before the trainer moves on. Astra measures the remaining gap again after each tentative change. It can try one weight each in up to three different blocks.
+- The active panel lists blocks tested and the selected path. A stalled eligible repair keeps its question for Resume. Earlier answers, independent rechecks and the simpler-question step still apply.
+- Rechecking a reinforcement question updates its original row. A previously saved duplicate can disappear only after a later pass with matching protected evidence. A retry cannot count as a first-time success.
+- In seven isolated practice misses, five passed on the first focused sweep and one more on the second. One stayed unresolved. All eight controls held after every run. The working pair and triple each failed on every smaller nonempty subset at those recorded values.
+
+[Method and limits](HOSTED-2.5.md#focused-retries) · [Recorded measurements](results/focus-25.json) · [Evidence checks](tests/test_focused_25.py)
+
 ## 2026-12-28 · Astra 2.5 · Start with the training questions
 
 - New short-answer lessons with **Little stories first** off use the chapter’s own practice. Astra skips the old step of filling each idea to twelve questions before the first turn. Previously prepared lessons keep their queues.
