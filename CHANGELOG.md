@@ -1,5 +1,14 @@
 # ART Astra updates
 
+## 2026-12-29 · Astra 2.6 · Hosted comparison candidate
+
+Astra 2.6 is in preparation for a side-by-side comparison with 2.5. This entry describes the hosted candidate. The standalone code in this repository is unchanged.
+
+- The candidate uses the existing teaching, reinforcement and exam workflow. For supported short strategic repairs, it compares individual attention and feed-forward weights across blocks, rechecks earlier answers and can remeasure after each provisional change.
+- The comparison panel checks whether the model, initial replies, lesson order, helpers and limits match. It separates prior answers retained by both versions from those kept by only one. Incomplete evidence stays unverified.
+- For a fair test, run the versions sequentially from separate copies of the same starting checkpoint. Alternate run order on repeat lessons. Compare retention on reloaded models first, then successful repairs, changed weights and elapsed time. Track wording changes and weakening margins separately. A correct reply can have a narrower lead over another answer.
+- A local practice result is insufficient to establish a typical speedup or improved generalization. Paired hosted lessons are still needed.
+
 ## 2026-12-28 · Astra 2.4 · Shared repairs on The Crow
 
 [Try Astra](https://thecrow.ai/art-astra/) · [Read the paired test](HOSTED-2.4.md)
